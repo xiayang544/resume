@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>夏洋 · 简历 | 后训练 / 训推算法</title>
+<title>夏洋 · 简历 | Agent 应用 / 后训练算法</title>
 <style>
 :root{
   color-scheme:light;
-  --s1:#2a78d6;  --s1-tint:#eaf1fc;  /* 模型能力整合 */
+  --s1:#2a78d6;  --s1-tint:#eaf1fc;  /* 后训练与融合 */
   --s2:#eb6834;  --s2-tint:#fdf0e9;  /* 分层建模 */
-  --s3:#1baf7a;  --s3-tint:#e9f8f2;  /* 业务闭环 */
-  --s4:#eda100;  --s4-tint:#fdf6e4;  /* 训推优化 */
+  --s3:#1baf7a;  --s3-tint:#e9f8f2;  /* Agent 系统 */
+  --s4:#eda100;  --s4-tint:#fdf6e4;  /* 训推与时延优化 */
   --text:#14233c; --muted:#64748b; --faint:#8e99aa;
   --grid:#e1e6ef; --border:#dfe8f6;
 }
@@ -153,6 +153,8 @@ h2.sec .num{
 /* ---------- inline charts (from interview deck) ---------- */
 .chart-wrap{margin:14px 0 4px;border:1px dashed #dbe5f3;border-radius:14px;padding:12px 14px 8px;background:#fcfdff}
 .chart-cap{font-size:11px;color:var(--faint);font-weight:700;margin:2px 4px 8px}
+.chart-cap a{color:var(--s1);text-decoration:none;font-weight:800;white-space:nowrap}
+.chart-cap a:hover{text-decoration:underline}
 .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-wrap img{display:block;width:100%;height:auto;border-radius:10px}
 
@@ -248,7 +250,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <a href="#intern">实习经历</a>
     <a href="#research">科研经历</a>
     <span class="spacer"></span>
-    <span class="contact">2027 届计算机硕士 · 后训练 / 训推算法</span>
+    <span class="contact">2027 届计算机硕士 · Agent 应用 / 后训练算法</span>
   </div>
 </nav>
 
@@ -271,8 +273,8 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
     <p class="lead">
-      面向<b>多任务、高并发、资源受限</b>场景，围绕 <b>模型能力整合 · 分层建模 · 业务闭环 · 训推优化</b>
-      四项能力，在 <b>2 段实习、7 个项目</b> 中交叉验证、闭环沉淀
+      面向<b>Agent 应用、多任务、高并发与低时延</b>场景，围绕 <b>Agent 系统 · 后训练与融合 · 分层建模 · 训推与时延优化</b>
+      四项能力，在 <b>3 段实习、9 个项目</b> 中交叉验证、闭环沉淀
     </p>
     <div style="height:20px"></div>
 
@@ -323,33 +325,51 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       <svg id="links" aria-hidden="true"></svg>
 
       <div class="col" id="colSkills">
+        <div class="pillar" data-scope="s3" data-skill="s3" data-goto="p5">
+          <div class="p-name"><span class="p-dot"></span>Agent 系统</div>
+          <div class="p-sub">Harness 设计、用户模拟、奖励设计、Guardrail 与长程上下文压缩，构建 Benchmark 归因驱动迭代</div>
+          <span class="p-n">4 项</span>
+        </div>
         <div class="pillar" data-scope="s1" data-skill="s1" data-goto="p1">
-          <div class="p-name"><span class="p-dot"></span>模型能力整合</div>
-          <div class="p-sub">多任务学习 · 多任务模型融合 · 在线蒸馏和离线蒸馏 · 持续学习，缓解任务冲突与遗忘</div>
-          <span class="p-n">5 项</span>
+          <div class="p-name"><span class="p-dot"></span>后训练与融合</div>
+          <div class="p-sub">SFT / RL / Agentic RL 与在线 / 离线蒸馏，深入研究多任务学习与模型融合，缓解任务冲突与遗忘</div>
+          <span class="p-n">6 项</span>
         </div>
         <div class="pillar" data-scope="s2" data-skill="s2" data-goto="p1">
           <div class="p-name"><span class="p-dot"></span>分层建模</div>
-          <div class="p-sub">LLM、BERT、Laya 等模型训练经验，结合级联、任务路由、思维链按需加载，实现难易样本分流</div>
-          <span class="p-n">3 项</span>
-        </div>
-        <div class="pillar" data-scope="s3" data-skill="s3" data-goto="p3">
-          <div class="p-name"><span class="p-dot"></span>业务闭环</div>
-          <div class="p-sub">用户模拟、数据构造、奖励设计、评测归因及 Guardrail 建设，推动模型能力持续演进</div>
-          <span class="p-n">3 项</span>
+          <div class="p-sub">LLM、BERT、Kev 等模型训练经验，结合级联、任务路由、思维链按需加载，实现难易样本分流</div>
+          <span class="p-n">4 项</span>
         </div>
         <div class="pillar" data-scope="s4" data-skill="s4" data-goto="p4">
-          <div class="p-name"><span class="p-dot"></span>训推优化</div>
-          <div class="p-sub">显存、并行策略、资源配比及关键超参优化训推流水线，提升训练吞吐、推理效率与资源利用率</div>
-          <span class="p-n">2 项</span>
+          <div class="p-name"><span class="p-dot"></span>训推与时延优化</div>
+          <div class="p-sub">优化显存、并行策略与资源配比提升训练吞吐；通过投机执行、前缀重排降低首字延迟</div>
+          <span class="p-n">4 项</span>
         </div>
       </div>
 
       <div class="col" id="colExp">
+        <div class="org">光帆科技 · AgentOS 部门（2026.10–2026.12）</div>
+
+        <div class="exp" data-exp="e8" data-skills="s1 s2 s3 s4" data-goto="p5">
+          <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span>
+          <div class="e-body">
+            <div class="e-title">Personal Agent 投机型执行与链路改造 <span class="e-metrics">首答正确率 51.1%→84.8% · TTFA p90 3s→0.8s</span></div>
+            <div class="e-line">判搜 / 首答 / 代答三条快速路径与主 Agent 竞速 · 0.6B 判搜 + 1.7B 改写蒸馏 · 文本 / 端到端音频双链路</div>
+          </div>
+        </div>
+
+        <div class="exp" data-exp="e9" data-skills="s3 s4" data-goto="p6">
+          <span class="e-dots"><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span>
+          <div class="e-body">
+            <div class="e-title">上下文压缩与 KV Cache 复用 <span class="e-metrics">上下文 −60% · 首字延迟 2.10s→0.68s</span></div>
+            <div class="e-line">五步压缩闭环 · 机制 / 输出 / 语义三轨 Benchmark · 上下文重排 + 轮间预热，共享前缀 0.4%→96.3%</div>
+          </div>
+        </div>
+
         <div class="org">美团 · 履约平台技术部（2026.02–2026.10）</div>
 
-        <div class="exp" data-exp="e1" data-skills="s1 s2 s3 s4" data-goto="p1">
-          <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span>
+        <div class="exp" data-exp="e1" data-skills="s1 s2 s4" data-goto="p1">
+          <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s4)"></i></span>
           <div class="e-body">
             <div class="e-title">履约垂域模型后训练 <span class="e-metrics">F1 91% · GPU −73% · 万诉率 −0.8‰</span></div>
             <div class="e-line">Qwen3-30B-A3B：SFT→RL→MOPD 多阶段后训练 · 专家粒度 PCGrad · HPD→GKD 蒸馏至 8B · 按需推理</div>
@@ -368,7 +388,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
           <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i></span>
           <div class="e-body">
             <div class="e-title">骑手招聘 Agent（企微多轮） <span class="e-metrics">约面率 +12pp · bad case −0.8pp</span></div>
-            <div class="e-line">用户模拟器分层画像 · SFT→Agentic RL · 非对称在线自蒸馏 · 状态转移 + 语义质量奖励</div>
+            <div class="e-line">状态机驱动 Harness · 用户模拟器分层画像 · SFT→Agentic RL · 非对称在线自蒸馏 · 状态转移 + 语义质量奖励</div>
           </div>
         </div>
 
@@ -411,15 +431,17 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </div>
 
     <div class="legend">
-      <span class="lg"><i style="background:var(--s1)"></i>模型能力整合</span>
+      <span class="lg"><i style="background:var(--s3)"></i>Agent 系统</span>
+      <span class="lg"><i style="background:var(--s1)"></i>后训练与融合</span>
       <span class="lg"><i style="background:var(--s2)"></i>分层建模</span>
-      <span class="lg"><i style="background:var(--s3)"></i>业务闭环</span>
-      <span class="lg"><i style="background:var(--s4)"></i>训推优化</span>
+      <span class="lg"><i style="background:var(--s4)"></i>训推与时延优化</span>
       <span class="note">连线 / 圆点颜色 = 项目调用的技能</span>
     </div>
 
     <div style="margin-top:16px">
       <div class="chips">
+        <span>投机执行 / 快速路径竞速</span><span>流式判搜 + 查询改写蒸馏</span><span>端到端音频首答</span>
+        <span>上下文压缩</span><span>KV Cache 前缀复用</span><span>Harness 设计</span>
         <span>Qwen3-30B-A3B (MoE)</span><span>SFT → RL → MOPD</span><span>HPD / GKD 蒸馏</span><span>专家粒度 PCGrad</span>
         <span>任务感知路由</span><span>思维链按需加载</span><span>Agentic RL</span><span>用户模拟器</span>
         <span>非对称在线自蒸馏</span><span>Regex + BERT / Laya / Kev 级联</span><span>Guardrail</span>
@@ -431,13 +453,79 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   <!-- ============ internships ============ -->
   <div class="card" id="intern">
     <h2 class="sec"><span class="num">02</span>实习经历</h2>
-    <p class="sec-sub">美团（后训练算法实习生 · 履约平台技术部 · AIGC 与数字化组）与金山集团（训推算法实习生 · AI 产品中心训推技术部）</p>
+    <p class="sec-sub">光帆科技（Agent 应用算法实习生 · AgentOS 部门）、美团（后训练算法实习生 · 履约平台技术部 · AIGC 与数字化组）与金山集团（训推算法实习生 · AI 产品中心训推技术部）</p>
+
+    <div class="org" style="margin:0 0 12px">光帆科技 · AgentOS 部门 · Agent 应用算法实习生（2026.10–2026.12）</div>
+
+    <!-- 光帆 · 项目 1 -->
+    <div class="proj" id="p5">
+      <div class="p-head">
+        <span class="p-name">Personal Agent 投机型执行与链路改造</span>
+        <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>后训练与融合</b><b>分层建模</b><b>训推与时延优化</b></span>
+      </div>
+      <p class="p-bg">
+        <b>背景：</b>主 Agent 按"听完 → 推理 → 搜索 → 办事 → 追问"串行处理，时延高；在<b>说话中、说完时、办事中</b>三个时刻分别搭建快速路径，与主 Agent <b>竞速</b>（投机执行）。
+      </p>
+      <div class="kv">
+        <span class="k">判搜链路</span>
+        <span class="v"><b>（说话中）</b>直接由主 Agent 搜索时延高，将判搜前移到听觉层：ASR 流式边听边判，<b>0.6B 决策模型</b>判断要不要搜；<b>蒸馏 1.7B 搜索词改写模型</b>，将依赖上文的口语改写为可检索的短查询，"搜回结果足够回答"比例 <b>44.5% → 71.0%</b></span>
+        <span class="k">首答链路</span>
+        <span class="v"><b>（说完时）</b>迅速响应用户指令，将首答 Agent 职责建模为<b>"直接答 / 承接交后台"</b>，搭建<b>文本模型（Gemma + TTS）</b>与<b>端到端音频模型</b>两条链路，直接基于预搜预取资料作答</span>
+        <span class="k">代答链路</span>
+        <span class="v"><b>（办事中）</b>针对办事 Agent 追问和用户转达，搭建代答链路与主 Agent 竞速：基于原话、记忆、感知和索引将原话对应到选项，把理解用户回答建模为<b>交回类别的单次判定</b>，自建 Benchmark 并优化</span>
+      </div>
+      <div class="p-res">
+        搜回足够回答 <em>44.5% → 71.0%</em> · 首答正确率 <em>51.1% → 84.8%</em> · 首答 TTFA p90 <em>3s → 0.8s</em> · 代答 TTFA p90 <em>7s → 0.7s</em>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-cap">项目汇报合集（可翻页 · ← / → 键切换）：一轮对话的三个时刻各有一条快速路径与主 Agent 竞速 ·
+          <a href="material/personal-agent-report.html#2" target="_blank" rel="noopener">判搜 ↗</a> ·
+          <a href="material/personal-agent-report.html#7" target="_blank" rel="noopener">首答 ↗</a> ·
+          <a href="material/personal-agent-report.html#8" target="_blank" rel="noopener">代答 ↗</a> ·
+          <a href="material/personal-agent-report.html#1" target="_blank" rel="noopener">全屏打开 ↗</a></div>
+        <iframe src="material/personal-agent-report.html#1" title="Personal Agent 汇报合集：判搜 · 首答 · 代答 · 上下文压缩" loading="lazy" style="width:100%;height:680px;border:0;border-radius:10px;background:#fff"></iframe>
+      </div>
+    </div>
+
+    <!-- 光帆 · 项目 2 -->
+    <div class="proj" id="p6">
+      <div class="p-head">
+        <span class="p-name">上下文压缩与 KV Cache 复用</span>
+        <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>训推与时延优化</b></span>
+      </div>
+      <p class="p-bg">
+        <b>背景：</b>针对常驻、跨天的 Personal Agent <b>上下文过长、有效信息稀疏、压缩后误记、KV Cache 失效</b>等问题进行优化。
+      </p>
+      <div class="kv">
+        <span class="k">装得下</span>
+        <span class="v">设计<b>"触发与选区 → 输入整理 → 预算与提示词 → 验收与写回 → 下一轮继续"</b>五步闭环，上下文节省 <b>60%+</b></span>
+        <span class="k">记得对</span>
+        <span class="v">解决<b>"来源混淆、状态误记、多次压缩衰减"</b>三类问题，自建<b>"机制 / 输出 / 语义"三轨 Benchmark</b> 和四层隔离问答</span>
+        <span class="k">算得快</span>
+        <span class="v"><b>重排上下文</b>和<b>轮间预热</b>，相邻轮共享前缀 <b>0.4% → 96.3%</b>，首步 prefill <b>18.4k → 4.9k token</b></span>
+      </div>
+      <div class="p-res">
+        上下文节省 <em>60%+</em> · 相邻轮共享前缀 <em>0.4% → 96.3%</em> · 首步 prefill <em>18.4k → 4.9k</em> token · 首字延迟 <em>2.10s → 0.68s</em>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-cap">详见汇报合集第 04 部分：
+          <a href="material/personal-agent-report.html#12" target="_blank" rel="noopener">场景与两个模型 ↗</a> ·
+          <a href="material/personal-agent-report.html#13" target="_blank" rel="noopener">五步压缩流程 ↗</a> ·
+          <a href="material/personal-agent-report.html#16" target="_blank" rel="noopener">Benchmark ↗</a> ·
+          <a href="material/personal-agent-report.html#18" target="_blank" rel="noopener">KV Cache ↗</a> ·
+          <a href="material/personal-agent-report.html#19" target="_blank" rel="noopener">酒店 7 轮端到端 ↗</a></div>
+      </div>
+    </div>
+
+    <div class="org" style="margin:22px 0 12px">美团 · 履约平台技术部 · AIGC 与数字化组 · 后训练算法实习生（2026.02–2026.10）</div>
 
     <!-- 美团 · 项目 1 -->
     <div class="proj" id="p1">
       <div class="p-head">
         <span class="p-name">履约垂域模型后训练 —— 审核场景多任务学习</span>
-        <span class="p-badges" data-scope="s1"><b>模型能力整合</b><b>分层建模</b><b>业务闭环</b><b>训推优化</b></span>
+        <span class="p-badges" data-scope="s1"><b>后训练与融合</b><b>分层建模</b><b>训推与时延优化</b></span>
       </div>
       <p class="p-bg">
         <b>背景：</b>履约场景订单审核任务种类多（顾客位置无法进入、骑手虚假送达、骑手诱导用户取消等）、QPS 高，
@@ -537,7 +625,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <div class="proj" id="p2">
       <div class="p-head">
         <span class="p-name">安全护栏 / 自动化 badcase 识别</span>
-        <span class="p-badges" data-scope="s2"><b>分层建模</b><b>业务闭环</b></span>
+        <span class="p-badges" data-scope="s2"><b>分层建模</b><b>Agent 系统</b></span>
       </div>
       <p class="p-bg">
         <b>背景：</b>面向骑手助手、招聘外呼、企微招聘等 AIGC 场景，设计并落地基础安全与业务安全 <b>15+ 类标签检测体系</b>。
@@ -571,12 +659,14 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <div class="proj" id="p3">
       <div class="p-head">
         <span class="p-name">骑手招聘 Agent（企微多轮）</span>
-        <span class="p-badges" data-scope="s3"><b>模型能力整合</b><b>分层建模</b><b>业务闭环</b></span>
+        <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>后训练与融合</b><b>分层建模</b></span>
       </div>
       <p class="p-bg">
-        <b>背景：</b>面向骑手招聘线索转化，搭建企微多轮招聘 Agent，实现候选人信息收集、岗位沟通及约面流程推进。
+        <b>背景：</b>面向骑手招聘线索转化，搭建企微多轮招聘 Agent，自动完成候选人信息收集、岗位沟通及约面流程推进。
       </p>
       <div class="kv">
+        <span class="k">Harness</span>
+        <span class="v"><b>状态机驱动流程</b>、工具按阶段开放并统一校验、<b>分层加载上下文</b>、事中护栏级联拦截，复用 RL 训练环境</span>
         <span class="k">数据制备</span>
         <span class="v">设计<b>用户模拟器和分层多维特征</b>，构造用户"功能 × 场景 × 角色"的外显画像和潜在顾虑</span>
         <span class="k">模型训练</span>
@@ -722,11 +812,13 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
 
+    <div class="org" style="margin:22px 0 12px">金山集团 · AI 产品中心 · 训推技术部 · 训推算法实习生（2025.11–2026.02）</div>
+
     <!-- 金山 -->
     <div class="proj" id="p4">
       <div class="p-head">
         <span class="p-name">强化学习流水线优化（训推资源规划与调参）</span>
-        <span class="p-badges" data-scope="s4"><b>训推优化</b></span>
+        <span class="p-badges" data-scope="s4"><b>训推与时延优化</b></span>
       </div>
       <p class="p-bg">
         <b>问题：</b>强化学习训练存在 <b>OOM</b>、rollout 与 update 吞吐低、资源供需失衡等问题，人工调参难以灵活适配不同配置。
@@ -871,7 +963,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   </div>
 
   <footer class="foot">
-    技能与经历相互印证：科研定义方法（融合 / 蒸馏 / 持续学习），实习把方法推向线上（F1 91% · GPU −73% · 吞吐 +82%），业务闭环让模型能力持续演进。<br>
+    技能与经历相互印证：科研定义方法（融合 / 蒸馏 / 持续学习），实习把方法推向线上（F1 91% · GPU −73% · 吞吐 +82% · TTFA p90 3s→0.8s），Agent 系统与 Benchmark 归因让能力持续演进。<br>
     夏洋 · M202474219@hust.edu.cn · 18972968237
   </footer>
 </div>
@@ -879,10 +971,10 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 <script>
 /* ---------- skill map links ---------- */
 const LINKS = [
-  ["s1","e1"],["s1","e3"],["s1","e5"],["s1","e6"],["s1","e7"],
-  ["s2","e1"],["s2","e2"],["s2","e3"],
-  ["s3","e1"],["s3","e2"],["s3","e3"],
-  ["s4","e1"],["s4","e4"],
+  ["s1","e8"],["s1","e1"],["s1","e3"],["s1","e5"],["s1","e6"],["s1","e7"],
+  ["s2","e8"],["s2","e1"],["s2","e2"],["s2","e3"],
+  ["s3","e8"],["s3","e9"],["s3","e2"],["s3","e3"],
+  ["s4","e8"],["s4","e9"],["s4","e1"],["s4","e4"],
 ];
 const HUE = {s1:"#2a78d6", s2:"#eb6834", s3:"#1baf7a", s4:"#eda100"};
 

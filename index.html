@@ -155,6 +155,22 @@ h2.sec .num{
 .chart-cap{font-size:11px;color:var(--faint);font-weight:700;margin:2px 4px 8px}
 .chart-cap a{color:var(--s1);text-decoration:none;font-weight:800;white-space:nowrap}
 .chart-cap a:hover{text-decoration:underline}
+.pa-fw-wrap{margin:0 0 16px;background:#fff}
+.pa-fw text{font-family:system-ui,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;fill:#1b1e22}
+.pa-fw .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.pa-fw a{cursor:pointer}
+.pa-fw a .mod{transition:all .15s}
+.pa-fw a:hover .mod{filter:drop-shadow(0 6px 14px rgba(0,0,0,.12));stroke-width:2.5}
+.pa-idx{margin-top:14px;border:1px dashed #dbe5f3;border-radius:14px;padding:12px 14px;background:#fcfdff}
+.pa-idx-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pa-idx-head span{font-size:11px;font-weight:850;letter-spacing:1.5px;color:var(--faint)}
+.pa-idx-head .pa-open{font-size:12px;font-weight:800;color:#fff;background:var(--s3);border-radius:20px;padding:4px 13px;text-decoration:none}
+.pa-idx-head .pa-open:hover{filter:brightness(1.08)}
+.pa-idx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}
+.pa-grp .pa-gt{font-size:11.5px;font-weight:850;color:#34517e;margin-bottom:4px}
+.pa-grp a{display:flex;gap:8px;align-items:baseline;font-size:12px;line-height:1.5;color:var(--muted);text-decoration:none;padding:3px 6px;border-radius:6px}
+.pa-grp a i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--faint)}
+.pa-grp a:hover{background:var(--s3-tint);color:var(--text)}
 .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-wrap img{display:block;width:100%;height:auto;border-radius:10px}
 
@@ -225,6 +241,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   .map{grid-template-columns:1fr}
   #links{display:none}
   .edu{grid-template-columns:1fr}
+  .pa-idx-grid{grid-template-columns:1fr}
   .head .side{text-align:left}
   table.cmp thead th:first-child{width:84px}
 }
@@ -457,6 +474,226 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 
     <div class="org" style="margin:0 0 12px">光帆科技 · AgentOS 部门 · Agent 应用算法实习生（2026.10–2026.12）</div>
 
+    <div class="chart-wrap pa-fw-wrap" id="pa-fw">
+      <div class="chart-cap">一轮对话的三个时刻与上下文底座：说话中 → 说完时 → 办事中，各有一条快速路径与主 Agent 竞速，跨天上下文由压缩与 KV 复用支撑 · 点击模块打开对应章节 ↗</div>
+<svg class="pa-fw" role="img" aria-label="一轮对话的三个时刻与上下文底座" viewBox="0 0 1360 822" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="fw-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d6570"/></marker>
+    <marker id="fw-ahB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f5f9e"/></marker>
+    <marker id="fw-ahG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f6f5c"/></marker>
+    <marker id="fw-ahP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b4fa0"/></marker>
+    <marker id="fw-ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b07a1e"/></marker>
+  </defs>
+
+  <!-- 时间列底色 -->
+  <rect x="140" y="52" width="370" height="568" rx="10" fill="#eef3f9"/>
+  <rect x="530" y="52" width="370" height="568" rx="10" fill="#edf5f1"/>
+  <rect x="920" y="52" width="430" height="568" rx="10" fill="#f3eff8"/>
+
+  <!-- 时间轴 -->
+  <line x1="150" y1="30" x2="1335" y2="30" stroke="#9aa3ad" stroke-width="2" marker-end="url(#fw-ah)"/>
+  <text x="1340" y="22" font-size="11.5" text-anchor="end" fill="#5d6570">一轮对话的时间</text>
+  <g font-size="14" font-weight="700" text-anchor="middle">
+    <rect x="265" y="18" width="120" height="26" rx="13" fill="#fff" stroke="#2f5f9e"/><text x="325" y="36" style="fill:#2f5f9e">① 说话中</text>
+    <rect x="655" y="18" width="120" height="26" rx="13" fill="#fff" stroke="#1f6f5c"/><text x="715" y="36" style="fill:#1f6f5c">② 说完时</text>
+    <rect x="1075" y="18" width="120" height="26" rx="13" fill="#fff" stroke="#6b4fa0"/><text x="1135" y="36" style="fill:#6b4fa0">③ 办事中</text>
+  </g>
+
+  <!-- 泳道标签 -->
+  <g font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="14" y="66" width="112" height="56" rx="8" fill="#1d2a26"/><text x="70" y="99" style="fill:#fff">用户</text>
+    <rect x="14" y="140" width="112" height="250" rx="8" fill="#1d2a26"/>
+    <text x="70" y="252" style="fill:#fff">快速路径</text><text x="70" y="272" font-weight="400" font-size="12" style="fill:#8fb3a7">投机执行</text><text x="70" y="290" font-weight="400" font-size="12" style="fill:#8fb3a7">（新建）</text>
+    <rect x="14" y="430" width="112" height="130" rx="8" fill="#3a4743"/>
+    <text x="70" y="490" style="fill:#fff">主 Agent</text><text x="70" y="510" font-weight="400" font-size="12" style="fill:#c9d6d1">慢路径（原有）</text>
+    <rect x="14" y="636" width="112" height="160" rx="8" fill="#7a5a1e"/>
+    <text x="70" y="708" style="fill:#fff">上下文底座</text><text x="70" y="728" font-weight="400" font-size="12" style="fill:#f3e3c0">跨天常驻</text>
+  </g>
+
+  <!-- 用户泳道 -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="150" y="66" width="350" height="56" rx="10" fill="#fff" stroke="#d5d9de"/>
+    <text x="325" y="89">边说边传音频流</text><text x="325" y="108" font-size="12" fill="#5d6570" style="fill:#5d6570">「今天北京天气怎么样」「那明天呢…」</text>
+    <rect x="540" y="66" width="350" height="56" rx="10" fill="#fff" stroke="#d5d9de"/>
+    <text x="715" y="89">说完立刻听到第一句</text><text x="715" y="108" font-size="12" style="fill:#5d6570">不再垫「我帮你查一下」，直接是有据的回答</text>
+    <rect x="930" y="66" width="410" height="56" rx="10" fill="#fff" stroke="#d5d9de"/>
+    <text x="1135" y="89">办事 Agent 追问时少被打扰</text><text x="1135" y="108" font-size="12" style="fill:#5d6570">能代答的直接答；用户回答后，原话快速转成选项交回</text>
+  </g>
+  <!-- 说完·定稿 -->
+  <line x1="520" y1="56" x2="520" y2="610" stroke="#1b1e22" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <rect x="487" y="124" width="66" height="18" rx="4" fill="#1b1e22"/><text x="520" y="137" font-size="11" text-anchor="middle" style="fill:#fff">说完 · 定稿</text>
+
+  <!-- ========== 01 判搜 ========== -->
+  <a href="material/personal-agent-speculative.html#1" target="_blank">
+    <rect class="mod" x="150" y="148" width="350" height="242" rx="12" fill="#fff" stroke="#2f5f9e" stroke-width="1.6"/>
+    <rect x="150" y="148" width="350" height="5" rx="2" fill="#2f5f9e"/>
+    <text x="166" y="176" font-size="16" font-weight="700" style="fill:#2f5f9e">01 判搜链路</text>
+    <text x="486" y="176" font-size="11.5" text-anchor="end" style="fill:#2f5f9e">5 页 →</text>
+    <text x="166" y="195" font-size="12" style="fill:#5d6570">判搜前移到听觉层：用户还没说完就判、改、搜</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="168" y="205" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="224">ASR 流式出字，几百 ms 一版</text>
+      <rect x="168" y="245" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="264"><tspan font-weight="700">0.6B 决策模型</tspan>：这句要不要搜</text>
+      <rect x="168" y="285" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="304"><tspan font-weight="700">蒸馏 1.7B 改写</tspan>：依赖上文的口语 → 短查询</text>
+      <rect x="168" y="325" width="314" height="28" rx="7" fill="#fff7dd" stroke="#d9962b" stroke-dasharray="4 3"/><text x="325" y="344">预搜 → 结果先缓存（投机，未生效）</text>
+    </g>
+    <g stroke="#2f5f9e" stroke-width="1.4"><line x1="325" y1="233" x2="325" y2="244" marker-end="url(#fw-ahB)"/><line x1="325" y1="273" x2="325" y2="284" marker-end="url(#fw-ahB)"/><line x1="325" y1="313" x2="325" y2="324" marker-end="url(#fw-ahB)"/></g>
+    <text x="325" y="376" font-size="12.5" text-anchor="middle"><tspan style="fill:#5d6570">搜回结果足够回答 </tspan><tspan class="mono" style="fill:#9aa3ad">44.5%</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#2f5f9e">71.0%</tspan></text>
+  </a>
+
+  <!-- ========== 02 首答 ========== -->
+  <a href="material/personal-agent-speculative.html#6" target="_blank">
+    <rect class="mod" x="540" y="148" width="350" height="242" rx="12" fill="#fff" stroke="#1f6f5c" stroke-width="1.6"/>
+    <rect x="540" y="148" width="350" height="5" rx="2" fill="#1f6f5c"/>
+    <text x="556" y="176" font-size="16" font-weight="700" style="fill:#1f6f5c">02 首答链路</text>
+    <text x="876" y="176" font-size="11.5" text-anchor="end" style="fill:#1f6f5c">1 页 →</text>
+    <text x="556" y="195" font-size="12" style="fill:#5d6570">首答 Agent 的职责：直接答，或先承接再交后台</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="558" y="205" width="314" height="28" rx="7" fill="#e2f1ec"/><text x="715" y="224">输入：预搜资料（证据块）+ 公开历史</text>
+      <rect x="558" y="245" width="152" height="40" rx="7" fill="#fff" stroke="#1f6f5c"/><text x="634" y="262" font-weight="700">文本模型链路</text><text x="634" y="278" font-size="11.5" style="fill:#5d6570">Gemma + TTS</text>
+      <rect x="720" y="245" width="152" height="40" rx="7" fill="#fff" stroke="#6b4fa0"/><text x="796" y="262" font-weight="700">端到端音频模型</text><text x="796" y="278" font-size="11.5" style="fill:#5d6570">原生直接出声</text>
+      <rect x="558" y="297" width="152" height="28" rx="7" fill="#e2f1ec"/><text x="634" y="316">直接答 → 用户</text>
+      <rect x="720" y="297" width="152" height="28" rx="7" fill="#fff7dd"/><text x="796" y="316">承接 → 交给后台</text>
+    </g>
+    <g stroke="#1f6f5c" stroke-width="1.4"><line x1="634" y1="233" x2="634" y2="244" marker-end="url(#fw-ahG)"/><line x1="796" y1="233" x2="796" y2="244" marker-end="url(#fw-ahG)"/><line x1="715" y1="285" x2="715" y2="296" marker-end="url(#fw-ahG)"/></g>
+    <g font-size="12.5" text-anchor="middle">
+      <text x="634" y="352" style="fill:#5d6570">首答正确率</text>
+      <text x="634" y="372"><tspan class="mono" style="fill:#9aa3ad">51.1%</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#1f6f5c">84.8%</tspan></text>
+      <text x="796" y="352" style="fill:#5d6570">TTFA p90</text>
+      <text x="796" y="372"><tspan class="mono" style="fill:#9aa3ad">3s</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#1f6f5c">0.8s</tspan></text>
+    </g>
+  </a>
+
+  <!-- ========== 03 代答 ========== -->
+  <a href="material/personal-agent-speculative.html#7" target="_blank">
+    <rect class="mod" x="930" y="148" width="410" height="242" rx="12" fill="#fff" stroke="#6b4fa0" stroke-width="1.6"/>
+    <rect x="930" y="148" width="410" height="5" rx="2" fill="#6b4fa0"/>
+    <text x="946" y="176" font-size="16" font-weight="700" style="fill:#6b4fa0">03 代答链路</text>
+    <text x="1326" y="176" font-size="11.5" text-anchor="end" style="fill:#6b4fa0">4 页 →</text>
+    <text x="946" y="195" font-size="12" style="fill:#5d6570">办事 Agent 追问时，抢在工作模型之前替用户作答或转达</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="948" y="205" width="374" height="28" rx="7" fill="#efe7f7"/><text x="1135" y="224">资格判断：这道追问能不能代答</text>
+      <rect x="948" y="245" width="374" height="28" rx="7" fill="#efe7f7"/><text x="1135" y="264">候选组装：<tspan font-weight="700">原话 · 记忆 · 感知 · 索引</tspan> → 编号候选</text>
+      <rect x="948" y="285" width="374" height="28" rx="7" fill="#efe7f7"/><text x="1135" y="304">单次判定：选出交回类别（可选「没依据」）</text>
+      <rect x="948" y="325" width="182" height="26" rx="13" fill="#fff" stroke="#6b4fa0"/><text x="1039" y="343" font-size="12">代答：用户还没开口</text>
+      <rect x="1140" y="325" width="182" height="26" rx="13" fill="#fff" stroke="#6b4fa0"/><text x="1231" y="343" font-size="12">快速转达：原话 → 选项</text>
+    </g>
+    <g stroke="#6b4fa0" stroke-width="1.4"><line x1="1135" y1="233" x2="1135" y2="244" marker-end="url(#fw-ahP)"/><line x1="1135" y1="273" x2="1135" y2="284" marker-end="url(#fw-ahP)"/></g>
+    <text x="1135" y="376" font-size="12.5" text-anchor="middle"><tspan style="fill:#5d6570">响应 TTFA p90 </tspan><tspan class="mono" style="fill:#9aa3ad">7s</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#6b4fa0">0.7s</tspan><tspan style="fill:#5d6570">　· 自建 benchmark</tspan></text>
+  </a>
+
+  <!-- 快速路径间的衔接 -->
+  <line x1="482" y1="339" x2="557" y2="219" stroke="#b07a1e" stroke-width="2" marker-end="url(#fw-ahO)"/>
+  <rect x="482" y="262" width="76" height="34" rx="6" fill="#fff7dd" stroke="#d9962b"/>
+  <text x="520" y="276" font-size="11" text-anchor="middle">资料注入</text><text x="520" y="290" font-size="11" text-anchor="middle" class="mono">≤ +400ms</text>
+  <!-- 用户 ↔ 快速路径 -->
+  <line x1="325" y1="122" x2="325" y2="147" stroke="#2f5f9e" stroke-width="1.6" marker-end="url(#fw-ahB)"/>
+  <line x1="715" y1="147" x2="715" y2="123" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#fw-ahG)"/>
+  <line x1="1095" y1="123" x2="1095" y2="147" stroke="#6b4fa0" stroke-width="1.6" marker-end="url(#fw-ahP)"/>
+  <line x1="1175" y1="147" x2="1175" y2="123" stroke="#6b4fa0" stroke-width="1.6" marker-end="url(#fw-ahP)"/>
+  <text x="1090" y="140" font-size="10.5" text-anchor="end" style="fill:#6b4fa0">用户原话</text>
+  <text x="1180" y="140" font-size="10.5" style="fill:#6b4fa0">追问 / 已代答告知</text>
+
+  <!-- ========== 主 Agent 慢路径 ========== -->
+  <g font-size="13" text-anchor="middle">
+    <rect x="150" y="430" width="350" height="130" rx="12" fill="#f6f6f3" stroke="#9aa3ad" stroke-dasharray="6 4"/>
+    <text x="325" y="462" font-weight="700" style="fill:#5d6570">改造前：全部串行</text>
+    <g font-size="12">
+      <rect x="164" y="478" width="50" height="26" rx="6" fill="#fff" stroke="#d5d9de"/><text x="189" y="496">听完</text>
+      <rect x="232" y="478" width="50" height="26" rx="6" fill="#fff" stroke="#d5d9de"/><text x="257" y="496">推理</text>
+      <rect x="300" y="478" width="50" height="26" rx="6" fill="#fff" stroke="#d5d9de"/><text x="325" y="496">搜索</text>
+      <rect x="368" y="478" width="50" height="26" rx="6" fill="#fff" stroke="#d5d9de"/><text x="393" y="496">办事</text>
+      <rect x="436" y="478" width="50" height="26" rx="6" fill="#fff" stroke="#d5d9de"/><text x="461" y="496">追问</text>
+    </g>
+    <g stroke="#9aa3ad" stroke-width="1.2"><line x1="214" y1="491" x2="231" y2="491" marker-end="url(#fw-ah)"/><line x1="282" y1="491" x2="299" y2="491" marker-end="url(#fw-ah)"/><line x1="350" y1="491" x2="367" y2="491" marker-end="url(#fw-ah)"/><line x1="418" y1="491" x2="435" y2="491" marker-end="url(#fw-ah)"/></g>
+    <text x="325" y="534" font-size="12" style="fill:#5d6570">每一步都要等上一步完成，时延累加</text>
+
+    <rect x="580" y="430" width="310" height="130" rx="12" fill="#fff" stroke="#3a4743" stroke-width="1.4"/>
+    <text x="735" y="462" font-weight="700">主 Agent 工作模型</text>
+    <text x="735" y="484" font-size="12" style="fill:#5d6570">大模型 · 读完整上下文</text>
+    <text x="735" y="506" font-size="12" style="fill:#5d6570">接手首答交来的任务：推理 / 搜索 / 派单</text>
+    <text x="735" y="536" font-size="12" style="fill:#5d6570">也会作答办事 Agent 的追问（慢）</text>
+
+    <rect x="930" y="430" width="190" height="130" rx="12" fill="#fff" stroke="#3a4743" stroke-width="1.4"/>
+    <text x="1025" y="462" font-weight="700">办事 Agent</text>
+    <text x="1025" y="484" font-size="12" style="fill:#5d6570">打车 · 订酒店 …</text>
+    <text x="1025" y="514" font-size="12" style="fill:#5d6570">缺信息时</text>
+    <text x="1025" y="532" font-size="12" style="fill:#5d6570">发回结构化追问</text>
+
+    <rect x="1160" y="430" width="130" height="130" rx="12" fill="#f6f6f3" stroke="#9aa3ad" stroke-dasharray="6 4"/>
+    <text x="1225" y="462" font-weight="700" style="fill:#5d6570">工作模型作答</text>
+    <text x="1225" y="486" font-size="12" style="fill:#5d6570">重读完整上下文</text>
+    <text x="1225" y="510" font-size="13" class="mono" font-weight="700" style="fill:#b3261e">3.5 – 4 s</text>
+    <text x="1225" y="534" font-size="11.5" style="fill:#5d6570">（竞速中常落败）</text>
+  </g>
+  <!-- 慢路径连线 -->
+  <line x1="890" y1="495" x2="928" y2="495" stroke="#5d6570" stroke-width="1.5" marker-end="url(#fw-ah)"/>
+  <text x="909" y="488" font-size="10.5" text-anchor="middle" style="fill:#5d6570">派单</text>
+  <line x1="1120" y1="495" x2="1158" y2="495" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fw-ah)"/>
+  <!-- 首答 → 主 Agent -->
+  <line x1="796" y1="391" x2="796" y2="429" stroke="#b07a1e" stroke-width="1.8" marker-end="url(#fw-ahO)"/>
+  <text x="804" y="414" font-size="11" style="fill:#8a5a00">承接 → 交后台</text>
+  <!-- 办事 ↔ 代答 -->
+  <line x1="990" y1="429" x2="990" y2="391" stroke="#6b4fa0" stroke-width="1.8" marker-end="url(#fw-ahP)"/>
+  <text x="984" y="414" font-size="11" text-anchor="end" style="fill:#6b4fa0">追问</text>
+  <line x1="1060" y1="391" x2="1060" y2="429" stroke="#6b4fa0" stroke-width="1.8" marker-end="url(#fw-ahP)"/>
+  <text x="1066" y="414" font-size="11" style="fill:#6b4fa0">交回答案</text>
+
+  <!-- 竞速徽标 -->
+  <g font-size="11.5" font-weight="700" text-anchor="middle">
+    <rect x="640" y="401" width="96" height="22" rx="11" fill="#b3261e"/><text x="688" y="416" style="fill:#fff">⚡ 竞速：先开口</text>
+    <rect x="1170" y="401" width="110" height="22" rx="11" fill="#b3261e"/><text x="1225" y="416" style="fill:#fff">⚡ 竞速：先作答</text>
+    <rect x="270" y="401" width="110" height="22" rx="11" fill="#b3261e"/><text x="325" y="416" style="fill:#fff">⚡ 搜索提前到说话中</text>
+  </g>
+
+  <!-- ========== 04 上下文底座 ========== -->
+  <a href="material/personal-agent-context.html#1" target="_blank">
+    <rect class="mod" x="150" y="636" width="1190" height="160" rx="12" fill="#fffaf0" stroke="#b07a1e" stroke-width="1.6"/>
+    <rect x="150" y="636" width="1190" height="5" rx="2" fill="#d9962b"/>
+    <text x="166" y="664" font-size="16" font-weight="700" style="fill:#8a5a00">04 上下文压缩 &amp; KV Cache 复用</text>
+    <text x="440" y="664" font-size="12" style="fill:#5d6570">常驻跨天：上下文越来越长、有效信息稀疏，压缩后易记错，KV Cache 容易失效</text>
+    <text x="1326" y="664" font-size="11.5" text-anchor="end" style="fill:#8a5a00">8 页 →</text>
+    <g font-size="12.5">
+      <rect x="166" y="678" width="378" height="106" rx="9" fill="#fff" stroke="#e6cf9e"/>
+      <text x="182" y="702" font-size="14.5" font-weight="700">装得下</text>
+      <text x="182" y="724" style="fill:#5d6570">触发与选区 → 输入整理 → 预算与提示词</text>
+      <text x="182" y="742" style="fill:#5d6570">→ 验收与写回 → 下一轮继续（五步闭环）</text>
+      <text x="182" y="770">上下文节省 <tspan class="mono" font-weight="700" font-size="14" style="fill:#8a5a00">60%+</tspan></text>
+
+      <rect x="556" y="678" width="378" height="106" rx="9" fill="#fff" stroke="#e6cf9e"/>
+      <text x="572" y="702" font-size="14.5" font-weight="700">记得对</text>
+      <text x="572" y="724" style="fill:#5d6570">解决来源混淆 · 状态误记 · 多次压缩衰减</text>
+      <text x="572" y="746" style="fill:#5d6570">机制 / 输出 / 语义 三轨 benchmark</text>
+      <text x="572" y="770">+ 四层隔离问答</text>
+
+      <rect x="946" y="678" width="378" height="106" rx="9" fill="#fff" stroke="#e6cf9e"/>
+      <text x="962" y="702" font-size="14.5" font-weight="700">算得快</text>
+      <text x="1032" y="702" style="fill:#5d6570">重排上下文 + 两轮之间预热</text>
+      <text x="962" y="726">相邻轮共享前缀 <tspan class="mono" style="fill:#9aa3ad">0.4%</tspan> → <tspan class="mono" font-weight="700" style="fill:#8a5a00">96.3%</tspan></text>
+      <text x="962" y="748">首步 prefill <tspan class="mono" style="fill:#9aa3ad">18.4k</tspan> → <tspan class="mono" font-weight="700" style="fill:#8a5a00">4.9k</tspan> token</text>
+      <text x="962" y="770">首字延迟 <tspan class="mono" style="fill:#9aa3ad">2.10s</tspan> → <tspan class="mono" font-weight="700" style="fill:#8a5a00">0.68s</tspan></text>
+    </g>
+  </a>
+
+  <!-- 底座 → 上层 -->
+  <line x1="735" y1="635" x2="735" y2="562" stroke="#b07a1e" stroke-width="2" marker-end="url(#fw-ahO)"/>
+  <text x="743" y="596" font-size="11" style="fill:#8a5a00">压缩后的交接单 + 近期原文</text>
+  <text x="743" y="611" font-size="11" style="fill:#8a5a00">稳定前缀 → KV Cache 命中</text>
+  <path d="M560,635 L560,392" stroke="#b07a1e" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#fw-ahO)"/>
+  <text x="566" y="596" font-size="11" style="fill:#8a5a00">公开历史</text>
+  <path d="M1315,635 L1315,392" stroke="#b07a1e" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#fw-ahO)"/>
+  <text x="1309" y="596" font-size="11" text-anchor="end" style="fill:#8a5a00">历史 / 记忆</text>
+  <path d="M142,635 L142,300 L148,300" stroke="#b07a1e" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#fw-ahO)"/>
+  <text x="150" y="596" font-size="11" style="fill:#8a5a00">上文（改写补全指代）</text>
+
+  <!-- 图例 -->
+  <g font-size="11.5" style="fill:#5d6570">
+    <line x1="150" y1="806" x2="178" y2="806" stroke="#5d6570" stroke-width="1.5" marker-end="url(#fw-ah)"/><text x="184" y="810" style="fill:#5d6570">实线：生效的数据流</text>
+    <line x1="320" y1="806" x2="348" y2="806" stroke="#b07a1e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#fw-ahO)"/><text x="354" y="810" style="fill:#5d6570">虚线：从常驻上下文读取</text>
+    <rect x="510" y="798" width="14" height="14" rx="7" fill="#b3261e"/><text x="530" y="810" style="fill:#5d6570">快速路径与主 Agent 竞速，谁先完成用谁</text>
+  </g>
+</svg>
+    </div>
+
     <!-- 光帆 · 项目 1 -->
     <div class="proj" id="p5">
       <div class="p-head">
@@ -478,13 +715,26 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         搜回足够回答 <em>44.5% → 71.0%</em> · 首答正确率 <em>51.1% → 84.8%</em> · 首答 TTFA p90 <em>3s → 0.8s</em> · 代答 TTFA p90 <em>7s → 0.7s</em>
       </div>
 
-      <div class="chart-wrap">
-        <div class="chart-cap">项目汇报合集（可翻页 · ← / → 键切换）：一轮对话的三个时刻各有一条快速路径与主 Agent 竞速 ·
-          <a href="material/personal-agent-report.html#2" target="_blank" rel="noopener">判搜 ↗</a> ·
-          <a href="material/personal-agent-report.html#7" target="_blank" rel="noopener">首答 ↗</a> ·
-          <a href="material/personal-agent-report.html#8" target="_blank" rel="noopener">代答 ↗</a> ·
-          <a href="material/personal-agent-report.html#1" target="_blank" rel="noopener">全屏打开 ↗</a></div>
-        <iframe src="material/personal-agent-report.html#1" title="Personal Agent 汇报合集：判搜 · 首答 · 代答 · 上下文压缩" loading="lazy" style="width:100%;height:680px;border:0;border-radius:10px;background:#fff"></iframe>
+      <div class="pa-idx">
+        <div class="pa-idx-head"><span>项目汇报索引</span><a class="pa-open" href="material/personal-agent-speculative.html#1" target="_blank" rel="noopener">投机型执行与链路改造 · 打开完整汇报 ↗</a></div>
+        <div class="pa-idx-grid">
+          <div class="pa-grp"><div class="pa-gt">01 判搜链路</div>
+            <a href="material/personal-agent-speculative.html#1" target="_blank" rel="noopener"><i>01</i>背景：判搜是什么、为什么</a>
+            <a href="material/personal-agent-speculative.html#2" target="_blank" rel="noopener"><i>02</i>链路设计框架图</a>
+            <a href="material/personal-agent-speculative.html#3" target="_blank" rel="noopener"><i>03</i>判搜与改写模型：设计与数据</a>
+            <a href="material/personal-agent-speculative.html#4" target="_blank" rel="noopener"><i>04</i>首答链路的改造</a>
+            <a href="material/personal-agent-speculative.html#5" target="_blank" rel="noopener"><i>05</i>评测：北极星与分段评</a>
+          </div>
+          <div class="pa-grp"><div class="pa-gt">02 首答链路</div>
+            <a href="material/personal-agent-speculative.html#6" target="_blank" rel="noopener"><i>06</i>首答上下文拼装：文字 RM vs 实时音频 RM</a>
+          </div>
+          <div class="pa-grp"><div class="pa-gt">03 代答链路</div>
+            <a href="material/personal-agent-speculative.html#7" target="_blank" rel="noopener"><i>07</i>题型与五条路径</a>
+            <a href="material/personal-agent-speculative.html#8" target="_blank" rel="noopener"><i>08</i>链路架构与分步实现</a>
+            <a href="material/personal-agent-speculative.html#9" target="_blank" rel="noopener"><i>09</i>评估维度与北极星</a>
+            <a href="material/personal-agent-speculative.html#10" target="_blank" rel="noopener"><i>10</i>Benchmark：三层与类别</a>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -509,13 +759,24 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         上下文节省 <em>60%+</em> · 相邻轮共享前缀 <em>0.4% → 96.3%</em> · 首步 prefill <em>18.4k → 4.9k</em> token · 首字延迟 <em>2.10s → 0.68s</em>
       </div>
 
-      <div class="chart-wrap">
-        <div class="chart-cap">详见汇报合集第 04 部分：
-          <a href="material/personal-agent-report.html#12" target="_blank" rel="noopener">场景与两个模型 ↗</a> ·
-          <a href="material/personal-agent-report.html#13" target="_blank" rel="noopener">五步压缩流程 ↗</a> ·
-          <a href="material/personal-agent-report.html#16" target="_blank" rel="noopener">Benchmark ↗</a> ·
-          <a href="material/personal-agent-report.html#18" target="_blank" rel="noopener">KV Cache ↗</a> ·
-          <a href="material/personal-agent-report.html#19" target="_blank" rel="noopener">酒店 7 轮端到端 ↗</a></div>
+      <div class="pa-idx">
+        <div class="pa-idx-head"><span>项目汇报索引</span><a class="pa-open" href="material/personal-agent-context.html#1" target="_blank" rel="noopener">上下文压缩与 KV Cache 复用 · 打开完整汇报 ↗</a></div>
+        <div class="pa-idx-grid">
+          <div class="pa-grp"><div class="pa-gt">装得下 · 记得对</div>
+            <a href="material/personal-agent-context.html#1" target="_blank" rel="noopener"><i>01</i>场景与两个模型</a>
+            <a href="material/personal-agent-context.html#2" target="_blank" rel="noopener"><i>02</i>五步压缩流程</a>
+            <a href="material/personal-agent-context.html#3" target="_blank" rel="noopener"><i>03</i>提示词：七节结构</a>
+            <a href="material/personal-agent-context.html#4" target="_blank" rel="noopener"><i>04</i>提示词：完整生产原文</a>
+          </div>
+          <div class="pa-grp"><div class="pa-gt">Benchmark</div>
+            <a href="material/personal-agent-context.html#5" target="_blank" rel="noopener"><i>05</i>Benchmark：评什么</a>
+            <a href="material/personal-agent-context.html#6" target="_blank" rel="noopener"><i>06</i>Benchmark：怎么测</a>
+          </div>
+          <div class="pa-grp"><div class="pa-gt">算得快 · 端到端</div>
+            <a href="material/personal-agent-context.html#7" target="_blank" rel="noopener"><i>07</i>KV Cache</a>
+            <a href="material/personal-agent-context.html#8" target="_blank" rel="noopener"><i>08</i>酒店 7 轮端到端</a>
+          </div>
+        </div>
       </div>
     </div>
 

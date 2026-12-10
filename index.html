@@ -8,10 +8,10 @@
 <style>
 :root{
   color-scheme:light;
-  --s1:#2a78d6;  --s1-tint:#eaf1fc;  /* 后训练与融合 */
-  --s2:#eb6834;  --s2-tint:#fdf0e9;  /* 分层建模 */
-  --s3:#1baf7a;  --s3-tint:#e9f8f2;  /* Agent 系统 */
-  --s4:#eda100;  --s4-tint:#fdf6e4;  /* 训推与时延优化 */
+  --s1:#2a78d6;  --s1-tint:#eaf1fc;
+  --s2:#eb6834;  --s2-tint:#fdf0e9;
+  --s3:#1baf7a;  --s3-tint:#e9f8f2;
+  --s4:#eda100;  --s4-tint:#fdf6e4;
   --text:#14233c; --muted:#64748b; --faint:#8e99aa;
   --grid:#e1e6ef; --border:#dfe8f6;
 }
@@ -29,25 +29,56 @@ body{
   padding:28px;margin-bottom:24px;
 }
 
-/* ---------- sticky nav ---------- */
-nav{
-  position:sticky;top:0;z-index:50;
-  background:rgba(247,249,253,.92);backdrop-filter:blur(10px);
-  border-bottom:1px solid var(--border);
-  padding:10px 0;margin-bottom:26px;
+.toc{
+  position:fixed;top:0;left:0;bottom:0;width:236px;z-index:60;
+  background:#fff;border-right:1px solid var(--border);
+  box-shadow:8px 0 30px rgba(37,80,145,.06);
+  display:flex;flex-direction:column;overflow-y:auto;
+  transition:transform .22s ease;
 }
-nav .page{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-nav .brand{font-size:15px;font-weight:900;margin-right:12px}
-nav a{
-  font-size:12.5px;font-weight:750;color:#475569;text-decoration:none;
-  background:#fff;border:1px solid var(--border);border-radius:20px;padding:5px 13px;
-  transition:all .15s;
+.toc-head{padding:22px 20px 14px;border-bottom:1px solid var(--grid)}
+.toc-brand{font-size:17px;font-weight:900}
+.toc-sub{font-size:11.5px;color:var(--muted);font-weight:650;margin-top:6px;line-height:1.6}
+.toc-list{display:flex;flex-direction:column;padding:12px 10px;gap:2px}
+.toc-list a{
+  display:flex;align-items:center;gap:9px;position:relative;
+  font-size:13.5px;font-weight:750;color:#475569;text-decoration:none;
+  padding:8px 10px;border-radius:10px;border-left:3px solid transparent;
+  transition:background .15s,color .15s;
 }
-nav a:hover{color:var(--s1);border-color:#b9d2f2;background:#f0f6fe}
-nav .spacer{flex:1}
-nav .contact{font-size:12px;color:var(--muted);font-weight:650}
+.toc-list a i{font-style:normal;font-size:10.5px;font-weight:850;color:var(--faint);font-family:ui-monospace,Menlo,monospace;min-width:18px}
+.toc-list a:hover{background:#f0f6fe;color:var(--s1)}
+.toc-list a.on{background:var(--s1-tint);color:var(--s1);border-left-color:var(--s1)}
+.toc-list a.on i{color:var(--s1)}
+.toc-fold{
+  margin-left:auto;border:0;background:transparent;cursor:pointer;
+  font-size:12px;color:var(--faint);padding:2px 6px;border-radius:6px;
+  transition:transform .18s;
+}
+.toc-fold:hover{background:#e6eef9;color:var(--s1)}
+.toc-grp.closed .toc-fold{transform:rotate(-90deg)}
+.toc-children{display:flex;flex-direction:column;gap:2px;margin:2px 0 4px 26px;padding-left:8px;border-left:1px dashed var(--grid)}
+.toc-grp.closed .toc-children{display:none}
+.toc-children a{flex-direction:column;align-items:flex-start;gap:1px;padding:6px 10px;font-size:12.5px}
+.toc-children a small{font-size:10.5px;font-weight:650;color:var(--faint);line-height:1.4}
+.toc-children a.on small{color:#5b86c4}
+.toc-foot{margin-top:auto;padding:14px 20px 18px;border-top:1px solid var(--grid);font-size:11px;color:var(--faint);font-weight:650;line-height:1.7}
+.toc-toggle{
+  position:fixed;top:14px;left:248px;z-index:61;
+  display:flex;align-items:center;gap:6px;cursor:pointer;
+  font:inherit;font-size:12px;font-weight:800;color:#475569;
+  background:#fff;border:1px solid var(--border);border-radius:20px;padding:6px 12px;
+  box-shadow:0 6px 18px rgba(37,80,145,.10);
+  transition:left .22s ease,color .15s;
+}
+.toc-toggle:hover{color:var(--s1);border-color:#b9d2f2}
+.toc-toggle .ico{font-size:13px;line-height:1}
+body{padding-left:236px;transition:padding-left .22s ease}
+body.toc-closed{padding-left:0}
+body.toc-closed .toc{transform:translateX(-100%);box-shadow:none}
+body.toc-closed .toc-toggle{left:14px}
+.page-top{height:24px}
 
-/* ---------- header ---------- */
 .head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:20px;margin-bottom:18px}
 .head h1{margin:0;font-size:34px;letter-spacing:1px}
 .head .sub{font-size:14.5px;color:var(--muted);font-weight:650;margin-top:8px;line-height:1.7}
@@ -61,7 +92,6 @@ nav .contact{font-size:12px;color:var(--muted);font-weight:650}
 }
 .lead b{color:var(--s1)}
 
-/* ---------- section headers ---------- */
 h2.sec{margin:0 0 4px;font-size:21px;display:flex;align-items:center;gap:12px}
 h2.sec .num{
   font-size:12px;font-weight:850;color:var(--s1);background:var(--s1-tint);
@@ -69,7 +99,6 @@ h2.sec .num{
 }
 .sec-sub{font-size:13px;color:var(--muted);margin:4px 0 18px;line-height:1.6}
 
-/* ---------- skill x experience map ---------- */
 .map-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:8px}
 .map-head .hint{font-size:12px;color:var(--muted)}
 .map-head .hint kbd{
@@ -125,11 +154,9 @@ h2.sec .num{
 [data-scope="s3"]{--pc:var(--s3);--pt:var(--s3-tint)}
 [data-scope="s4"]{--pc:var(--s4);--pt:var(--s4-tint)}
 
-/* ---------- tech chips ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chips span{font-size:11px;font-weight:750;color:#475569;background:#fff;border:1px solid var(--border);border-radius:20px;padding:3px 11px}
 
-/* ---------- project blocks ---------- */
 .proj{border:1px solid var(--border);border-radius:18px;background:#fff;padding:20px 22px;margin-bottom:16px}
 .proj .p-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
 .proj .p-head .p-name{font-size:16.5px;font-weight:850}
@@ -150,7 +177,6 @@ h2.sec .num{
 }
 .proj .p-res em{font-style:normal;font-weight:900;color:#1d6b21}
 
-/* ---------- inline charts (from interview deck) ---------- */
 .chart-wrap{margin:14px 0 4px;border:1px dashed #dbe5f3;border-radius:14px;padding:12px 14px 8px;background:#fcfdff}
 .chart-cap{font-size:11px;color:var(--faint);font-weight:700;margin:2px 4px 8px}
 .chart-cap a{color:var(--s1);text-decoration:none;font-weight:800;white-space:nowrap}
@@ -174,7 +200,6 @@ h2.sec .num{
 .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-wrap img{display:block;width:100%;height:auto;border-radius:10px}
 
-/* iteration-curve chart styles (scoped copy of chart asset) */
 .ic .axis{stroke:#8e99aa;stroke-width:1.35;fill:none}
 .ic .grid{stroke:#d7e3f4;stroke-width:1;stroke-dasharray:4 5}
 .ic .tick-label{fill:#6b7280;font-size:11px;font-weight:650}
@@ -200,7 +225,6 @@ h2.sec .num{
 @keyframes icFlow{to{stroke-dashoffset:-52}}
 @keyframes icTeacher{to{stroke-dashoffset:-30}}
 
-/* ---------- research comparison table ---------- */
 table.cmp{
   width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px;
   border:1px solid var(--border);border-radius:14px;overflow:hidden;
@@ -223,7 +247,6 @@ table.cmp .venue{font-weight:800;color:var(--s1)}
 .rflow .step{background:#fff;border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--text)}
 .rflow .arr{color:var(--s1);font-weight:900}
 
-/* ---------- education & awards ---------- */
 .edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .edu .e-block{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px}
 .edu .e-school{font-size:15px;font-weight:850;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -237,6 +260,10 @@ table.cmp .venue{font-weight:800;color:var(--s1)}
 
 footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.8}
 
+@media (max-width:1200px){
+  body,body.toc-closed{padding-left:0}
+  body:not(.toc-closed) .toc{box-shadow:12px 0 40px rgba(20,35,60,.18)}
+}
 @media (max-width:900px){
   .map{grid-template-columns:1fr}
   #links{display:none}
@@ -246,8 +273,8 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   table.cmp thead th:first-child{width:84px}
 }
 @media print{
-  nav{display:none}
-  body{background:#fff;padding:0}
+  .toc,.toc-toggle{display:none}
+  body,body.toc-closed{background:#fff;padding:0}
   .card{box-shadow:none;break-inside:avoid}
   #links path{opacity:.55}
 }
@@ -259,21 +286,31 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 </head>
 <body>
 
-<nav>
-  <div class="page">
-    <span class="brand">夏洋 · 简历</span>
-    <a href="#overview">总览</a>
-    <a href="#mapsec">技能图谱</a>
-    <a href="#intern">实习经历</a>
-    <a href="#research">科研经历</a>
-    <span class="spacer"></span>
-    <span class="contact">2027 届计算机硕士 · Agent 应用 / 后训练算法</span>
+<button class="toc-toggle" id="tocToggle" type="button" aria-controls="toc" aria-expanded="true" title="展开 / 收起目录"><span class="ico">☰</span><span class="lbl">目录</span></button>
+<aside class="toc" id="toc" aria-label="目录">
+  <div class="toc-head">
+    <div class="toc-brand">夏洋 · 简历</div>
+    <div class="toc-sub">2027 届计算机硕士<br>Agent 应用 / 后训练算法</div>
   </div>
-</nav>
+  <nav class="toc-list">
+    <a href="#overview" data-sec="overview"><i>00</i>总览 · 教育与荣誉</a>
+    <a href="#mapsec" data-sec="mapsec"><i>01</i>技能图谱</a>
+    <div class="toc-grp">
+      <a href="#intern" data-sec="intern" class="toc-parent"><i>02</i>实习经历<button class="toc-fold" type="button" aria-label="展开 / 收起实习经历" aria-expanded="true">▾</button></a>
+      <div class="toc-children">
+        <a href="#intern-gf" data-sec="intern-gf"><b>光帆科技</b><small>AgentOS · Agent 应用算法 · 2026.10–12</small></a>
+        <a href="#intern-mt" data-sec="intern-mt"><b>美团</b><small>履约平台技术部 · 后训练算法 · 2026.02–10</small></a>
+        <a href="#intern-ks" data-sec="intern-ks"><b>金山集团</b><small>AI 产品中心 · 训推算法 · 2025.11–2026.02</small></a>
+      </div>
+    </div>
+    <a href="#research" data-sec="research"><i>03</i>科研经历</a>
+  </nav>
+  <div class="toc-foot">M202474219@hust.edu.cn<br>18972968237</div>
+</aside>
 
 <div class="page">
+  <div class="page-top"></div>
 
-  <!-- ============ header ============ -->
   <div class="card" id="overview">
     <div class="head">
       <div>
@@ -331,7 +368,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </div>
   </div>
 
-  <!-- ============ skill map ============ -->
   <div class="card" id="mapsec">
     <div class="map-head">
       <h2 class="sec"><span class="num">01</span>技能 — 经历 关联图谱</h2>
@@ -371,7 +407,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
           <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span>
           <div class="e-body">
             <div class="e-title">Personal Agent 投机型执行与链路改造 <span class="e-metrics">首答正确率 84.8% · TTFA p90 0.8s</span></div>
-            <div class="e-line">判搜 / 首答 / 代答三条快速路径与主 Agent 竞速 · 0.6B 判搜 + 1.7B 改写蒸馏 · 文本 / 端到端音频双链路</div>
+            <div class="e-line">判搜 / 首答 / 代答三条快速路径与主 Agent 竞速 · 0.6B 判搜 + 2B 改写蒸馏 · 文本 / 端到端音频双链路</div>
           </div>
         </div>
 
@@ -379,7 +415,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
           <span class="e-dots"><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span>
           <div class="e-body">
             <div class="e-title">上下文压缩与 KV Cache 复用 <span class="e-metrics">上下文 −60% · 首字延迟 2.10s→0.68s</span></div>
-            <div class="e-line">五步压缩闭环 · 机制 / 输出 / 语义三轨 Benchmark · 上下文重排 + 轮间预热，共享前缀 0.4%→96.3%</div>
+            <div class="e-line">五步压缩闭环 · 流程漏斗 + 15 类信息内容评测 · 上下文重排 + 轮间预热，共享前缀 0.4%→96.3%</div>
           </div>
         </div>
 
@@ -467,12 +503,11 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </div>
   </div>
 
-  <!-- ============ internships ============ -->
   <div class="card" id="intern">
     <h2 class="sec"><span class="num">02</span>实习经历</h2>
     <p class="sec-sub">光帆科技（Agent 应用算法实习生 · AgentOS 部门）、美团（后训练算法实习生 · 履约平台技术部 · AIGC 与数字化组）与金山集团（训推算法实习生 · AI 产品中心训推技术部）</p>
 
-    <div class="org" style="margin:0 0 12px">光帆科技 · AgentOS 部门 · Agent 应用算法实习生（2026.10–2026.12）</div>
+    <div class="org" id="intern-gf" style="margin:0 0 12px">光帆科技 · AgentOS 部门 · Agent 应用算法实习生（2026.10–2026.12）</div>
 
     <div class="chart-wrap pa-fw-wrap" id="pa-fw">
       <div class="chart-cap">一轮对话的三个时刻与上下文底座：说话中 → 说完时 → 办事中，各有一条快速路径与主 Agent 竞速，跨天上下文由压缩与 KV 复用支撑 · 点击模块打开对应章节 ↗</div>
@@ -485,12 +520,10 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <marker id="fw-ahO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b07a1e"/></marker>
   </defs>
 
-  <!-- 时间列底色 -->
   <rect x="140" y="52" width="370" height="568" rx="10" fill="#eef3f9"/>
   <rect x="530" y="52" width="370" height="568" rx="10" fill="#edf5f1"/>
   <rect x="920" y="52" width="430" height="568" rx="10" fill="#f3eff8"/>
 
-  <!-- 时间轴 -->
   <line x1="150" y1="30" x2="1335" y2="30" stroke="#9aa3ad" stroke-width="2" marker-end="url(#fw-ah)"/>
   <text x="1340" y="22" font-size="11.5" text-anchor="end" fill="#5d6570">一轮对话的时间</text>
   <g font-size="14" font-weight="700" text-anchor="middle">
@@ -499,7 +532,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <rect x="1075" y="18" width="120" height="26" rx="13" fill="#fff" stroke="#6b4fa0"/><text x="1135" y="36" style="fill:#6b4fa0">③ 办事中</text>
   </g>
 
-  <!-- 泳道标签 -->
   <g font-size="13" font-weight="700" text-anchor="middle">
     <rect x="14" y="66" width="112" height="56" rx="8" fill="#1d2a26"/><text x="70" y="99" style="fill:#fff">用户</text>
     <rect x="14" y="140" width="112" height="250" rx="8" fill="#1d2a26"/>
@@ -510,7 +542,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <text x="70" y="708" style="fill:#fff">上下文底座</text><text x="70" y="728" font-weight="400" font-size="12" style="fill:#f3e3c0">跨天常驻</text>
   </g>
 
-  <!-- 用户泳道 -->
   <g font-size="13" text-anchor="middle">
     <rect x="150" y="66" width="350" height="56" rx="10" fill="#fff" stroke="#d5d9de"/>
     <text x="325" y="89">边说边传音频流</text><text x="325" y="108" font-size="12" fill="#5d6570" style="fill:#5d6570">「今天北京天气怎么样」「那明天呢…」</text>
@@ -519,11 +550,10 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <rect x="930" y="66" width="410" height="56" rx="10" fill="#fff" stroke="#d5d9de"/>
     <text x="1135" y="89">办事 Agent 追问时少被打扰</text><text x="1135" y="108" font-size="12" style="fill:#5d6570">能代答的直接答；用户回答后，原话快速转成选项交回</text>
   </g>
-  <!-- 说完·定稿 -->
+
   <line x1="520" y1="56" x2="520" y2="610" stroke="#1b1e22" stroke-width="1.4" stroke-dasharray="5 4"/>
   <rect x="487" y="124" width="66" height="18" rx="4" fill="#1b1e22"/><text x="520" y="137" font-size="11" text-anchor="middle" style="fill:#fff">说完 · 定稿</text>
 
-  <!-- ========== 01 判搜 ========== -->
   <a href="material/personal-agent-speculative.html#1" target="_blank">
     <rect class="mod" x="150" y="148" width="350" height="242" rx="12" fill="#fff" stroke="#2f5f9e" stroke-width="1.6"/>
     <rect x="150" y="148" width="350" height="5" rx="2" fill="#2f5f9e"/>
@@ -533,14 +563,13 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <g font-size="12.5" text-anchor="middle">
       <rect x="168" y="205" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="224">ASR 流式出字，几百 ms 一版</text>
       <rect x="168" y="245" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="264"><tspan font-weight="700">0.6B 决策模型</tspan>：这句要不要搜</text>
-      <rect x="168" y="285" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="304"><tspan font-weight="700">蒸馏 1.7B 改写</tspan>：依赖上文的口语 → 短查询</text>
+      <rect x="168" y="285" width="314" height="28" rx="7" fill="#e6eef8"/><text x="325" y="304"><tspan font-weight="700">蒸馏 2B 改写</tspan>：依赖上文的口语 → 短查询</text>
       <rect x="168" y="325" width="314" height="28" rx="7" fill="#fff7dd" stroke="#d9962b" stroke-dasharray="4 3"/><text x="325" y="344">预搜 → 结果先缓存（投机，未生效）</text>
     </g>
     <g stroke="#2f5f9e" stroke-width="1.4"><line x1="325" y1="233" x2="325" y2="244" marker-end="url(#fw-ahB)"/><line x1="325" y1="273" x2="325" y2="284" marker-end="url(#fw-ahB)"/><line x1="325" y1="313" x2="325" y2="324" marker-end="url(#fw-ahB)"/></g>
     <text x="325" y="376" font-size="12.5" text-anchor="middle"><tspan style="fill:#5d6570">搜回结果足够回答 </tspan><tspan class="mono" style="fill:#9aa3ad">44.5%</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#2f5f9e">71.0%</tspan></text>
   </a>
 
-  <!-- ========== 02 首答 ========== -->
   <a href="material/personal-agent-speculative.html#6" target="_blank">
     <rect class="mod" x="540" y="148" width="350" height="242" rx="12" fill="#fff" stroke="#1f6f5c" stroke-width="1.6"/>
     <rect x="540" y="148" width="350" height="5" rx="2" fill="#1f6f5c"/>
@@ -563,12 +592,11 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </g>
   </a>
 
-  <!-- ========== 03 代答 ========== -->
   <a href="material/personal-agent-speculative.html#7" target="_blank">
     <rect class="mod" x="930" y="148" width="410" height="242" rx="12" fill="#fff" stroke="#6b4fa0" stroke-width="1.6"/>
     <rect x="930" y="148" width="410" height="5" rx="2" fill="#6b4fa0"/>
     <text x="946" y="176" font-size="16" font-weight="700" style="fill:#6b4fa0">03 代答链路</text>
-    <text x="1326" y="176" font-size="11.5" text-anchor="end" style="fill:#6b4fa0">4 页 →</text>
+    <text x="1326" y="176" font-size="11.5" text-anchor="end" style="fill:#6b4fa0">3 页 →</text>
     <text x="946" y="195" font-size="12" style="fill:#5d6570">办事 Agent 追问时，抢在工作模型之前替用户作答或转达</text>
     <g font-size="12.5" text-anchor="middle">
       <rect x="948" y="205" width="374" height="28" rx="7" fill="#efe7f7"/><text x="1135" y="224">资格判断：这道追问能不能代答</text>
@@ -581,11 +609,10 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <text x="1135" y="376" font-size="12.5" text-anchor="middle"><tspan style="fill:#5d6570">响应 TTFA p90 </tspan><tspan class="mono" style="fill:#9aa3ad">7s</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#6b4fa0">0.7s</tspan><tspan style="fill:#5d6570">　· 自建 benchmark</tspan></text>
   </a>
 
-  <!-- 快速路径间的衔接 -->
   <line x1="482" y1="339" x2="557" y2="219" stroke="#b07a1e" stroke-width="2" marker-end="url(#fw-ahO)"/>
   <rect x="482" y="262" width="76" height="34" rx="6" fill="#fff7dd" stroke="#d9962b"/>
   <text x="520" y="276" font-size="11" text-anchor="middle">资料注入</text><text x="520" y="290" font-size="11" text-anchor="middle" class="mono">≤ +400ms</text>
-  <!-- 用户 ↔ 快速路径 -->
+
   <line x1="325" y1="122" x2="325" y2="147" stroke="#2f5f9e" stroke-width="1.6" marker-end="url(#fw-ahB)"/>
   <line x1="715" y1="147" x2="715" y2="123" stroke="#1f6f5c" stroke-width="1.6" marker-end="url(#fw-ahG)"/>
   <line x1="1095" y1="123" x2="1095" y2="147" stroke="#6b4fa0" stroke-width="1.6" marker-end="url(#fw-ahP)"/>
@@ -593,7 +620,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   <text x="1090" y="140" font-size="10.5" text-anchor="end" style="fill:#6b4fa0">用户原话</text>
   <text x="1180" y="140" font-size="10.5" style="fill:#6b4fa0">追问 / 已代答告知</text>
 
-  <!-- ========== 主 Agent 慢路径 ========== -->
   <g font-size="13" text-anchor="middle">
     <rect x="150" y="430" width="350" height="130" rx="12" fill="#f6f6f3" stroke="#9aa3ad" stroke-dasharray="6 4"/>
     <text x="325" y="462" font-weight="700" style="fill:#5d6570">改造前：全部串行</text>
@@ -625,27 +651,25 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <text x="1225" y="510" font-size="13" class="mono" font-weight="700" style="fill:#b3261e">3.5 – 4 s</text>
     <text x="1225" y="534" font-size="11.5" style="fill:#5d6570">（竞速中常落败）</text>
   </g>
-  <!-- 慢路径连线 -->
+
   <line x1="890" y1="495" x2="928" y2="495" stroke="#5d6570" stroke-width="1.5" marker-end="url(#fw-ah)"/>
   <text x="909" y="488" font-size="10.5" text-anchor="middle" style="fill:#5d6570">派单</text>
   <line x1="1120" y1="495" x2="1158" y2="495" stroke="#9aa3ad" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#fw-ah)"/>
-  <!-- 首答 → 主 Agent -->
+
   <line x1="796" y1="391" x2="796" y2="429" stroke="#b07a1e" stroke-width="1.8" marker-end="url(#fw-ahO)"/>
   <text x="804" y="414" font-size="11" style="fill:#8a5a00">承接 → 交后台</text>
-  <!-- 办事 ↔ 代答 -->
+
   <line x1="990" y1="429" x2="990" y2="391" stroke="#6b4fa0" stroke-width="1.8" marker-end="url(#fw-ahP)"/>
   <text x="984" y="414" font-size="11" text-anchor="end" style="fill:#6b4fa0">追问</text>
   <line x1="1060" y1="391" x2="1060" y2="429" stroke="#6b4fa0" stroke-width="1.8" marker-end="url(#fw-ahP)"/>
   <text x="1066" y="414" font-size="11" style="fill:#6b4fa0">交回答案</text>
 
-  <!-- 竞速徽标 -->
   <g font-size="11.5" font-weight="700" text-anchor="middle">
     <rect x="640" y="401" width="96" height="22" rx="11" fill="#b3261e"/><text x="688" y="416" style="fill:#fff">⚡ 竞速：先开口</text>
     <rect x="1170" y="401" width="110" height="22" rx="11" fill="#b3261e"/><text x="1225" y="416" style="fill:#fff">⚡ 竞速：先作答</text>
     <rect x="270" y="401" width="110" height="22" rx="11" fill="#b3261e"/><text x="325" y="416" style="fill:#fff">⚡ 搜索提前到说话中</text>
   </g>
 
-  <!-- ========== 04 上下文底座 ========== -->
   <a href="material/personal-agent-context.html#1" target="_blank">
     <rect class="mod" x="150" y="636" width="1190" height="160" rx="12" fill="#fffaf0" stroke="#b07a1e" stroke-width="1.6"/>
     <rect x="150" y="636" width="1190" height="5" rx="2" fill="#d9962b"/>
@@ -661,9 +685,9 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 
       <rect x="556" y="678" width="378" height="106" rx="9" fill="#fff" stroke="#e6cf9e"/>
       <text x="572" y="702" font-size="14.5" font-weight="700">记得对</text>
-      <text x="572" y="724" style="fill:#5d6570">解决来源混淆 · 状态误记 · 多次压缩衰减</text>
-      <text x="572" y="746" style="fill:#5d6570">机制 / 输出 / 语义 三轨 benchmark</text>
-      <text x="572" y="770">+ 四层隔离问答</text>
+      <text x="572" y="724" style="fill:#5d6570">针对压缩后 写错 · 漏掉 · 过期 三类问题</text>
+      <text x="572" y="746" style="fill:#5d6570">自建两类 benchmark</text>
+      <text x="572" y="770">流程漏斗 + 15 类信息内容评测</text>
 
       <rect x="946" y="678" width="378" height="106" rx="9" fill="#fff" stroke="#e6cf9e"/>
       <text x="962" y="702" font-size="14.5" font-weight="700">算得快</text>
@@ -674,7 +698,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </g>
   </a>
 
-  <!-- 底座 → 上层 -->
   <line x1="735" y1="635" x2="735" y2="562" stroke="#b07a1e" stroke-width="2" marker-end="url(#fw-ahO)"/>
   <text x="743" y="596" font-size="11" style="fill:#8a5a00">压缩后的交接单 + 近期原文</text>
   <text x="743" y="611" font-size="11" style="fill:#8a5a00">稳定前缀 → KV Cache 命中</text>
@@ -685,7 +708,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   <path d="M142,635 L142,300 L148,300" stroke="#b07a1e" stroke-width="1.5" stroke-dasharray="5 4" fill="none" marker-end="url(#fw-ahO)"/>
   <text x="150" y="596" font-size="11" style="fill:#8a5a00">上文（改写补全指代）</text>
 
-  <!-- 图例 -->
   <g font-size="11.5" style="fill:#5d6570">
     <line x1="150" y1="806" x2="178" y2="806" stroke="#5d6570" stroke-width="1.5" marker-end="url(#fw-ah)"/><text x="184" y="810" style="fill:#5d6570">实线：生效的数据流</text>
     <line x1="320" y1="806" x2="348" y2="806" stroke="#b07a1e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#fw-ahO)"/><text x="354" y="810" style="fill:#5d6570">虚线：从常驻上下文读取</text>
@@ -694,7 +716,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 </svg>
     </div>
 
-    <!-- 光帆 · 项目 1 -->
     <div class="proj" id="p5">
       <div class="p-head">
         <span class="p-name">Personal Agent 投机型执行与链路改造</span>
@@ -705,7 +726,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </p>
       <div class="kv">
         <span class="k">判搜链路</span>
-        <span class="v"><b>（说话中）</b>直接由主 Agent 搜索时延高，将判搜前移到听觉层：ASR 流式边听边判，<b>0.6B 决策模型</b>判断要不要搜；<b>蒸馏 1.7B 搜索词改写模型</b>，将依赖上文的口语改写为可检索的短查询，"搜回结果足够回答"比例 <b>44.5% → 71.0%</b></span>
+        <span class="v"><b>（说话中）</b>直接由主 Agent 搜索时延高，将判搜前移到听觉层：ASR 流式边听边判，<b>0.6B 决策模型</b>判断要不要搜；<b>蒸馏 2B 搜索词改写模型</b>，将依赖上文的口语改写为可检索的短查询，"搜回结果足够回答"比例 <b>44.5% → 71.0%</b></span>
         <span class="k">首答链路</span>
         <span class="v"><b>（说完时）</b>迅速响应用户指令，将首答 Agent 职责建模为<b>"直接答 / 承接交后台"</b>，搭建<b>文本模型（Gemma + TTS）</b>与<b>端到端音频模型</b>两条链路，直接基于预搜预取资料作答</span>
         <span class="k">代答链路</span>
@@ -731,14 +752,12 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
           <div class="pa-grp"><div class="pa-gt">03 代答链路</div>
             <a href="material/personal-agent-speculative.html#7" target="_blank" rel="noopener"><i>07</i>题型与五条路径</a>
             <a href="material/personal-agent-speculative.html#8" target="_blank" rel="noopener"><i>08</i>链路架构与分步实现</a>
-            <a href="material/personal-agent-speculative.html#9" target="_blank" rel="noopener"><i>09</i>评估维度与北极星</a>
-            <a href="material/personal-agent-speculative.html#10" target="_blank" rel="noopener"><i>10</i>Benchmark：三层与类别</a>
+            <a href="material/personal-agent-speculative.html#9" target="_blank" rel="noopener"><i>09</i>Benchmark：三层与类别</a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 光帆 · 项目 2 -->
     <div class="proj" id="p6">
       <div class="p-head">
         <span class="p-name">上下文压缩与 KV Cache 复用</span>
@@ -751,9 +770,9 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         <span class="k">装得下</span>
         <span class="v">设计<b>"触发与选区 → 输入整理 → 预算与提示词 → 验收与写回 → 下一轮继续"</b>五步闭环，上下文节省 <b>60%+</b></span>
         <span class="k">记得对</span>
-        <span class="v">解决<b>"来源混淆、状态误记、多次压缩衰减"</b>三类问题，自建<b>"机制 / 输出 / 语义"三轨 Benchmark</b> 和四层隔离问答</span>
+        <span class="v">针对压缩后<b>"写错、漏掉、过期"</b>三类问题，自建<b>"流程漏斗 + 15 类信息内容评测"</b>两类 Benchmark</span>
         <span class="k">算得快</span>
-        <span class="v"><b>重排上下文</b>和<b>轮间预热</b>，相邻轮共享前缀 <b>0.4% → 96.3%</b>，首步 prefill <b>18.4k → 4.9k token</b></span>
+        <span class="v"><b>重排上下文</b>和<b>轮间预热</b>，相邻轮共享前缀 <b>0.4% → 96.3%</b>，首步 prefill <b>18.4k → 4.9k token</b>，首字延迟 <b>2.10s → 0.68s</b></span>
       </div>
       <div class="p-res">
         上下文节省 <em>60%+</em> · 相邻轮共享前缀 <em>0.4% → 96.3%</em> · 首步 prefill <em>18.4k → 4.9k</em> token · 首字延迟 <em>2.10s → 0.68s</em>
@@ -769,8 +788,8 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
             <a href="material/personal-agent-context.html#4" target="_blank" rel="noopener"><i>04</i>提示词：完整生产原文</a>
           </div>
           <div class="pa-grp"><div class="pa-gt">Benchmark</div>
-            <a href="material/personal-agent-context.html#5" target="_blank" rel="noopener"><i>05</i>Benchmark：评什么</a>
-            <a href="material/personal-agent-context.html#6" target="_blank" rel="noopener"><i>06</i>Benchmark：怎么测</a>
+            <a href="material/personal-agent-context.html#5" target="_blank" rel="noopener"><i>05</i>Benchmark：流程评估</a>
+            <a href="material/personal-agent-context.html#6" target="_blank" rel="noopener"><i>06</i>Benchmark：内容评估</a>
           </div>
           <div class="pa-grp"><div class="pa-gt">算得快 · 端到端</div>
             <a href="material/personal-agent-context.html#7" target="_blank" rel="noopener"><i>07</i>KV Cache</a>
@@ -780,9 +799,8 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
 
-    <div class="org" style="margin:22px 0 12px">美团 · 履约平台技术部 · AIGC 与数字化组 · 后训练算法实习生（2026.02–2026.10）</div>
+    <div class="org" id="intern-mt" style="margin:22px 0 12px">美团 · 履约平台技术部 · AIGC 与数字化组 · 后训练算法实习生（2026.02–2026.10）</div>
 
-    <!-- 美团 · 项目 1 -->
     <div class="proj" id="p1">
       <div class="p-head">
         <span class="p-name">履约垂域模型后训练 —— 审核场景多任务学习</span>
@@ -882,7 +900,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
 
-    <!-- 美团 · 项目 2 -->
     <div class="proj" id="p2">
       <div class="p-head">
         <span class="p-name">安全护栏 / 自动化 badcase 识别</span>
@@ -916,7 +933,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
 
-    <!-- 美团 · 项目 3 -->
     <div class="proj" id="p3">
       <div class="p-head">
         <span class="p-name">骑手招聘 Agent（企微多轮）</span>
@@ -933,7 +949,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         <span class="k">模型训练</span>
         <span class="v">构建 <b>SFT→Agentic RL 两阶段</b>训练流程；基于潜在顾虑设计<b>非对称在线自蒸馏</b>，引导模型主动探查用户顾虑；融合<b>用户状态转移奖励与语义质量奖励</b>，联合优化状态推进与拟人性 / 说服力</span>
         <span class="k">评测归因</span>
-        <span class="v">构建自动检测 Benchmark，结合线上抽检开展 <b>bad case 聚类归因</b>，驱动数据、Skills 和 Guardrail 迭代</span>
+        <span class="v">构建 Benchmark，对 <b>bad case 聚类归因</b>，驱动数据、Skills 和护栏迭代</span>
       </div>
       <div class="p-res">
         bad case 下降 <em>0.8pp</em> · 约面率提升 <em>12pp</em>
@@ -1073,9 +1089,8 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
 
-    <div class="org" style="margin:22px 0 12px">金山集团 · AI 产品中心 · 训推技术部 · 训推算法实习生（2025.11–2026.02）</div>
+    <div class="org" id="intern-ks" style="margin:22px 0 12px">金山集团 · AI 产品中心 · 训推技术部 · 训推算法实习生（2025.11–2026.02）</div>
 
-    <!-- 金山 -->
     <div class="proj" id="p4">
       <div class="p-head">
         <span class="p-name">强化学习流水线优化（训推资源规划与调参）</span>
@@ -1103,7 +1118,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </div>
   </div>
 
-  <!-- ============ research ============ -->
   <div class="card" id="research">
     <h2 class="sec"><span class="num">03</span>科研经历 —— 细粒度模型融合</h2>
     <p class="sec-sub">
@@ -1230,7 +1244,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 </div>
 
 <script>
-/* ---------- skill map links ---------- */
+
 const LINKS = [
   ["s1","e8"],["s1","e1"],["s1","e3"],["s1","e5"],["s1","e6"],["s1","e7"],
   ["s2","e8"],["s2","e1"],["s2","e2"],["s2","e3"],
@@ -1305,6 +1319,50 @@ exps.forEach(e => {
 new ResizeObserver(draw).observe(mapEl);
 window.addEventListener("load", draw);
 draw();
+
+(function(){
+  const body = document.body, btn = document.getElementById("tocToggle");
+  const KEY = "resume-toc-open", narrow = () => window.matchMedia("(max-width:1200px)").matches;
+  const saved = localStorage.getItem(KEY);
+  function setOpen(open, persist){
+    body.classList.toggle("toc-closed", !open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.querySelector(".lbl").textContent = open ? "收起" : "目录";
+    if(persist) localStorage.setItem(KEY, open ? "1" : "0");
+    setTimeout(draw, 240);
+  }
+  setOpen(narrow() ? false : saved !== "0", false);
+  btn.addEventListener("click", () => setOpen(body.classList.contains("toc-closed"), !narrow()));
+
+  const grp = document.querySelector(".toc-grp"), fold = grp.querySelector(".toc-fold");
+  fold.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    const closed = grp.classList.toggle("closed");
+    fold.setAttribute("aria-expanded", String(!closed));
+  });
+
+  const links = [...document.querySelectorAll(".toc-list a[data-sec]")];
+  links.forEach(a => a.addEventListener("click", e => {
+    const t = document.getElementById(a.dataset.sec);
+    if(!t) return;
+    e.preventDefault();
+    t.scrollIntoView({behavior:"smooth", block:"start"});
+    history.replaceState(null, "", "#" + a.dataset.sec);
+    if(narrow()) setOpen(false, false);
+  }));
+
+  const targets = links.map(a => document.getElementById(a.dataset.sec)).filter(Boolean);
+  function spy(){
+    const y = window.scrollY + 120;
+    let cur = targets[0];
+    targets.forEach(t => { if(t.getBoundingClientRect().top + window.scrollY <= y) cur = t; });
+    const parentOn = cur && cur.id.startsWith("intern");
+    links.forEach(a => a.classList.toggle("on", a.dataset.sec === cur.id || (parentOn && a.dataset.sec === "intern")));
+  }
+  window.addEventListener("scroll", spy, {passive:true});
+  window.addEventListener("resize", spy);
+  spy();
+})();
 </script>
 </body>
 </html>

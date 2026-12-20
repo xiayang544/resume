@@ -1114,7 +1114,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 <div class="el" style="left:1196px;top:364px;text-align:left">模型可归因</div>
 <div data-id="deploy" tabindex="0" class="n blue" style="left:418px;top:428px;width:234px;height:100px">
   <b>部署 π<sub>θk</sub></b>
-  <span>承接 X% 企微招聘流量<br>与现网 π<sup>★</sup> 同期分流</span>
+  <span>承接 30% 企微招聘流量<br>与现网 π<sup>★</sup> 同期分流</span>
 </div>
 <div data-id="center" tabindex="0" class="center-note" style="left:700px;top:432px;width:420px">
   <div class="big">π<sub>θk</sub> &nbsp;⟶&nbsp; π<sub>θk+1</sub></div>
@@ -1473,7 +1473,7 @@ engine:{c:'--ok',t:'数据引擎',h:`
 <li><b>状态对齐精修</b>：话术必须与实际执行的业务状态一致。</li></ul>`},
 
 sft:{c:'--ok',t:'冷启动 SFT',h:`
-<p class="lead">在 D<sub>0</sub> 上做 masked NLL，θ<sub>base</sub>（Qwen3-32B）→ θ<sub>0</sub>。</p>
+<p class="lead">在 D<sub>0</sub> 上做 masked NLL，θ<sub>base</sub>（Gemma4-31B）→ θ<sub>0</sub>。</p>
 <h4>目标</h4>
 <div class="fx">ℒ(θ) = −<span class="frac"><span>Σ<sub><i>t</i></sub> <i>m</i><sub><i>t</i></sub> log π<sub>θ</sub>(<i>y</i><sub><i>t</i></sub> | <i>x</i>, <i>y</i><sub>&lt;<i>t</i></sub>)</span><span>Σ<sub><i>t</i></sub> <i>m</i><sub><i>t</i></sub></span></span></div>
 <ul><li><span class="m"><i>m</i><sub><i>t</i></sub></span>=1 仅对 Agent 生成的 token（文本 + 工具调用）；系统注入、工具返回、用户消息只作条件。</li></ul>
@@ -1513,7 +1513,7 @@ attr:{c:'--warn',t:'归因 '+EXT,h:`
 
 deploy:{c:'--accent',t:'部署 π<sub>θk</sub>',h:`
 <p class="lead">在役版本：既服务业务，也生产下一轮训练原料。</p>
-<ul><li>承接 X% 企微流量，与 π<sup>★</sup> 同期分流对照。</li>
+<ul><li>承接 30% 企微流量，与 π<sup>★</sup> 同期分流对照。</li>
 <li>读取最新运行上下文 c。</li>
 <li>自身轨迹进入在线质检。</li></ul>`},
 

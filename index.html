@@ -482,17 +482,17 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         <div class="pillar" data-scope="s3" data-skill="s3" data-goto="p5">
           <div class="p-name"><span class="p-dot"></span>Agent 系统</div>
           <div class="p-sub">Harness 设计、用户模拟、奖励设计、Guardrail 与长程上下文压缩，构建 Benchmark 归因驱动迭代</div>
-          <span class="p-n">4 项</span>
+          <span class="p-n">3 项</span>
         </div>
         <div class="pillar" data-scope="s1" data-skill="s1" data-goto="p1">
           <div class="p-name"><span class="p-dot"></span>后训练与融合</div>
           <div class="p-sub">SFT / RL / Agentic RL 与在线 / 离线蒸馏，深入研究多任务学习与模型融合，缓解任务冲突与遗忘</div>
-          <span class="p-n">6 项</span>
+          <span class="p-n">5 项</span>
         </div>
         <div class="pillar" data-scope="s2" data-skill="s2" data-goto="p1">
           <div class="p-name"><span class="p-dot"></span>分层建模</div>
           <div class="p-sub">LLM、BERT、Kev 等模型训练经验，结合级联、任务路由、思维链按需加载，实现难易样本分流</div>
-          <span class="p-n">4 项</span>
+          <span class="p-n">3 项</span>
         </div>
         <div class="pillar" data-scope="s4" data-skill="s4" data-goto="p4">
           <div class="p-name"><span class="p-dot"></span>训推与时延优化</div>
@@ -535,14 +535,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
           <div class="e-body">
             <div class="e-title">安全护栏 / badcase 自动识别 <span class="e-metrics">F1 ≥ 85% · 建设周期 → 天级</span></div>
             <div class="e-line">15+ 类标签体系 · Regex + BERT/Laya/Kev 级联 · 标签自迭代框架 · SQLite+Web 检测平台</div>
-          </div>
-        </div>
-
-        <div class="exp" data-exp="e3" data-skills="s1 s2 s3" data-goto="p3">
-          <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i></span>
-          <div class="e-body">
-            <div class="e-title">骑手招聘 Agent 的构建和 RSI 迭代 <span class="e-metrics">仿真准确率 94.1% · Bad Case 6.42%→1.97%</span></div>
-            <div class="e-line">LangGraph + FSM · 冷启动 / 迭代两条数据管线 · Gemma4-31B 冷启动 SFT → OPSD 有据 RSI · SOP 场景编译器 + 仿真评测</div>
           </div>
         </div>
 
@@ -1388,143 +1380,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
     </div>
 
-    <div class="proj" id="p3">
-      <div class="p-head">
-        <span class="p-name">骑手招聘 Agent 的构建和 RSI 迭代</span>
-        <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>后训练与融合</b><b>分层建模</b></span>
-      </div>
-      <p class="p-bg">
-        <b>背景：</b>面向骑手招聘，基于 <b>LangGraph + FSM</b> 搭建企微多轮招聘 Agent，完成信息收集、岗位匹配、答疑、约面流程推进。
-      </p>
-      <div class="kv">
-        <span class="k">数据</span>
-        <span class="v">搭建<b>冷启动与迭代两条数据管线</b>：冷启动管线对历史会话做<b>语言、结构、语义三层准入</b>，再经分层采样、表达精修；迭代管线对线上会话经<b>质检 → 归因 → 首错定位 → 最小反事实修复</b>，按场景、跨 SOP 采样，构造单步纠错数据</span>
-        <span class="k">模型</span>
-        <span class="v">基于 <b>Gemma4-31B</b>，构建<b>冷启动 SFT → OPSD</b>，以质检证据和归因结论为依据进行单步纠错，实现<b>有据 RSI</b></span>
-        <span class="k">评测</span>
-        <span class="v">构建 <b>SOP 驱动的场景编译器与仿真评测体系</b>，SOP 变更后自动重编译，模拟用户按信号门控逐轮获取信息；与离线质检<b>合成晋升门禁</b></span>
-      </div>
-      <div class="p-res">
-        支撑模型 <em>5 轮</em>迭代 · 较 GPT 5.4，仿真准确率 <em>93.0% → 94.1%</em> · Bad Case 率 <em>6.42% → 1.97%</em>
-      </div>
-
-      <div class="chart-wrap care-wrap">
-        <div class="chart-cap">骑手招聘 CARE 框架：Phase I 冷启动 SFT · Phase II 在线质检 → 归因 → 修复构造 → OPSD 进化 → 评估晋升循环 · 点击节点查看细节</div>
-        <div class="care" id="care-inline"><div class="care-fit"><div class="canvas">
-<svg viewBox="0 0 1420 1010" aria-hidden="true">
-  <defs>
-    <marker id="care-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--edge)"/>
-    </marker>
-    <marker id="care-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--edgectx)"/>
-    </marker>
-    <marker id="care-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--purple)"/>
-    </marker>
-    </defs>
-  <path class="e" d="M165,268 L165,297"/>
-  <path class="e" d="M165,369 L165,391"/>
-  <path class="e" d="M282,431 C330,431 360,448 416,460"/>
-  <path class="ec" d="M1058,140 L668,140"/>
-  <path class="ec" d="M470,194 L470,428"/>
-  <path class="ec" d="M418,170 L372,170 L372,866 L571,866"/>
-  <path class="e" d="M556,428 C552,392 592,358 651,345"/>
-  <path class="e" d="M842,296 L946,296"/>
-  <path class="e" d="M1150,248 L1150,196"/>
-  <path class="e" d="M1140,344 C1182,378 1208,400 1234,426"/>
-  <path class="e" d="M1214,528 C1206,566 1166,596 1128,608"/>
-  <path class="e" d="M908,658 L856,660"/>
-  <path class="e" d="M652,608 C620,576 566,546 526,530"/>
-  <path class="ep" d="M735,768 L735,714"/>
-  <path class="ep" d="M836,866 L876,866"/>
-</svg>
-<div class="phase p1" style="left:30px;top:152px;width:270px;height:330px"></div>
-<div data-id="p1" tabindex="0" class="phase-title p1" style="left:30px;top:124px">Phase&nbsp;I · 冷启动（一次）</div>
-<div data-id="logs" tabindex="0" class="n green" style="left:50px;top:186px;width:230px;height:82px">
-  <b>生产会话日志</b>
-  <span>现网 π<sup>★</sup> 的企微招聘对话<br>+ 关联的招聘专员人工会话</span>
-</div>
-<div data-id="engine" tabindex="0" class="n green" style="left:50px;top:297px;width:230px;height:72px">
-  <b>数据引擎</b>
-  <span>准入 · 三层注水分配 · 状态对齐精修</span>
-</div>
-<div data-id="sft" tabindex="0" class="n green" style="left:50px;top:392px;width:230px;height:80px">
-  <b>冷启动 SFT</b>
-  <span class="k fm">ℒ = −Σ<sub>t</sub> m<sub>t</sub> log π<sub>θ</sub>(y<sub>t</sub> | x, y<sub>&lt;t</sub>)</span>
-  <span class="k fm">m<sub>t</sub>=1 仅 Agent token · θ<sub>base</sub>→θ<sub>0</sub></span>
-</div>
-<div class="el" style="left:316px;top:412px">θ<sub>0</sub></div>
-<div class="phase p2" style="left:330px;top:72px;width:1060px;height:900px"></div>
-<div data-id="p2" tabindex="0" class="phase-title p2" style="left:560px;top:44px">Phase&nbsp;II · 质检 · 进化 · 评估（循环，k = 0, 1, 2, …）</div>
-<div data-id="ctx" tabindex="0" class="n plain" style="left:418px;top:102px;width:250px;height:92px">
-  <b>运行上下文 c</b>
-  <span>招聘 SOP · 资格规则 · 城市站点政策<br>工具 schema · prompt ——可随时修订</span>
-</div>
-<div class="el ctx" style="left:700px;top:126px">修订后的 SOP · 站点表 · 工具</div>
-<div class="el ctx ml" style="left:478px;top:290px;text-align:left;background:none">经“输入”<br>到达线上</div>
-<div class="el ctx ml" style="left:386px;top:600px;text-align:left;background:none">经“重编译”<br>到达测试</div>
-<div data-id="fix" tabindex="0" class="n red" style="left:1058px;top:102px;width:252px;height:94px">
-  <b>组件修复</b>
-  <span>知识库/SOP · 工具/站点表 · harness<br>（复聊·托管·护栏）· 质检器 · 平台</span>
-</div>
-<div class="el" style="left:1158px;top:208px;text-align:left">非模型原因</div>
-<div data-id="qa" tabindex="0" class="n orange" style="left:602px;top:250px;width:240px;height:94px">
-  <b>在线质检</b>
-  <span>证据盲化：筛查 → 三层准入<br>→ 深度分析 → 独立复核 → 发布门</span>
-  <div class="ext">外部模型</div>
-</div>
-<div class="el" style="left:852px;top:258px">确认的<br>Bad Case</div>
-<div class="el" style="left:566px;top:380px;text-align:right;background:none">自身轨迹</div>
-<div data-id="attr" tabindex="0" class="n orange" style="left:946px;top:250px;width:240px;height:94px">
-  <b>归因</b>
-  <span>模型 vs 组件（证据包 + 受控重放）<br>→ 诊断 d</span>
-  <div class="ext">外部模型</div>
-</div>
-<div class="el" style="left:1196px;top:364px;text-align:left">模型可归因</div>
-<div data-id="deploy" tabindex="0" class="n blue" style="left:418px;top:428px;width:234px;height:100px">
-  <b>部署 π<sub>θk</sub></b>
-  <span>承接 30% 企微招聘流量<br>与现网 π<sup>★</sup> 同期分流</span>
-</div>
-<div data-id="center" tabindex="0" class="center-note" style="left:700px;top:432px;width:420px">
-  <div class="big">π<sub>θk</sub> &nbsp;⟶&nbsp; π<sub>θk+1</sub></div>
-  <div class="small">依据：已执行的业务状态 · 经复核的证据 · 因果归因</div>
-</div>
-<div data-id="repair" tabindex="0" class="n blue" style="left:1118px;top:426px;width:242px;height:102px">
-  <b>修复构造</b>
-  <span>首错定位 → 因果截断<br>→ 最小反事实修复 → 独立验证</span>
-  <div class="ext">外部模型</div>
-</div>
-<div class="el" style="left:1216px;top:556px">Δ<sub>k</sub></div>
-<div data-id="opsd" tabindex="0" class="n blue" style="left:908px;top:604px;width:300px;height:104px;white-space:nowrap">
-  <b>进化（OPSD）</b>
-  <span class="k fm">q<sub>t</sub> = π<sub>θk</sub>(· | x⊕I, ŷ<sub>&lt;t</sub>) &nbsp;教师·冻结</span>
-  <span class="k fm">ℓ<sub>t</sub> = max(0, KL<sub>top32</sub>(q<sub>t</sub> ‖ π<sub>θ′</sub>(·|x, ŷ<sub>&lt;t</sub>)))</span>
-  <span class="k fm">学生只看 x · ŷ ~ π<sub>θ′</sub>(·|x)</span>
-</div>
-<div class="el" style="left:858px;top:632px">候选 θ′</div>
-<div data-id="promo" tabindex="0" class="n plain" style="left:620px;top:608px;width:236px;height:106px">
-  <b>评估与晋升</b>
-  <span>离线合成分 S 做门禁<br>→ 线上同期对照 π<sup>★</sup> → 人工审批</span>
-</div>
-<div class="el" style="left:530px;top:560px;text-align:right">晋升 θ<sub>k+1</sub></div>
-<div class="el" style="left:742px;top:730px;text-align:left">指标 S</div>
-<div class="evalbox" style="left:540px;top:768px;width:640px;height:172px"></div>
-<div data-id="evalsys" tabindex="0" class="evaltitle" style="left:552px;top:744px">评估系统 · 按最新 SOP 编译后冻结的测试（与在线质检案例永不混用）</div>
-<div data-id="sim" tabindex="0" class="n purple" style="left:571px;top:822px;width:265px;height:90px">
-  <b>仿真测试</b>
-  <span>可执行候选人模拟环境<br>→ 仿真约面准确率 Acc<sub>sim</sub></span>
-</div>
-<div class="el" style="left:832px;top:838px;color:var(--purple)">轨迹</div>
-<div data-id="offqa" tabindex="0" class="n purple" style="left:876px;top:822px;width:265px;height:90px">
-  <b>离线质检</b>
-  <span>对同一批仿真轨迹复判<br>→ Bad Case 率 R̂</span>
-</div>
-</div></div></div>
-      </div>
-
-    </div>
-
     <div class="org" id="intern-ks" style="margin:22px 0 12px">金山集团 · AI 产品中心 · 训推技术部 · 训推算法实习生（2025.11–2026.02）</div>
 
     <div class="proj" id="p4">
@@ -1681,9 +1536,9 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 
 <script>
 const LINKS = [
-  ["s1","e8"],["s1","e1"],["s1","e3"],["s1","e5"],["s1","e6"],["s1","e7"],
-  ["s2","e8"],["s2","e1"],["s2","e2"],["s2","e3"],
-  ["s3","e8"],["s3","e9"],["s3","e2"],["s3","e3"],
+  ["s1","e8"],["s1","e1"],["s1","e5"],["s1","e6"],["s1","e7"],
+  ["s2","e8"],["s2","e1"],["s2","e2"],
+  ["s3","e8"],["s3","e9"],["s3","e2"],
   ["s4","e8"],["s4","e9"],["s4","e1"],["s4","e4"],
 ];
 const HUE = {s1:"#2a78d6", s2:"#eb6834", s3:"#1baf7a", s4:"#eda100"};
@@ -1800,189 +1655,20 @@ draw();
 })();
 
 (() => {
-
-const EXT='<span class="tag">外部模型</span>';
-const D={
-p1:{c:'--ok',t:'Phase I · 冷启动（一次）',h:`
-<p class="lead">只做一次：用 π<sup>★</sup> 的企微生产日志 SFT 出可上线的 θ<sub>0</sub>，不做 RL。</p>
-<ul><li>链路：日志 → 数据引擎 → SFT → θ<sub>0</sub></li>
-<li>θ<sub>0</sub> 只需“够格上线”，超越 π<sup>★</sup> 交给 Phase II。</li>
-<li>此后训练数据只来自模型<b>自己的失败</b>。</li></ul>`},
-
-logs:{c:'--ok',t:'生产会话日志',h:`
-<p class="lead">冷启动唯一数据源：真实发生过的招聘对话，不用合成数据。</p>
-<ul><li><b>π<sup>★</sup> 企微对话</b>：训练主体。</li>
-<li><b>专员人工会话</b>：仅在同一会话托管切换可明确关联时，作语气参考。</li>
-<li>自带已执行业务状态（约面、站点），供状态对齐使用。</li></ul>`},
-
-engine:{c:'--ok',t:'数据引擎',h:`
-<p class="lead">把原始日志加工成 SFT 训练集 D<sub>0</sub>，每层剔除原因可追溯。</p>
-<ul><li><b>准入</b>：剔除不合规、不完整、结果无法确认的会话。</li>
-<li><b>三层注水分配</b>：限高频场景配额，保长尾覆盖。</li>
-<li><b>状态对齐精修</b>：话术必须与实际执行的业务状态一致。</li></ul>`},
-
-sft:{c:'--ok',t:'冷启动 SFT',h:`
-<p class="lead">在 D<sub>0</sub> 上做 masked NLL，θ<sub>base</sub>（Gemma4-31B）→ θ<sub>0</sub>。</p>
-<h4>目标</h4>
-<div class="fx">ℒ(θ) = −<span class="frac"><span>Σ<sub><i>t</i></sub> <i>m</i><sub><i>t</i></sub> log π<sub>θ</sub>(<i>y</i><sub><i>t</i></sub> | <i>x</i>, <i>y</i><sub>&lt;<i>t</i></sub>)</span><span>Σ<sub><i>t</i></sub> <i>m</i><sub><i>t</i></sub></span></span></div>
-<ul><li><span class="m"><i>m</i><sub><i>t</i></sub></span>=1 仅对 Agent 生成的 token（文本 + 工具调用）；系统注入、工具返回、用户消息只作条件。</li></ul>
-<h4>要点</h4>
-<ul><li>harness 模板消息（欢迎语等）不计损失；non-thinking 模板训推一致。</li>
-<li>1 epoch · lr 1e-5 · batch 32。</li></ul>`},
-
-p2:{c:'--accent',t:'Phase II · 质检 · 进化 · 评估（循环，k = 0, 1, 2, …）',h:`
-<p class="lead">每 1–2 周一轮，把 π<sub>θk</sub> 推进到 π<sub>θk+1</sub>。</p>
-<ul><li>部署 → 在线质检 → 归因 → 修复构造 → OPSD → 评估晋升 → 部署</li>
-<li>组件问题走工单，<b>不进训练</b>；运行上下文独立修订。</li>
-<li>质检、归因、修复均由<b>外部模型</b>完成，自研模型不评判自己。</li></ul>`},
-
-ctx:{c:'--ink2',t:'运行上下文 c',h:`
-<p class="lead">模型运行时读取的外部配置，修订<b>无需重训</b>。</p>
-<ul><li>SOP · 资格规则 · 城市站点政策 · 工具 schema · prompt</li>
-<li>经“输入”当天在线上生效；经“重编译”同步到测试集。</li>
-<li>上下文问题改上下文，不“训”进权重。</li></ul>`},
-
-fix:{c:'--red',t:'组件修复（不进训练）',h:`
-<p class="lead">非模型原因的失败当天转工单给 owner 修，产出回流到运行上下文。</p>
-<ul><li>范围：知识库/SOP · 工具/站点表 · harness（复聊/托管/护栏）· 质检器 · 平台</li>
-<li>高频：5km 查不到站点、站点表过期、保险口径缺失、复聊过频。</li>
-<li>拿组件故障训模型只会让它学会“绕开坏组件”。</li></ul>`},
-
-qa:{c:'--warn',t:'在线质检 '+EXT,h:`
-<p class="lead">把部署模型自己的线上对话变成经复核的 Bad Case，是循环的数据源。</p>
-<ul><li>筛查 → 三层准入 → 深度分析 → 独立复核 → 发布门；只有终态 BAD 往下走。</li>
-<li><b>证据盲化</b>：判官不知道是哪个模型的对话。</li>
-<li>不用 LLM Judge 打分做 reward；证据不足即不放行（fail-closed）。</li></ul>`},
-
-attr:{c:'--warn',t:'归因 '+EXT,h:`
-<p class="lead">判断失败归模型还是归组件，分错会污染训练数据。</p>
-<ul><li><b>证据包</b>：轨迹、工具返回、上下文版本、业务状态。</li>
-<li><b>受控重放</b>：只改一个变量看行为是否变化，做因果判断。</li>
-<li>非模型 → 组件修复；模型可归因 → 诊断 d → 修复构造。</li></ul>`},
-
-deploy:{c:'--accent',t:'部署 π<sub>θk</sub>',h:`
-<p class="lead">在役版本：既服务业务，也生产下一轮训练原料。</p>
-<ul><li>承接 30% 企微流量，与 π<sup>★</sup> 同期分流对照。</li>
-<li>读取最新运行上下文 c。</li>
-<li>自身轨迹进入在线质检。</li></ul>`},
-
-center:{c:'--accent',t:'π<sub>θk</sub> ⟶ π<sub>θk+1</sub>',h:`
-<p class="lead">每次版本推进都必须有三类可审计依据，而非打分直觉。</p>
-<ul><li><b>已执行的业务状态</b>：真实的约面、站点分配。</li>
-<li><b>经复核的证据</b>：每个训练样本可追溯到质检证据。</li>
-<li><b>因果归因</b>：受控重放确认，定位首个错误决策点。</li></ul>`},
-
-repair:{c:'--accent',t:'修复构造 '+EXT,h:`
-<p class="lead">把模型错误变成经验证的训练元组 (x, I)，组成 Δ<sub>k</sub>。</p>
-<ul><li><b>首错定位</b>：找第一个错误决策点 t<sup>*</sup>。</li>
-<li><b>因果截断</b>：t<sup>*</sup> 之后的对话不进训练。</li>
-<li><b>最小反事实修复</b> a<sup>+</sup> → <b>独立验证</b>通过才入集。</li></ul>`},
-
-opsd:{c:'--accent',t:'进化（OPSD）',h:`
-<p class="lead">学生在首错点自采样，向“看过特权信息的冻结自己”逐 token 靠拢。</p>
-<h4>公式</h4>
-<p class="lead">学生采样（θ′ 从 θ<sub>k</sub> 初始化）：</p>
-<div class="fx"><i>ŷ</i> ~ π<sub>θ′</sub>(· | <i>x</i>)</div>
-<p class="lead">教师分布（θ<sub>k</sub> 冻结）：</p>
-<div class="fx"><i>q</i><sub><i>t</i></sub> = π<sub>θ<sub><i>k</i></sub></sub>(· | <i>x</i> ⊕ <i>I</i>, <i>ŷ</i><sub>&lt;<i>t</i></sub>)</div>
-<p class="lead">逐 token 损失（前向 KL，教师 top-32，下限 0）：</p>
-<div class="fx"><i>u</i><sub><i>t</i></sub> = Σ<sub><i>v</i>∈Top32(<i>q</i><sub><i>t</i></sub>)</sub> <i>q</i><sub><i>t</i></sub>(<i>v</i>) [ log <i>q</i><sub><i>t</i></sub>(<i>v</i>) − log π<sub>θ′</sub>(<i>v</i> | <i>x</i>, <i>ŷ</i><sub>&lt;<i>t</i></sub>) ]<br>ℓ<sub><i>t</i></sub> = max(0, <i>u</i><sub><i>t</i></sub>)</div>
-<p class="lead">批损失：</p>
-<div class="fx"><i>L</i> = <span class="frac"><span>Σ<sub><i>i</i>,<i>t</i></sub> <i>m</i><sub><i>i</i>,<i>t</i></sub> ℓ<sub><i>i</i>,<i>t</i></sub></span><span>Σ<sub><i>i</i>,<i>t</i></sub> <i>m</i><sub><i>i</i>,<i>t</i></sub></span></span></div>
-<h4>要点</h4>
-<ul><li><span class="m"><i>I</i> = enc(<i>d</i>, <i>a</i><sup>−</sup>, <i>a</i><sup>+</sup>)</span> 只进教师 system message，不含最终结果和 t<sup>*</sup> 之后对话。</li>
-<li>无 reward、无策略梯度、无固定目标文本；输出候选 θ′。</li></ul>`},
-
-promo:{c:'--ink2',t:'评估与晋升',h:`
-<p class="lead">三道关全过，θ′ 才晋升为 θ<sub>k+1</sub>；否则保留 θ<sub>k</sub>。</p>
-<ul><li><b>离线门禁</b>：<span class="m"><i>S</i> = ½[Acc<sub>sim</sub> + (100 − <i>R̂</i>)]</span>，S(θ′) ≥ S(θ<sub>k</sub>)，按城市组 × SOP 版本分别成立。</li>
-<li><b>线上同期对照</b>：与 π<sup>★</sup> 分流做非劣确认。</li>
-<li><b>人工审批</b>：循环不自动闭合。</li></ul>`},
-
-evalsys:{c:'--purple',t:'评估系统',h:`
-<p class="lead">为晋升提供指标 S 的独立子系统。</p>
-<ul><li>SOP 一改就重编译测试集，编译后冻结。</li>
-<li>与在线质检案例<b>永不混用</b>，防止指标虚高。</li>
-<li>仿真测试 → Acc<sub>sim</sub>；离线质检 → R̂。</li></ul>`},
-
-sim:{c:'--purple',t:'仿真测试',h:`
-<p class="lead">可执行的候选人模拟环境，不碰真实流量即可完整检验。</p>
-<ul><li>工具调用、站点查询真实执行。</li>
-<li>模拟器信息受限，不打分、不读系统状态。</li>
-<li>产出 Acc<sub>sim</sub>（仿真约面准确率）和轨迹。</li></ul>`},
-
-offqa:{c:'--purple',t:'离线质检',h:`
-<p class="lead">对同一批仿真轨迹复判，补上 Acc<sub>sim</sub> 看不到的问题。</p>
-<ul><li>产出 Bad Case 率 R̂：违规、错误承诺、口径错误等。</li>
-<li>防止用激进话术换约面率，与 Acc<sub>sim</sub> 等权合成 S。</li>
-<li>程序与在线质检同源，案例和分母不共享。</li></ul>`},
-};
-
-function careInit(root){
-  const canvas = root.querySelector('.canvas'), fit = root.querySelector('.care-fit');
-  const W = 1420, H = 1010;
-  function scale(){
-    const k = Math.min(1, fit.clientWidth / W);
-    canvas.style.transform = 'scale(' + k + ')';
-    fit.style.height = (H * k) + 'px';
-  }
-  scale();
-  addEventListener('resize', scale);
-  if (window.ResizeObserver) new ResizeObserver(scale).observe(fit);
-
-  let pop = document.getElementById('care-pop');
-  if (!pop) {
-    pop = document.createElement('div');
-    pop.id = 'care-pop'; pop.setAttribute('role', 'dialog');
-    pop.innerHTML = '<button class="x" aria-label="关闭">×</button><div class="body"></div>';
-    document.body.appendChild(pop);
-  }
-  const body = pop.querySelector('.body');
-  let cur = null;
-  function place(){
-    if (!cur) return;
-    const r = cur.getBoundingClientRect(), Wv = innerWidth, Hv = innerHeight, pw = pop.offsetWidth, ph = pop.offsetHeight, g = 12;
-    let x = r.right + g; if (x + pw > Wv - 8) x = r.left - pw - g; if (x < 8) x = Math.min(Math.max(8, r.left), Wv - pw - 8);
-    let y = r.top; if (x >= r.left - pw - g && x < r.right && !(x + pw <= r.left)) y = r.bottom + g;
-    y = Math.min(Math.max(8, y), Hv - ph - 8);
-    pop.style.left = x + 'px'; pop.style.top = y + 'px';
-  }
-  function close(){ pop.classList.remove('show'); if (cur) cur.classList.remove('on'); cur = null; root.dispatchEvent(new CustomEvent('care:sel', {detail:null})); }
-  function open(el, keep){
-    if (cur === el && !keep) { close(); return; }
-    if (cur) cur.classList.remove('on');
-    const d = D[el.dataset.id]; cur = el; el.classList.add('on');
-    body.innerHTML = '<h3>' + d.t + '</h3>' + d.h;
-    pop.style.borderTopColor = 'var(' + d.c + ')';
-    pop.classList.remove('show'); void pop.offsetWidth; pop.classList.add('show');
-    place();
-    root.dispatchEvent(new CustomEvent('care:sel', {detail:el.dataset.id}));
-  }
-  root.querySelectorAll('[data-id]').forEach(el => {
-    el.addEventListener('click', e => { e.stopPropagation(); open(el); });
-    el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(el); } });
-  });
-  pop.addEventListener('click', e => e.stopPropagation());
-  pop.querySelector('.x').addEventListener('click', close);
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  addEventListener('scroll', place, true);
-  addEventListener('resize', place);
-  return {
-    open: id => { const el = root.querySelector('[data-id="' + id + '"]'); if (el) { el.scrollIntoView({block:'nearest', inline:'nearest'}); open(el, true); } },
-    close: close,
-    titles: () => Object.fromEntries(Object.entries(D).map(([k, v]) => [k, v.t.replace(/<span class="tag">.*?<\/span>/g, '').replace(/<[^>]+>/g, '').trim()])),
-  };
+const root = document.getElementById('wf-inline');
+if (!root) return;
+let pop = document.getElementById('care-pop');
+if (!pop) {
+  pop = document.createElement('div');
+  pop.id = 'care-pop'; pop.setAttribute('role', 'dialog');
+  pop.innerHTML = '<button class="x" aria-label="关闭">×</button><div class="body"></div>';
+  document.body.appendChild(pop);
 }
-
-careInit(document.getElementById('care-inline'));
-})();
-
-(() => {
-const root = document.getElementById('wf-inline'), pop = document.getElementById('care-pop');
-if (!root || !pop) return;
 const body = pop.querySelector('.body');
 let cur = null;
+const hide = () => { pop.classList.remove('show'); root.querySelectorAll('.wf-node.on').forEach(n => n.classList.remove('on')); cur = null; };
+pop.addEventListener('click', e => e.stopPropagation());
+pop.querySelector('.x').addEventListener('click', hide);
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 function place(){
   if (!cur || !pop.classList.contains('show')) { cur = null; return; }
@@ -2013,8 +1699,8 @@ root.querySelectorAll('.wf-node').forEach(n => {
   n.addEventListener('click', open);
   n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(e); } });
 });
-document.addEventListener('click', clear);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') clear(); });
+document.addEventListener('click', hide);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
 addEventListener('scroll', place, true);
 addEventListener('resize', place);
 })();

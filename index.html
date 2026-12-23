@@ -511,6 +511,14 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 
         <div class="org">美团 · 履约平台技术部（2026.02–2026.10）</div>
 
+        <div class="exp" data-exp="e3" data-skills="s1 s2 s3" data-goto="p3">
+          <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i></span>
+          <div class="e-body">
+            <div class="e-title">骑手招聘 Agent 的构建和 RSI 迭代 <span class="e-metrics">仿真准确率 94.1% · Bad Case 6.42%→1.97%</span></div>
+            <div class="e-line">LangGraph + FSM · 冷启动 / 迭代两条数据管线 · Gemma4-31B 冷启动 SFT → OPSD 有据 RSI · SOP 场景编译器 + 仿真评测</div>
+          </div>
+        </div>
+
         <div class="exp" data-exp="e1" data-skills="s1 s2 s4" data-goto="p1">
           <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s4)"></i></span>
           <div class="e-body">
@@ -524,14 +532,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
           <div class="e-body">
             <div class="e-title">安全护栏 / badcase 自动识别 <span class="e-metrics">F1 ≥ 85% · 建设周期 → 天级</span></div>
             <div class="e-line">15+ 类标签体系 · Regex + BERT/Laya/Kev 级联 · 标签自迭代框架 · SQLite+Web 检测平台</div>
-          </div>
-        </div>
-
-        <div class="exp" data-exp="e3" data-skills="s1 s2 s3" data-goto="p3">
-          <span class="e-dots"><i style="background:var(--s1)"></i><i style="background:var(--s2)"></i><i style="background:var(--s3)"></i></span>
-          <div class="e-body">
-            <div class="e-title">骑手招聘 Agent 的构建和 RSI 迭代 <span class="e-metrics">仿真准确率 94.1% · Bad Case 6.42%→1.97%</span></div>
-            <div class="e-line">LangGraph + FSM · 冷启动 / 迭代两条数据管线 · Gemma4-31B 冷启动 SFT → OPSD 有据 RSI · SOP 场景编译器 + 仿真评测</div>
           </div>
         </div>
 
@@ -862,6 +862,143 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </div>
 
     <div class="org" id="intern-mt" style="margin:22px 0 12px">美团 · 履约平台技术部 · AIGC 与数字化组 · 后训练算法实习生（2026.02–2026.10）</div>
+
+    <div class="proj" id="p3">
+      <div class="p-head">
+        <span class="p-name">骑手招聘 Agent 的构建和 RSI 迭代</span>
+        <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>后训练与融合</b><b>分层建模</b></span>
+      </div>
+      <p class="p-bg">
+        <b>背景：</b>面向骑手招聘，基于 <b>LangGraph + FSM</b> 搭建企微多轮招聘 Agent，完成信息收集、岗位匹配、答疑、约面流程推进。
+      </p>
+      <div class="kv">
+        <span class="k">数据</span>
+        <span class="v">搭建<b>冷启动与迭代两条数据管线</b>：冷启动管线对历史会话做<b>语言、结构、语义三层准入</b>，再经分层采样、表达精修；迭代管线对线上会话经<b>质检 → 归因 → 首错定位 → 最小反事实修复</b>，按场景、跨 SOP 采样，构造单步纠错数据</span>
+        <span class="k">模型</span>
+        <span class="v">基于 <b>Gemma4-31B</b>，构建<b>冷启动 SFT → OPSD</b>，以质检证据和归因结论为依据进行单步纠错，实现<b>有据 RSI</b></span>
+        <span class="k">评测</span>
+        <span class="v">构建 <b>SOP 驱动的场景编译器与仿真评测体系</b>，SOP 变更后自动重编译，模拟用户按信号门控逐轮获取信息；与离线质检<b>合成晋升门禁</b></span>
+      </div>
+      <div class="p-res">
+        支撑模型 <em>5 轮</em>迭代 · 较 GPT 5.4，仿真准确率 <em>93.0% → 94.1%</em> · Bad Case 率 <em>6.42% → 1.97%</em>
+      </div>
+
+      <div class="chart-wrap care-wrap">
+        <div class="chart-cap">骑手招聘 CARE 框架：Phase I 冷启动 SFT · Phase II 在线质检 → 归因 → 修复构造 → OPSD 进化 → 评估晋升循环 · 点击节点查看细节</div>
+        <div class="care" id="care-inline"><div class="care-fit"><div class="canvas">
+<svg viewBox="0 0 1420 1010" aria-hidden="true">
+  <defs>
+    <marker id="care-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--edge)"/>
+    </marker>
+    <marker id="care-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--edgectx)"/>
+    </marker>
+    <marker id="care-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="var(--purple)"/>
+    </marker>
+    </defs>
+  <path class="e" d="M165,268 L165,297"/>
+  <path class="e" d="M165,369 L165,391"/>
+  <path class="e" d="M282,431 C330,431 360,448 416,460"/>
+  <path class="ec" d="M1058,140 L668,140"/>
+  <path class="ec" d="M470,194 L470,428"/>
+  <path class="ec" d="M418,170 L372,170 L372,866 L571,866"/>
+  <path class="e" d="M556,428 C552,392 592,358 651,345"/>
+  <path class="e" d="M842,296 L946,296"/>
+  <path class="e" d="M1150,248 L1150,196"/>
+  <path class="e" d="M1140,344 C1182,378 1208,400 1234,426"/>
+  <path class="e" d="M1214,528 C1206,566 1166,596 1128,608"/>
+  <path class="e" d="M908,658 L856,660"/>
+  <path class="e" d="M652,608 C620,576 566,546 526,530"/>
+  <path class="ep" d="M735,768 L735,714"/>
+  <path class="ep" d="M836,866 L876,866"/>
+</svg>
+<div class="phase p1" style="left:30px;top:152px;width:270px;height:330px"></div>
+<div data-id="p1" tabindex="0" class="phase-title p1" style="left:30px;top:124px">Phase&nbsp;I · 冷启动（一次）</div>
+<div data-id="logs" tabindex="0" class="n green" style="left:50px;top:186px;width:230px;height:82px">
+  <b>生产会话日志</b>
+  <span>现网 π<sup>★</sup> 的企微招聘对话<br>+ 关联的招聘专员人工会话</span>
+</div>
+<div data-id="engine" tabindex="0" class="n green" style="left:50px;top:297px;width:230px;height:72px">
+  <b>数据引擎</b>
+  <span>准入 · 三层注水分配 · 状态对齐精修</span>
+</div>
+<div data-id="sft" tabindex="0" class="n green" style="left:50px;top:392px;width:230px;height:80px">
+  <b>冷启动 SFT</b>
+  <span class="k fm">ℒ = −Σ<sub>t</sub> m<sub>t</sub> log π<sub>θ</sub>(y<sub>t</sub> | x, y<sub>&lt;t</sub>)</span>
+  <span class="k fm">m<sub>t</sub>=1 仅 Agent token · θ<sub>base</sub>→θ<sub>0</sub></span>
+</div>
+<div class="el" style="left:316px;top:412px">θ<sub>0</sub></div>
+<div class="phase p2" style="left:330px;top:72px;width:1060px;height:900px"></div>
+<div data-id="p2" tabindex="0" class="phase-title p2" style="left:560px;top:44px">Phase&nbsp;II · 质检 · 进化 · 评估（循环，k = 0, 1, 2, …）</div>
+<div data-id="ctx" tabindex="0" class="n plain" style="left:418px;top:102px;width:250px;height:92px">
+  <b>运行上下文 c</b>
+  <span>招聘 SOP · 资格规则 · 城市站点政策<br>工具 schema · prompt ——可随时修订</span>
+</div>
+<div class="el ctx" style="left:700px;top:126px">修订后的 SOP · 站点表 · 工具</div>
+<div class="el ctx ml" style="left:478px;top:290px;text-align:left;background:none">经“输入”<br>到达线上</div>
+<div class="el ctx ml" style="left:386px;top:600px;text-align:left;background:none">经“重编译”<br>到达测试</div>
+<div data-id="fix" tabindex="0" class="n red" style="left:1058px;top:102px;width:252px;height:94px">
+  <b>组件修复</b>
+  <span>知识库/SOP · 工具/站点表 · harness<br>（复聊·托管·护栏）· 质检器 · 平台</span>
+</div>
+<div class="el" style="left:1158px;top:208px;text-align:left">非模型原因</div>
+<div data-id="qa" tabindex="0" class="n orange" style="left:602px;top:250px;width:240px;height:94px">
+  <b>在线质检</b>
+  <span>证据盲化：筛查 → 三层准入<br>→ 深度分析 → 独立复核 → 发布门</span>
+  <div class="ext">外部模型</div>
+</div>
+<div class="el" style="left:852px;top:258px">确认的<br>Bad Case</div>
+<div class="el" style="left:566px;top:380px;text-align:right;background:none">自身轨迹</div>
+<div data-id="attr" tabindex="0" class="n orange" style="left:946px;top:250px;width:240px;height:94px">
+  <b>归因</b>
+  <span>模型 vs 组件（证据包 + 受控重放）<br>→ 诊断 d</span>
+  <div class="ext">外部模型</div>
+</div>
+<div class="el" style="left:1196px;top:364px;text-align:left">模型可归因</div>
+<div data-id="deploy" tabindex="0" class="n blue" style="left:418px;top:428px;width:234px;height:100px">
+  <b>部署 π<sub>θk</sub></b>
+  <span>承接 30% 企微招聘流量<br>与现网 π<sup>★</sup> 同期分流</span>
+</div>
+<div data-id="center" tabindex="0" class="center-note" style="left:700px;top:432px;width:420px">
+  <div class="big">π<sub>θk</sub> &nbsp;⟶&nbsp; π<sub>θk+1</sub></div>
+  <div class="small">依据：已执行的业务状态 · 经复核的证据 · 因果归因</div>
+</div>
+<div data-id="repair" tabindex="0" class="n blue" style="left:1118px;top:426px;width:242px;height:102px">
+  <b>修复构造</b>
+  <span>首错定位 → 因果截断<br>→ 最小反事实修复 → 独立验证</span>
+  <div class="ext">外部模型</div>
+</div>
+<div class="el" style="left:1216px;top:556px">Δ<sub>k</sub></div>
+<div data-id="opsd" tabindex="0" class="n blue" style="left:908px;top:604px;width:300px;height:104px;white-space:nowrap">
+  <b>进化（OPSD）</b>
+  <span class="k fm">q<sub>t</sub> = π<sub>θk</sub>(· | x⊕I, ŷ<sub>&lt;t</sub>) &nbsp;教师·冻结</span>
+  <span class="k fm">ℓ<sub>t</sub> = max(0, KL<sub>top32</sub>(q<sub>t</sub> ‖ π<sub>θ′</sub>(·|x, ŷ<sub>&lt;t</sub>)))</span>
+  <span class="k fm">学生只看 x · ŷ ~ π<sub>θ′</sub>(·|x)</span>
+</div>
+<div class="el" style="left:858px;top:632px">候选 θ′</div>
+<div data-id="promo" tabindex="0" class="n plain" style="left:620px;top:608px;width:236px;height:106px">
+  <b>评估与晋升</b>
+  <span>离线合成分 S 做门禁<br>→ 线上同期对照 π<sup>★</sup> → 人工审批</span>
+</div>
+<div class="el" style="left:530px;top:560px;text-align:right">晋升 θ<sub>k+1</sub></div>
+<div class="el" style="left:742px;top:730px;text-align:left">指标 S</div>
+<div class="evalbox" style="left:540px;top:768px;width:640px;height:172px"></div>
+<div data-id="evalsys" tabindex="0" class="evaltitle" style="left:552px;top:744px">评估系统 · 按最新 SOP 编译后冻结的测试（与在线质检案例永不混用）</div>
+<div data-id="sim" tabindex="0" class="n purple" style="left:571px;top:822px;width:265px;height:90px">
+  <b>仿真测试</b>
+  <span>可执行候选人模拟环境<br>→ 仿真约面准确率 Acc<sub>sim</sub></span>
+</div>
+<div class="el" style="left:832px;top:838px;color:var(--purple)">轨迹</div>
+<div data-id="offqa" tabindex="0" class="n purple" style="left:876px;top:822px;width:265px;height:90px">
+  <b>离线质检</b>
+  <span>对同一批仿真轨迹复判<br>→ Bad Case 率 R̂</span>
+</div>
+</div></div></div>
+      </div>
+
+    </div>
 
     <div class="proj" id="p1">
       <div class="p-head">
@@ -1335,143 +1472,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 <text x="812" y="1030" class="wf-caption">真实 FP/FN 用于 regression；Hard Case synthetic 用于训练，避免把验收样本直接喂回训练。</text>
     </svg></div>
       </div>
-    </div>
-
-    <div class="proj" id="p3">
-      <div class="p-head">
-        <span class="p-name">骑手招聘 Agent 的构建和 RSI 迭代</span>
-        <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>后训练与融合</b><b>分层建模</b></span>
-      </div>
-      <p class="p-bg">
-        <b>背景：</b>面向骑手招聘，基于 <b>LangGraph + FSM</b> 搭建企微多轮招聘 Agent，完成信息收集、岗位匹配、答疑、约面流程推进。
-      </p>
-      <div class="kv">
-        <span class="k">数据</span>
-        <span class="v">搭建<b>冷启动与迭代两条数据管线</b>：冷启动管线对历史会话做<b>语言、结构、语义三层准入</b>，再经分层采样、表达精修；迭代管线对线上会话经<b>质检 → 归因 → 首错定位 → 最小反事实修复</b>，按场景、跨 SOP 采样，构造单步纠错数据</span>
-        <span class="k">模型</span>
-        <span class="v">基于 <b>Gemma4-31B</b>，构建<b>冷启动 SFT → OPSD</b>，以质检证据和归因结论为依据进行单步纠错，实现<b>有据 RSI</b></span>
-        <span class="k">评测</span>
-        <span class="v">构建 <b>SOP 驱动的场景编译器与仿真评测体系</b>，SOP 变更后自动重编译，模拟用户按信号门控逐轮获取信息；与离线质检<b>合成晋升门禁</b></span>
-      </div>
-      <div class="p-res">
-        支撑模型 <em>5 轮</em>迭代 · 较 GPT 5.4，仿真准确率 <em>93.0% → 94.1%</em> · Bad Case 率 <em>6.42% → 1.97%</em>
-      </div>
-
-      <div class="chart-wrap care-wrap">
-        <div class="chart-cap">骑手招聘 CARE 框架：Phase I 冷启动 SFT · Phase II 在线质检 → 归因 → 修复构造 → OPSD 进化 → 评估晋升循环 · 点击节点查看细节</div>
-        <div class="care" id="care-inline"><div class="care-fit"><div class="canvas">
-<svg viewBox="0 0 1420 1010" aria-hidden="true">
-  <defs>
-    <marker id="care-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--edge)"/>
-    </marker>
-    <marker id="care-ac" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--edgectx)"/>
-    </marker>
-    <marker id="care-ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0,0 L10,5 L0,10 z" fill="var(--purple)"/>
-    </marker>
-    </defs>
-  <path class="e" d="M165,268 L165,297"/>
-  <path class="e" d="M165,369 L165,391"/>
-  <path class="e" d="M282,431 C330,431 360,448 416,460"/>
-  <path class="ec" d="M1058,140 L668,140"/>
-  <path class="ec" d="M470,194 L470,428"/>
-  <path class="ec" d="M418,170 L372,170 L372,866 L571,866"/>
-  <path class="e" d="M556,428 C552,392 592,358 651,345"/>
-  <path class="e" d="M842,296 L946,296"/>
-  <path class="e" d="M1150,248 L1150,196"/>
-  <path class="e" d="M1140,344 C1182,378 1208,400 1234,426"/>
-  <path class="e" d="M1214,528 C1206,566 1166,596 1128,608"/>
-  <path class="e" d="M908,658 L856,660"/>
-  <path class="e" d="M652,608 C620,576 566,546 526,530"/>
-  <path class="ep" d="M735,768 L735,714"/>
-  <path class="ep" d="M836,866 L876,866"/>
-</svg>
-<div class="phase p1" style="left:30px;top:152px;width:270px;height:330px"></div>
-<div data-id="p1" tabindex="0" class="phase-title p1" style="left:30px;top:124px">Phase&nbsp;I · 冷启动（一次）</div>
-<div data-id="logs" tabindex="0" class="n green" style="left:50px;top:186px;width:230px;height:82px">
-  <b>生产会话日志</b>
-  <span>现网 π<sup>★</sup> 的企微招聘对话<br>+ 关联的招聘专员人工会话</span>
-</div>
-<div data-id="engine" tabindex="0" class="n green" style="left:50px;top:297px;width:230px;height:72px">
-  <b>数据引擎</b>
-  <span>准入 · 三层注水分配 · 状态对齐精修</span>
-</div>
-<div data-id="sft" tabindex="0" class="n green" style="left:50px;top:392px;width:230px;height:80px">
-  <b>冷启动 SFT</b>
-  <span class="k fm">ℒ = −Σ<sub>t</sub> m<sub>t</sub> log π<sub>θ</sub>(y<sub>t</sub> | x, y<sub>&lt;t</sub>)</span>
-  <span class="k fm">m<sub>t</sub>=1 仅 Agent token · θ<sub>base</sub>→θ<sub>0</sub></span>
-</div>
-<div class="el" style="left:316px;top:412px">θ<sub>0</sub></div>
-<div class="phase p2" style="left:330px;top:72px;width:1060px;height:900px"></div>
-<div data-id="p2" tabindex="0" class="phase-title p2" style="left:560px;top:44px">Phase&nbsp;II · 质检 · 进化 · 评估（循环，k = 0, 1, 2, …）</div>
-<div data-id="ctx" tabindex="0" class="n plain" style="left:418px;top:102px;width:250px;height:92px">
-  <b>运行上下文 c</b>
-  <span>招聘 SOP · 资格规则 · 城市站点政策<br>工具 schema · prompt ——可随时修订</span>
-</div>
-<div class="el ctx" style="left:700px;top:126px">修订后的 SOP · 站点表 · 工具</div>
-<div class="el ctx ml" style="left:478px;top:290px;text-align:left;background:none">经“输入”<br>到达线上</div>
-<div class="el ctx ml" style="left:386px;top:600px;text-align:left;background:none">经“重编译”<br>到达测试</div>
-<div data-id="fix" tabindex="0" class="n red" style="left:1058px;top:102px;width:252px;height:94px">
-  <b>组件修复</b>
-  <span>知识库/SOP · 工具/站点表 · harness<br>（复聊·托管·护栏）· 质检器 · 平台</span>
-</div>
-<div class="el" style="left:1158px;top:208px;text-align:left">非模型原因</div>
-<div data-id="qa" tabindex="0" class="n orange" style="left:602px;top:250px;width:240px;height:94px">
-  <b>在线质检</b>
-  <span>证据盲化：筛查 → 三层准入<br>→ 深度分析 → 独立复核 → 发布门</span>
-  <div class="ext">外部模型</div>
-</div>
-<div class="el" style="left:852px;top:258px">确认的<br>Bad Case</div>
-<div class="el" style="left:566px;top:380px;text-align:right;background:none">自身轨迹</div>
-<div data-id="attr" tabindex="0" class="n orange" style="left:946px;top:250px;width:240px;height:94px">
-  <b>归因</b>
-  <span>模型 vs 组件（证据包 + 受控重放）<br>→ 诊断 d</span>
-  <div class="ext">外部模型</div>
-</div>
-<div class="el" style="left:1196px;top:364px;text-align:left">模型可归因</div>
-<div data-id="deploy" tabindex="0" class="n blue" style="left:418px;top:428px;width:234px;height:100px">
-  <b>部署 π<sub>θk</sub></b>
-  <span>承接 30% 企微招聘流量<br>与现网 π<sup>★</sup> 同期分流</span>
-</div>
-<div data-id="center" tabindex="0" class="center-note" style="left:700px;top:432px;width:420px">
-  <div class="big">π<sub>θk</sub> &nbsp;⟶&nbsp; π<sub>θk+1</sub></div>
-  <div class="small">依据：已执行的业务状态 · 经复核的证据 · 因果归因</div>
-</div>
-<div data-id="repair" tabindex="0" class="n blue" style="left:1118px;top:426px;width:242px;height:102px">
-  <b>修复构造</b>
-  <span>首错定位 → 因果截断<br>→ 最小反事实修复 → 独立验证</span>
-  <div class="ext">外部模型</div>
-</div>
-<div class="el" style="left:1216px;top:556px">Δ<sub>k</sub></div>
-<div data-id="opsd" tabindex="0" class="n blue" style="left:908px;top:604px;width:300px;height:104px;white-space:nowrap">
-  <b>进化（OPSD）</b>
-  <span class="k fm">q<sub>t</sub> = π<sub>θk</sub>(· | x⊕I, ŷ<sub>&lt;t</sub>) &nbsp;教师·冻结</span>
-  <span class="k fm">ℓ<sub>t</sub> = max(0, KL<sub>top32</sub>(q<sub>t</sub> ‖ π<sub>θ′</sub>(·|x, ŷ<sub>&lt;t</sub>)))</span>
-  <span class="k fm">学生只看 x · ŷ ~ π<sub>θ′</sub>(·|x)</span>
-</div>
-<div class="el" style="left:858px;top:632px">候选 θ′</div>
-<div data-id="promo" tabindex="0" class="n plain" style="left:620px;top:608px;width:236px;height:106px">
-  <b>评估与晋升</b>
-  <span>离线合成分 S 做门禁<br>→ 线上同期对照 π<sup>★</sup> → 人工审批</span>
-</div>
-<div class="el" style="left:530px;top:560px;text-align:right">晋升 θ<sub>k+1</sub></div>
-<div class="el" style="left:742px;top:730px;text-align:left">指标 S</div>
-<div class="evalbox" style="left:540px;top:768px;width:640px;height:172px"></div>
-<div data-id="evalsys" tabindex="0" class="evaltitle" style="left:552px;top:744px">评估系统 · 按最新 SOP 编译后冻结的测试（与在线质检案例永不混用）</div>
-<div data-id="sim" tabindex="0" class="n purple" style="left:571px;top:822px;width:265px;height:90px">
-  <b>仿真测试</b>
-  <span>可执行候选人模拟环境<br>→ 仿真约面准确率 Acc<sub>sim</sub></span>
-</div>
-<div class="el" style="left:832px;top:838px;color:var(--purple)">轨迹</div>
-<div data-id="offqa" tabindex="0" class="n purple" style="left:876px;top:822px;width:265px;height:90px">
-  <b>离线质检</b>
-  <span>对同一批仿真轨迹复判<br>→ Bad Case 率 R̂</span>
-</div>
-</div></div></div>
-      </div>
-
     </div>
 
     <div class="org" id="intern-ks" style="margin:22px 0 12px">金山集团 · AI 产品中心 · 训推技术部 · 训推算法实习生（2025.11–2026.02）</div>

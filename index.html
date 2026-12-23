@@ -187,16 +187,6 @@ h2.sec .num{
 .pa-fw a{cursor:pointer}
 .pa-fw a .mod{transition:all .15s}
 .pa-fw a:hover .mod{filter:drop-shadow(0 6px 14px rgba(0,0,0,.12));stroke-width:2.5}
-.pa-idx{margin-top:14px;border:1px dashed #dbe5f3;border-radius:14px;padding:12px 14px;background:#fcfdff}
-.pa-idx-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
-.pa-idx-head span{font-size:11px;font-weight:850;letter-spacing:1.5px;color:var(--faint)}
-.pa-idx-head .pa-open{font-size:12px;font-weight:800;color:#fff;background:var(--s3);border-radius:20px;padding:4px 13px;text-decoration:none}
-.pa-idx-head .pa-open:hover{filter:brightness(1.08)}
-.pa-idx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 18px}
-.pa-grp .pa-gt{font-size:11.5px;font-weight:850;color:#34517e;margin-bottom:4px}
-.pa-grp a{display:flex;gap:8px;align-items:baseline;font-size:12px;line-height:1.5;color:var(--muted);text-decoration:none;padding:3px 6px;border-radius:6px}
-.pa-grp a i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:10.5px;color:var(--faint)}
-.pa-grp a:hover{background:var(--s3-tint);color:var(--text)}
 .chart-wrap svg{display:block;width:100%;height:auto;overflow:visible}
 .chart-wrap img{display:block;width:100%;height:auto;border-radius:10px}
 
@@ -268,7 +258,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
   .map{grid-template-columns:1fr}
   #links{display:none}
   .edu{grid-template-columns:1fr}
-  .pa-idx-grid{grid-template-columns:1fr}
   .head .side{text-align:left}
   table.cmp thead th:first-child{width:84px}
 }
@@ -515,7 +504,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         <div class="exp" data-exp="e9" data-skills="s3 s4" data-goto="p6">
           <span class="e-dots"><i style="background:var(--s3)"></i><i style="background:var(--s4)"></i></span>
           <div class="e-body">
-            <div class="e-title">上下文压缩与 KV Cache 复用 <span class="e-metrics">上下文 −60% · 首字延迟 2.10s→0.68s</span></div>
+            <div class="e-title">Personal Agent上下文压缩 <span class="e-metrics">上下文 −60% · 首字延迟 2.10s→0.68s</span></div>
             <div class="e-line">状态与视图分离 · 事件内 / 跨事件两条压缩路径 · 增量 + 递归压缩 · 重排上下文 + 轮间预热，共享前缀 0.4%→96.3%</div>
           </div>
         </div>
@@ -663,7 +652,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <text x="325" y="376" font-size="12.5" text-anchor="middle"><tspan style="fill:#5d6570">搜回结果足够回答 </tspan><tspan class="mono" style="fill:#9aa3ad">44.5%</tspan> → <tspan class="mono" font-weight="700" font-size="14" style="fill:#2f5f9e">71.0%</tspan></text>
   </a>
 
-  <a href="material/personal-agent-speculative.html#6" target="_blank">
+  <a href="material/personal-agent-speculative.html#4" target="_blank">
     <rect class="mod" x="540" y="148" width="350" height="242" rx="12" fill="#fff" stroke="#1f6f5c" stroke-width="1.6"/>
     <rect x="540" y="148" width="350" height="5" rx="2" fill="#1f6f5c"/>
     <text x="556" y="176" font-size="16" font-weight="700" style="fill:#1f6f5c">02 首答链路</text>
@@ -685,7 +674,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     </g>
   </a>
 
-  <a href="material/personal-agent-speculative.html#7" target="_blank">
+  <a href="material/personal-agent-speculative.html#6" target="_blank">
     <rect class="mod" x="930" y="148" width="410" height="242" rx="12" fill="#fff" stroke="#6b4fa0" stroke-width="1.6"/>
     <rect x="930" y="148" width="410" height="5" rx="2" fill="#6b4fa0"/>
     <text x="946" y="176" font-size="16" font-weight="700" style="fill:#6b4fa0">03 代答链路</text>
@@ -839,32 +828,11 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       <div class="p-res">
         搜回足够回答 <em>44.5% → 71.0%</em> · 首答正确率 <em>51.1% → 84.8%</em> · 首答 TTFA p90 <em>3s → 0.8s</em> · 代答 TTFA p90 <em>7s → 0.7s</em>
       </div>
-
-      <div class="pa-idx">
-        <div class="pa-idx-head"><span>项目汇报索引</span><a class="pa-open" href="material/personal-agent-speculative.html#1" target="_blank" rel="noopener">投机型执行与链路改造 · 打开完整汇报 ↗</a></div>
-        <div class="pa-idx-grid">
-          <div class="pa-grp"><div class="pa-gt">01 判搜链路</div>
-            <a href="material/personal-agent-speculative.html#1" target="_blank" rel="noopener"><i>01</i>背景：判搜是什么、为什么</a>
-            <a href="material/personal-agent-speculative.html#2" target="_blank" rel="noopener"><i>02</i>链路设计框架图</a>
-            <a href="material/personal-agent-speculative.html#3" target="_blank" rel="noopener"><i>03</i>判搜与改写模型：设计与数据</a>
-            <a href="material/personal-agent-speculative.html#4" target="_blank" rel="noopener"><i>04</i>首答链路的改造</a>
-            <a href="material/personal-agent-speculative.html#5" target="_blank" rel="noopener"><i>05</i>评测：北极星与分段评</a>
-          </div>
-          <div class="pa-grp"><div class="pa-gt">02 首答链路</div>
-            <a href="material/personal-agent-speculative.html#6" target="_blank" rel="noopener"><i>06</i>首答上下文拼装：文字 RM vs 实时音频 RM</a>
-          </div>
-          <div class="pa-grp"><div class="pa-gt">03 代答链路</div>
-            <a href="material/personal-agent-speculative.html#7" target="_blank" rel="noopener"><i>07</i>题型与五条路径</a>
-            <a href="material/personal-agent-speculative.html#8" target="_blank" rel="noopener"><i>08</i>链路架构与分步实现</a>
-            <a href="material/personal-agent-speculative.html#9" target="_blank" rel="noopener"><i>09</i>Benchmark：三层与类别</a>
-          </div>
-        </div>
-      </div>
     </div>
 
     <div class="proj" id="p6">
       <div class="p-head">
-        <span class="p-name">上下文压缩与 KV Cache 复用</span>
+        <span class="p-name">Personal Agent上下文压缩</span>
         <span class="p-badges" data-scope="s3"><b>Agent 系统</b><b>训推与时延优化</b></span>
       </div>
       <p class="p-bg">
@@ -882,25 +850,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       </div>
       <div class="p-res">
         上下文节省 <em>60%+</em> · 相邻轮共享前缀 <em>0.4% → 96.3%</em> · 首步 prefill <em>18.4k → 4.9k</em> token · 首字延迟 <em>2.10s → 0.68s</em>
-      </div>
-
-      <div class="pa-idx">
-        <div class="pa-idx-head"><span>项目汇报索引</span><a class="pa-open" href="material/personal-agent-context.html#1" target="_blank" rel="noopener">上下文压缩与 KV Cache 复用 · 打开完整汇报 ↗</a></div>
-        <div class="pa-idx-grid">
-          <div class="pa-grp"><div class="pa-gt">架构 · 装得下</div>
-            <a href="material/personal-agent-context.html#1" target="_blank" rel="noopener"><i>01</i>场景与两个模型</a>
-            <a href="material/personal-agent-context.html#2" target="_blank" rel="noopener"><i>02</i>状态与视图分离</a>
-            <a href="material/personal-agent-context.html#3" target="_blank" rel="noopener"><i>03</i>两条压缩路径</a>
-            <a href="material/personal-agent-context.html#4" target="_blank" rel="noopener"><i>04</i>增量与递归摘要</a>
-          </div>
-          <div class="pa-grp"><div class="pa-gt">记得对 · Benchmark</div>
-            <a href="material/personal-agent-context.html#5" target="_blank" rel="noopener"><i>05</i>Benchmark：流程评估</a>
-            <a href="material/personal-agent-context.html#6" target="_blank" rel="noopener"><i>06</i>Benchmark：内容评估</a>
-          </div>
-          <div class="pa-grp"><div class="pa-gt">算得快</div>
-            <a href="material/personal-agent-context.html#7" target="_blank" rel="noopener"><i>07</i>KV Cache</a>
-          </div>
-        </div>
       </div>
     </div>
 

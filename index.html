@@ -237,16 +237,44 @@ table.cmp .venue{font-weight:800;color:var(--s1)}
 .rflow .step{background:#fff;border:1px solid var(--border);border-radius:20px;padding:5px 14px;color:var(--text)}
 .rflow .arr{color:var(--s1);font-weight:900}
 
-.edu{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.edu .e-block{background:#fff;border:1px solid var(--border);border-radius:16px;padding:16px 18px}
-.edu .e-school{font-size:15px;font-weight:850;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
-.edu .e-school .e-when{font-size:11px;color:var(--faint);font-weight:700}
-.edu .e-major{font-size:12.5px;color:var(--muted);margin-top:6px;line-height:1.6}
-.edu .e-major b{color:var(--text)}
 .awards{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
-.awards span{font-size:11.5px;font-weight:750;color:#3f5222;background:#f3f8ea;border:1px solid #dcedc2;border-radius:20px;padding:4px 12px}
-.scores{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.awards > span{font-size:11.5px;font-weight:750;color:#3f5222;background:#f3f8ea;border:1px solid #dcedc2;border-radius:20px;padding:4px 12px}
+.scores{display:flex;gap:8px;white-space:nowrap}
 .scores span{font-size:11.5px;font-weight:800;color:#34517e;background:#eef3fa;border:1px solid #d5e2f2;border-radius:8px;padding:4px 12px}
+/* 总览：科研与实习概览（三个方向） */
+#overview .section-head,#overview .label{display:flex;align-items:center;gap:10px}
+#overview .section-head{margin:20px 0 14px;flex-wrap:wrap}
+#overview .section-head h2{margin:0}
+#overview .directions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#overview .model{--accent:#2265ba;--soft:#eff5ff;--mid:#98bde8}
+#overview .system{--accent:#08795f;--soft:#edf9f4;--mid:#8bc9b5}
+#overview .efficiency{--accent:#ad5018;--soft:#fff5eb;--mid:#ecb389}
+#overview .direction{display:flex;flex-direction:column;text-align:left;border:1px solid var(--border);background:white;border-radius:16px;padding:16px}
+#overview .label{margin:0;font-size:14px;font-weight:750;line-height:1.5}
+#overview .label b{font-size:16px;color:var(--accent);font-weight:850}
+#overview .diagram{display:block;border-radius:10px;margin:11px 0 0;background:var(--soft);color:var(--accent)}
+#overview .diagram svg{display:block;width:100%;height:auto;max-height:103px}
+#overview .diagram svg text{fill:currentColor;font:650 15px system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+#overview .diagram svg .white{fill:white}
+#overview .diagram svg .ink{fill:var(--text)}
+#overview .diagram svg .small{font-size:13px}
+#overview .honors{border-top:1px solid var(--border);padding-top:2px;margin-top:19px}
+@media(max-width:1030px){
+  #overview .directions{gap:10px}#overview .direction{padding:13px}
+  #overview .label{font-size:13px;gap:7px}
+}
+@media(max-width:900px){
+  #overview .directions{grid-template-columns:1fr}#overview .direction{display:grid;grid-template-columns:1fr 36%;column-gap:16px;align-items:center}
+  #overview .diagram{grid-column:2;margin:0}#overview .label{font-size:14px}
+}
+@media(max-width:590px){
+  #overview .lead{padding:11px 13px;font-size:14px}#overview .section-head{margin:18px 0 12px}
+  #overview .direction{display:flex;padding:14px;align-items:stretch}#overview .diagram{margin:10px 0 0}
+  #overview .awards span,#overview .scores span{padding:4px 8px;font-size:11px}
+}
+@media print{
+  #overview .directions{grid-template-columns:repeat(3,minmax(0,1fr))}#overview .direction{display:flex;align-items:stretch}#overview .diagram{margin:10px 0}
+}
 
 footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.8}
 
@@ -257,7 +285,6 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
 @media (max-width:900px){
   .map{grid-template-columns:1fr}
   #links{display:none}
-  .edu{grid-template-columns:1fr}
   .head .side{text-align:left}
   table.cmp thead th:first-child{width:84px}
 }
@@ -383,7 +410,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
     <div class="toc-sub">2027 届计算机硕士<br>Agent 应用 / 后训练算法</div>
   </div>
   <nav class="toc-list">
-    <a href="#overview" data-sec="overview"><i>00</i>总览 · 教育与荣誉</a>
+    <a href="#overview" data-sec="overview"><i>00</i>总览 · 科研与实习概览</a>
     <a href="#mapsec" data-sec="mapsec"><i>01</i>技能图谱</a>
     <div class="toc-grp">
       <a href="#intern" data-sec="intern" class="toc-parent"><i>02</i>实习经历<button class="toc-fold" type="button" aria-label="展开 / 收起实习经历" aria-expanded="true">▾</button></a>
@@ -407,6 +434,7 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
         <h1>夏洋</h1>
         <div class="sub">
           华中科技大学 <b>2027 届计算机硕士</b>（计算机科学与技术学院 · 计算机技术）· 男<br>
+          本科专业第三 · 推荐免试攻读硕士
         </div>
       </div>
       <div class="side">
@@ -420,41 +448,69 @@ footer.foot{font-size:11.5px;color:var(--faint);text-align:center;line-height:1.
       面向<b>Agent 应用、多任务、高并发与低时延</b>场景，围绕 <b>Agent 系统 · 后训练与融合 · 分层建模 · 训推与时延优化</b>
       四项能力，在 <b>3 段实习、9 个项目</b> 中交叉验证、闭环沉淀
     </p>
-    <div style="height:20px"></div>
 
-    <h2 class="sec"><span class="num">00</span>教育经历与荣誉</h2>
-    <p class="sec-sub">华中科技大学（985，双一流）硕士 · 武汉理工大学（211，双一流）本科 · 专业第三、推荐免试攻读硕士</p>
-
-    <div class="edu">
-      <div class="e-block">
-        <div class="e-school">华中科技大学 <span class="e-when">2024.09 – 2027.06</span></div>
-        <div class="e-major">
-          计算机科学与技术学院 · <b>计算机技术</b>（硕士）<br>
-          研究方向：多任务模型融合 · 持续学习 · 大模型后训练
-        </div>
-      </div>
-      <div class="e-block">
-        <div class="e-school">武汉理工大学 <span class="e-when">2020.09 – 2024.06</span></div>
-        <div class="e-major">
-          计算机与人工智能学院 · <b>软件工程</b>（本科）<br>
-          专业第三 · 推荐免试攻读硕士
-        </div>
-      </div>
+    <div class="section-head">
+      <h2 class="sec"><span class="num">00</span>科研与实习概览</h2>
+    </div>
+    <div class="directions" role="group" aria-label="模型、系统和效率">
+      <article class="direction model">
+        <h3 class="label"><b>模型</b><span>提升模型的任务能力</span></h3>
+        <span class="diagram">
+          <svg viewBox="0 0 320 126" role="img" aria-label="美团订单审核，同一个模型识别虚假送达和诱导取消等问题">
+            <rect x="18" y="16" width="103" height="39" rx="10" fill="white"/>
+            <rect x="18" y="71" width="103" height="39" rx="10" fill="white"/>
+            <path d="M121 35.5 C164 35.5 150 63 190 63 H202 M121 90.5 C164 90.5 150 63 190 63 M197 58 L202 63 197 68" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <rect x="210" y="39" width="93" height="48" rx="12" fill="currentColor"/>
+            <g text-anchor="middle"><text x="69.5" y="41">虚假送达</text><text x="69.5" y="96">诱导取消</text><text class="white" x="256" y="68">审核模型</text></g>
+          </svg>
+        </span>
+      </article>
+      <article class="direction system">
+        <h3 class="label"><b>系统</b><span>让助手分步完成任务</span></h3>
+        <span class="diagram">
+          <svg viewBox="0 0 320 126" role="img" aria-label="美团骑手招聘，收到求职咨询后，助手匹配岗位并推进面试预约">
+            <path d="M20 18 h154 a10 10 0 0 1 10 10 v20 a10 10 0 0 1-10 10 H43 L30 68 V58 H20 a10 10 0 0 1-10-10 V28 a10 10 0 0 1 10-10Z" fill="white"/>
+            <text x="25" y="43" class="ink">“附近有骑手岗位吗？”</text>
+            <path d="M40 86 V94 H66" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="75" y="75" width="98" height="37" rx="9" fill="white"/>
+            <text x="124" y="99" text-anchor="middle">匹配岗位</text>
+            <path d="M181 94 h21 m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <rect x="210" y="75" width="98" height="37" rx="9" fill="currentColor"/>
+            <text x="259" y="99" class="white" text-anchor="middle">预约面试</text>
+          </svg>
+        </span>
+      </article>
+      <article class="direction efficiency">
+        <h3 class="label"><b>效率</b><span>让训练更快、用户少等</span></h3>
+        <span class="diagram">
+          <svg viewBox="0 0 320 126" role="img" aria-label="用户还在说话时就开始检索，缩短说完后等待回答的时间">
+            <g text-anchor="end"><text x="59" y="35" class="ink">说话</text><text x="59" y="69" class="ink">检索</text><text x="59" y="103" class="ink">回答</text></g>
+            <g fill="white"><rect x="72" y="19" width="228" height="21" rx="6"/><rect x="72" y="53" width="228" height="21" rx="6"/><rect x="72" y="87" width="228" height="21" rx="6"/></g>
+            <rect x="72" y="19" width="123" height="21" rx="6" fill="var(--mid)"/>
+            <rect x="144" y="53" width="80" height="21" rx="6" fill="currentColor"/>
+            <rect x="224" y="87" width="76" height="21" rx="6" fill="currentColor"/>
+            <path d="M195 12 V114" stroke="currentColor" stroke-dasharray="3 4" stroke-width="1.4" opacity=".75"/>
+            <text x="209" y="34" class="small">说完</text>
+          </svg>
+        </span>
+      </article>
     </div>
 
-    <div class="awards">
-      <span>全国大学生数学竞赛 一等奖</span>
-      <span>RAICOM 大学生程序设计竞赛 国家二等奖</span>
-      <span>湖北省大学生数学竞赛 一等奖</span>
-      <span>校一等奖学金</span>
-      <span>校三好学生</span>
-      <span>校优秀毕业生</span>
-      <span>校优秀共青团员</span>
-      <span>校优秀共青团干部</span>
-    </div>
-    <div class="scores">
-      <span>英语四级 597</span>
-      <span>英语六级 560</span>
+    <div class="honors" role="group" aria-label="荣誉与英语成绩">
+      <div class="awards">
+        <span>全国大学生数学竞赛 一等奖</span>
+        <span>RAICOM 大学生程序设计竞赛 国家二等奖</span>
+        <span>湖北省大学生数学竞赛 一等奖</span>
+        <span>校一等奖学金</span>
+        <span>校三好学生</span>
+        <span>校优秀毕业生</span>
+        <span>校优秀共青团员</span>
+        <span>校优秀共青团干部</span>
+        <div class="scores">
+          <span>英语四级 597</span>
+          <span>英语六级 560</span>
+        </div>
+      </div>
     </div>
   </div>
 

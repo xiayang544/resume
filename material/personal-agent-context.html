@@ -18,11 +18,11 @@ aside { position:fixed; top:0; left:0; right:0; height:56px; z-index:50; backgro
 aside .brand { flex:none; display:flex; align-items:baseline; gap:10px; padding:0 18px 0 4px; margin-right:6px; border-right:1px solid #2f3f3a; }
 aside .brand b { font-size:16px; color:#fff; letter-spacing:.02em; }
 aside .brand span { font-size:12px; color:#8fb3a7; }
+aside .brand a.back { height:auto; padding:0; border:0; font-size:12px; color:#8fb3a7; }
+aside .brand a.back:hover { background:none; color:#fff; }
 aside .grp { flex:none; font-size:12px; color:#7fa497; letter-spacing:.12em; padding:0 6px 0 14px; font-weight:600; }
 aside a { flex:none; display:flex; align-items:center; gap:6px; color:#c9d6d1; text-decoration:none; padding:0 14px; height:56px; font-size:13.5px; border-bottom:3px solid transparent; border-top:3px solid transparent; cursor:pointer; }
 aside a i { font-style:normal; color:#6f8f85; font-size:12px; }
-aside .brand a.back { height:auto; padding:0; border:0; font-size:12px; color:#8fb3a7; }
-aside .brand a.back:hover { background:none; color:#fff; }
 aside a:hover { background:#24332e; color:#fff; }
 aside a.on { background:#2a3d37; border-bottom-color:#62c7aa; color:#fff; font-weight:600; }
 aside a.on i { color:#62c7aa; }
@@ -237,143 +237,6 @@ td.n { white-space:nowrap; font-weight:600; }
 .ldesc { max-height:none; }
 
 
-/* ---------- 并入：状态与视图分离 ---------- */
-.sv{--bg:#f6f6f3; --surface:#fff; --surface2:#eef1ee; --ink:#1b1e22; --muted:#5d6570; --line:#d5d9de;
-  --accent:#1f6f5c; --accent-bg:#e2f1ec; --orange:#d9962b; --warn-bg:#fdf1d6;
-  --red:#b3261e; --red-bg:#fbe9e7; --blue:#2f5f9e; --blue-bg:#e6eef8;}
-.sv code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--surface2);padding:0 3.8px;border-radius:3px}
-.sv .stage{position:absolute;left:50%;top:50%;transform-origin:center center;font:14.4px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:var(--ink);width:1459.2px;height:820.8px;background:var(--bg);
-  padding:33.4px 45.6px 22.8px;display:flex;flex-direction:column;box-shadow:0 7.6px 30.4px rgba(0,0,0,.35)}
-.sv .eyebrow{font-size:12.2px;letter-spacing:.16em;color:var(--accent);font-weight:700}
-.sv h1{font-size:30.4px;line-height:1.25;margin:4.6px 0 6.1px}
-.sv h1 em{font-style:normal;color:var(--accent)}
-.sv .lead{color:var(--muted);font-size:15.2px;margin:0 0 19.8px}
-.sv .lead b{color:var(--ink)}
-.sv .body{flex:1;display:grid;grid-template-columns:486.4px 1fr;gap:21.3px;min-height:0}
-.sv .col{display:flex;flex-direction:column;gap:15.2px;min-height:0}
-.sv .sec{background:var(--surface);border:1px solid var(--line);border-radius:12.2px;padding:13.7px 16.7px 13.7px;display:flex;flex-direction:column}
-.sv .sec.red{border-top:4.6px solid var(--red)}
-.sv .sec.org{border-top:4.6px solid var(--orange)}
-.sv .sec.acc{border-top:4.6px solid var(--accent)}
-.sv .h{display:flex;align-items:center;gap:9.1px;margin:0 0 9.1px}
-.sv .h .no{flex:none;width:25.8px;height:25.8px;border-radius:50%;color:#fff;font-weight:700;font-size:13.7px;display:grid;place-items:center}
-.sv .red .no{background:var(--red)}
-.sv .org .no{background:var(--orange)}
-.sv .acc .no{background:var(--accent)}
-.sv .h b{font-size:19px}
-.sv .h span{color:var(--muted);font-size:12.9px}
-.sv p{margin:0 0 7.6px}
-.sv .muted{color:var(--muted)}
-.sv .more{margin-top:auto;align-self:flex-start;font:inherit;font-size:12.2px;color:var(--accent);background:var(--accent-bg);border:1px solid #b9dccf;border-radius:759.2px;padding:3px 12.2px;cursor:pointer}
-.sv .more:hover{background:var(--accent);color:#fff}
-.sv .red .more{color:var(--red);background:var(--red-bg);border-color:#efc5bf}
-.sv .red .more:hover{background:var(--red);color:#fff}
-.sv .org .more{color:#8a5a00;background:var(--warn-bg);border-color:#f0d9a8}
-.sv .org .more:hover{background:var(--orange);color:#fff}
-.sv .dual{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:9.1px;overflow:hidden;margin:2px 0 10.6px}
-.sv .dual div{padding:7.6px 10.6px;font-size:12.9px}
-.sv .dual .m{background:var(--accent-bg)}
-.sv .dual .p{background:var(--red-bg)}
-.sv .dual b{display:block;font-size:13.7px}
-.sv .dual .m b{color:var(--accent)}
-.sv .dual .p b{color:var(--red)}
-.sv .loss{display:flex;flex-direction:column;gap:4.6px;margin:0 0 10.6px}
-.sv .loss div{display:flex;gap:7.6px;align-items:baseline;font-size:13.3px}
-.sv .loss div::before{content:"✕";color:var(--red);font-weight:700}
-.sv .cause{display:grid;grid-template-columns:1fr 1fr;gap:9.1px;margin:0 0 9.1px}
-.sv .life{border-radius:9.1px;padding:7.6px 10.6px;font-size:12.9px}
-.sv .life b{display:block;font-size:14.4px}
-.sv .life.a{background:var(--blue-bg);border:1px solid #b9cbe4}
-.sv .life.b{background:var(--red-bg);border:1px solid #efc5bf}
-.sv .verdict{background:var(--warn-bg);border-left:3.8px solid var(--orange);padding:7.6px 10.6px;border-radius:6.1px;font-size:13.7px;color:#5b3d00;margin-bottom:9.1px}
-.sv .arch{display:grid;grid-template-columns:1fr 76px 1fr;align-items:stretch;margin:3px 0 13.7px;flex:1;min-height:0}
-.sv .layer{border-radius:10.6px;padding:10.6px 12.2px;display:flex;flex-direction:column;gap:7.6px;justify-content:space-between}
-.sv .layer .lt{font-weight:700;font-size:16px}
-.sv .layer .lt span{font-weight:500;font-size:11.4px;color:var(--muted);margin-left:6.1px}
-.sv .layer.state{background:var(--blue-bg);border:2px solid var(--blue)}
-.sv .layer.view{background:#f3f7f5;border:2px dashed var(--accent)}
-.sv .box{background:#fff;border:1px solid var(--line);border-radius:7.6px;padding:0 12.2px;font-size:13.7px;flex:1;display:flex;align-items:center}
-.sv .box b{font-size:14.4px;margin-right:7.6px}
-.sv .box .t{color:var(--muted)}
-.sv .vrow{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7.6px;flex:1}
-.sv .vbox{background:#fff;border:1px solid var(--line);border-radius:7.6px;padding:0 12.2px;font-size:13.7px;display:flex;align-items:center}
-.sv .vbox.cmp{border-color:var(--orange);background:#fffaf0;font-weight:600}
-.sv .pipe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6.1px;color:var(--accent);font-size:12.2px;text-align:center;line-height:1.35}
-.sv .pipe .arrow{font-size:39.5px;line-height:1}
-.sv .pipe b{font-size:14.4px}
-.sv .cmpnote{background:#fffaf0;border:1.5px solid var(--orange);border-radius:7.6px;padding:7.6px 12.2px;font-size:13.7px}
-.sv .cmpnote b{color:#8a5a00}
-.sv .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:10.6px}
-.sv .pt{border:1px solid var(--line);border-radius:9.1px;padding:10.6px 12.2px;background:#fff;cursor:pointer;transition:.15s;position:relative}
-.sv .pt:hover{border-color:var(--accent);box-shadow:0 3px 10.6px rgba(31,111,92,.15);transform:translateY(-2px)}
-.sv .pt .n{display:inline-grid;place-items:center;width:19.8px;height:19.8px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:11.4px}
-.sv .pt h4{margin:4.6px 0 3px;font-size:16px;line-height:1.35}
-.sv .pt p{margin:0;font-size:12.9px;color:var(--muted)}
-.sv .pt::after{content:"详情 ›";position:absolute;right:10.6px;top:10.6px;font-size:11px;color:var(--accent)}
-.sv .key{margin-top:12.2px;background:var(--accent-bg);border-left:3.8px solid var(--accent);border-radius:6.1px;padding:8.4px 12.2px;font-size:14.4px}
-.sv .key b{color:var(--accent)}
-.sv .svmask{position:absolute;inset:0;background:rgba(20,24,28,.45);display:none;align-items:center;justify-content:center;z-index:10}
-.sv .svmask.on{display:flex;animation:fd .18s ease}
-@keyframes fd{from{opacity:0}to{opacity:1}}
-.sv .svmodal{background:#fff;border-radius:13.7px;width:942.4px;max-height:684px;overflow:auto;padding:22.8px 28.9px 24.3px;box-shadow:0 15.2px 45.6px rgba(0,0,0,.35);position:relative;font-size:13.7px}
-.sv .svmodal h2{margin:0 0 3px;font-size:21.3px}
-.sv .svmodal .ms{color:var(--muted);margin:0 0 13.7px;font-size:13.7px}
-.sv .svmodal h3{font-size:15.2px;margin:15.2px 0 6.1px}
-.sv .svmodal .x{position:absolute;right:15.2px;top:12.2px;border:0;background:none;font-size:22.8px;color:var(--muted);cursor:pointer;line-height:1}
-.sv .svmodal ul{margin:4.6px 0;padding-left:18.2px}
-.sv .svmodal li{margin:3.8px 0}
-.sv .pane{display:none}
-.sv table{border-collapse:collapse;width:100%;font-size:12.9px}
-.sv th,.sv td{text-align:left;vertical-align:top;padding:6.1px 10.6px;border-bottom:1px solid var(--line)}
-.sv th{background:var(--surface2);font-weight:600;white-space:nowrap}
-.sv tr:last-child td{border-bottom:0}
-.sv .tbl{border:1px solid var(--line);border-radius:9.1px;overflow:hidden}
-.sv .tbl td:first-child{white-space:nowrap;font-weight:600}
-.sv .cmp th:nth-child(2){color:var(--red)}
-.sv .cmp th:nth-child(3){color:var(--accent)}
-.sv pre.code{margin:0;padding:10.6px 13.7px;background:#fbfbf9;border:1px solid var(--line);border-radius:9.1px;font:12.2px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace}
-.sv pre.code .m{color:var(--accent);font-weight:600}
-.sv pre.code .p{color:var(--red);font-weight:600}
-.sv .strip{display:grid;grid-template-columns:repeat(11,1fr);gap:4.6px;margin:22.8px 0 4.6px}
-.sv .strip div{border-radius:6.1px;padding:4.6px 2px;text-align:center;font-size:11.4px;line-height:1.35;background:#e7e9ec;color:#444;position:relative}
-.sv .strip div b{display:block;font-size:9.9px;color:var(--muted)}
-.sv .strip .f{background:var(--accent-bg);color:var(--accent);outline:2px solid var(--accent)}
-.sv .strip .x2{background:var(--red-bg);color:var(--red);outline:2px solid var(--red)}
-.sv .strip .floor{box-shadow:-3.8px 0 0 -1px var(--red)}
-.sv .strip .floor::before{content:"下限";position:absolute;left:-3.8px;top:-19.8px;transform:translateX(-50%);font-size:10.6px;color:var(--red);font-weight:700}
-.sv .chain{display:flex;gap:6.1px;align-items:center;flex-wrap:wrap;margin:6.1px 0 9.1px}
-.sv .chain span{background:var(--blue-bg);color:var(--blue);border-radius:6.1px;padding:3px 9.1px;font-size:12.2px}
-.sv .chain i{font-style:normal;color:var(--muted)}
-.sv .note{background:var(--warn-bg);border-left:3.8px solid var(--orange);border-radius:6.1px;padding:7.6px 12.2px;color:#5b3d00;margin-top:12.2px}
-.sv .good{background:var(--accent-bg);border-left:3.8px solid var(--accent);border-radius:6.1px;padding:7.6px 12.2px;margin-top:12.2px}
-.slide.sv{background:none}
-.sv .stage{position:static;transform:none!important;width:auto;height:auto;background:none;box-shadow:none;padding:0;font-size:14.5px;line-height:1.6}
-.sv .eyebrow{font-size:12.5px;letter-spacing:.14em;margin-bottom:4px}
-.sv h1.t{font-size:27px;line-height:1.35;margin:0 0 6px}
-.sv .lead{font-size:15.5px;margin:0 0 16px}
-.sv .body{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px}
-.sv .h{flex-wrap:wrap;row-gap:2px}
-.sv .h b{font-size:17px;white-space:nowrap}
-.sv .h span{font-size:12.5px}
-.sv .arch{grid-template-columns:1fr 64px 1fr}
-.sv .box,.sv .vbox{font-size:13.5px;padding:0 12px}
-.sv .box b{font-size:13.5px;white-space:nowrap;margin-right:8px}
-.sv .box .t{font-size:12.5px}
-.sv .vbox{font-size:13px;padding:0 10px}
-.sv .arch{grid-template-columns:1fr 56px 1fr}
-.sv .pt{padding:11px 13px}
-.sv .pt h4{font-size:15px}
-.sv .pt p{font-size:13px}
-.sv .key{font-size:14.5px}
-.sv .col{gap:16px}
-.sv .arch{flex:none}
-.sv .box,.sv .vbox{min-height:44px}
-.sv .svmask{position:fixed;z-index:60}
-.sv .svmodal{width:min(1000px,92vw);max-height:86vh;font-size:14.5px}
-.sv table{background:none;border:0}
-.sv h3{font-size:15.2px}
-
-
 /* ---------- 并入：两条路径与摘要设计 ---------- */
 .tp{--bg:#f6f6f3; --surface:#fff; --surface2:#eef1ee; --ink:#1b1e22; --muted:#5d6570; --line:#d5d9de; --accent:#1f6f5c; --accent-bg:#e2f1ec; --note:#fff7dd; --warn:#8a5a00; --warn-bg:#fdf1d6; --orange:#d9962b; --red:#b3261e; --red-bg:#fbe9e7; --blue:#2f5f9e; --blue-bg:#e6eef8; --pur:#6b4fa0; --pur-bg:#efe7f7; --gray-bg:#e9ecef;}
 .tp code{font:12.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--surface2); padding:1px 5px; border-radius:4px;}
@@ -411,78 +274,9 @@ td.n { white-space:nowrap; font-weight:600; }
 .tp .pl-link:hover{color:var(--accent);}
 .tp code.pl-link{border:1px solid transparent;}
 .tp code.pl-link:hover{border-color:var(--accent); background:var(--accent-bg);}
-.tp .duo{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
-.tp .pc{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px;}
-.tp .pc.p1{border-top:4px solid var(--blue);}
-.tp .pc.p2{border-top:4px solid var(--accent);}
-.tp .pc .h{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;}
-.tp .pc .h b{font-size:17px;}
-.tp .pc .h code{font-size:11.5px;}
-.tp .pc .one{font-size:15px; font-weight:650; margin:4px 0 2px;}
-.tp .pc .meta{font-size:13px; color:var(--muted);}
-.tp .modes{display:flex; gap:8px; align-items:center; margin:4px 0 12px; flex-wrap:wrap;}
-.tp .modes .lb{font-size:13px; color:var(--muted); margin-right:4px;}
-.tp .hv{display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start;}
-.tp .col-h{font-size:13px; font-weight:700; color:var(--muted); letter-spacing:.04em; margin-bottom:6px; display:flex; justify-content:space-between; align-items:baseline;}
-.tp .col-h .cnt{font-weight:700; color:var(--ink); font-size:13px;}
-.tp .hist,.tp .view{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:8px;}
-.tp .hr,.tp .vr{display:grid; align-items:center; gap:8px; padding:4px 8px; border-radius:6px; font-size:13px; border-left:4px solid transparent; transition:background .12s; min-height:30px;}
-.tp .hr{grid-template-columns:26px 42px 1fr auto;}
-.tp .vr{grid-template-columns:72px 1fr auto;}
-.tp .hr .o{font:12px ui-monospace,Menlo,monospace; color:var(--muted); text-align:right;}
-.tp .own{font-size:11px; font-weight:700; padding:0 6px; border-radius:4px; text-align:center;}
-.tp .own.A{background:#dde8f6; color:var(--blue);}
-.tp .own.x{background:var(--gray-bg); color:var(--muted);}
-.tp .own.B{background:#f6ead6; color:var(--warn);}
-.tp .role{font:11.5px ui-monospace,Menlo,monospace; color:var(--muted);}
-.tp .hr .m,.tp .vr .m{font-size:11.5px; white-space:nowrap;}
-.tp .hr.p2{border-left-color:var(--accent); background:#f1f8f5;}
-.tp .hr.p2x{border-left-color:var(--accent); background:repeating-linear-gradient(45deg,#f1f8f5,#f1f8f5 6px,#fff 6px,#fff 12px);}
-.tp .hr.p1{border-left-color:var(--blue); background:#eef3fa;}
-.tp .hr.keep{border-left-color:var(--orange);}
-.tp .hr.wake{border-left-color:var(--ink);}
-.tp .vr.sum2{background:var(--accent-bg); border-left-color:var(--accent); font-weight:600;}
-.tp .vr.sum1{background:var(--blue-bg); border-left-color:var(--blue); font-weight:600;}
-.tp .vr.sys{background:var(--surface2); color:var(--muted);}
-.tp .vr.short .tx{color:var(--muted);}
-.tp .vsep{font-size:11.5px; color:var(--muted); text-align:center; margin:4px 0; border-top:1px dashed var(--line); padding-top:3px;}
-.tp .hl{outline:2px solid var(--ink); background:#fffbe8 !important;}
-.tp .store{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; min-height:24px;}
-.tp .store span{font:12px ui-monospace,Menlo,monospace; padding:2px 8px; border-radius:6px; border:1px dashed;}
-.tp .store .s2{border-color:var(--accent); color:var(--accent); background:#f1f8f5;}
-.tp .store .s1{border-color:var(--blue); color:var(--blue); background:#eef3fa;}
-.tp .store .s0{border-color:var(--line); color:var(--muted);}
-.tp .modecap{margin-top:10px; font-size:13.5px; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:8px 14px;}
 .tp table{border-collapse:collapse; width:100%; font-size:13.5px; background:var(--surface); border:1px solid var(--line);}
 .tp th,.tp td{text-align:left; vertical-align:top; padding:8px 12px; border-bottom:1px solid var(--line);}
 .tp th{background:var(--surface2); font-weight:650;}
-.tp table.cmp th:nth-child(2){color:var(--blue); border-bottom:3px solid var(--blue); width:43%;}
-.tp table.cmp th:nth-child(3){color:var(--accent); border-bottom:3px solid var(--accent); width:43%;}
-.tp table.cmp td.st{white-space:nowrap; font-weight:650; width:110px;}
-.tp table.cmp td.st small{display:block; font-weight:400; color:var(--muted); font-size:11.5px;}
-.tp table.cmp td.shared{background:#f7f7f2; text-align:center; color:#3c4148;}
-.tp table.cmp td.shared::before{content:"两条路径共用"; display:inline-block; font-size:11px; font-weight:700; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 8px; margin-right:8px; background:#fff;}
-.tp table.cmp .em{font-weight:650;}
-.tp table.cmp .nt{display:block; font-size:12px; color:var(--warn); margin-top:3px;}
-.tp table.cmp tr.sub td{padding-top:4px; border-top:0;}
-.tp table.cmp a.go{font-size:12px; color:var(--accent); cursor:pointer; text-decoration:underline;}
-.tp .tl{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 14px;}
-.tp .tlrow{display:grid; grid-template-columns:150px repeat(10,1fr); gap:6px; align-items:center; margin:6px 0;}
-.tp .tlrow .lh{font-size:12.5px; font-weight:700;}
-.tp .tlrow .lh small{display:block; font-weight:400; color:var(--muted); font-size:11.5px;}
-.tp .ev{font-size:12px; border-radius:7px; padding:5px 7px; background:var(--surface2); border:1px solid var(--line); line-height:1.4;}
-.tp .ev.p2{background:var(--accent-bg); border-color:var(--accent);}
-.tp .ev.p1{background:var(--blue-bg); border-color:var(--blue);}
-.tp .ev.dim{color:var(--muted);}
-.tp .ev.r{background:var(--surface);}
-.tp .ev b{display:block; font-size:12px;}
-.tp .tlrow.axis div{font-size:11px; color:var(--muted); text-align:center; border-top:2px solid var(--line); padding-top:2px;}
-.tp .flowline{font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:10px 14px; white-space:pre; overflow-x:auto; margin-top:10px;}
-.tp .why{display:grid; grid-template-columns:1fr 1.15fr; gap:16px; align-items:start;}
-.tp table.life td:first-child{font-weight:650; white-space:nowrap;}
-.tp .reasons{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
-.tp .rs{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 12px; font-size:13px;}
-.tp .rs b{display:block; font-size:14px; margin-bottom:2px;}
 .tp .stepper{display:flex; gap:6px; flex-wrap:wrap; align-items:center; margin:4px 0 12px;}
 .tp .stepper .sp{font-size:12.5px; padding:4px 10px; border-radius:999px; border:1px solid var(--line); background:var(--surface); cursor:pointer;}
 .tp .stepper .sp.on{background:var(--ink); color:#fff; border-color:var(--ink);}
@@ -586,12 +380,6 @@ td.n { white-space:nowrap; font-weight:600; }
 .tp .pt .d.o{background:var(--note); color:var(--warn); border-color:var(--orange);}
 .tp .pt .d.r{background:var(--red-bg); color:var(--red); border-color:var(--red);}
 .tp .pt .legend{font-size:12px; color:var(--muted); margin-bottom:8px;}
-.tp details.ex{margin-top:18px; background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 16px 14px;}
-.tp details.ex > summary{cursor:pointer; font-weight:700; color:var(--accent); font-size:15px;}
-.tp details.ex[open] > summary{margin-bottom:4px;}
-.tp table.cmp{margin-top:16px;}
-.tp table.cmp td{font-size:14px;}
-.tp table.cmp td.st{width:90px;}
 .tp table.sec7m td{font-size:13.5px; padding:7px 12px;}
 .tp table.sec7m td:first-child{font-weight:650; white-space:nowrap;}
 .tp table.sec7m td:nth-child(2){color:var(--muted);}
@@ -723,6 +511,24 @@ ul.tight { margin:4px 0; padding-left:18px; } ul.tight li { margin:5px 0; }
 .p7 .stat{padding:8px 14px;}
 .p7 .stat .n{font-size:22px;}
 .p7 .stat .d{margin-top:2px;}
+/* KV 亮点卡片 */
+.p7 .g2.kvg { grid-template-columns:0.92fr 1.08fr; }
+.kvhl { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:10px; padding:7px 12px 8px; margin-bottom:7px; cursor:pointer; transition:all .15s; }
+.kvhl:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,.08); }
+.kvhl.b { border-left-color:var(--blue); } .kvhl.o { border-left-color:var(--orange); }
+.kvhl .hd { display:flex; align-items:center; gap:8px; }
+.kvhl .no { flex:none; width:20px; height:20px; border-radius:50%; background:var(--accent); color:#fff; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center; }
+.kvhl.b .no { background:var(--blue); } .kvhl.o .no { background:var(--orange); }
+.kvhl .hd b { font-size:14.5px; }
+.kvhl .hd .tg { margin-left:auto; font-size:11px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:0 7px; white-space:nowrap; }
+.kvhl p { margin:3px 0 4px; font-size:12.5px; line-height:1.5; }
+.kvhl p em { font-style:normal; font-weight:700; color:var(--ink); background:linear-gradient(transparent 60%, var(--note) 60%); }
+.kvhl pre { margin:0; background:var(--surface2); border-radius:6px; padding:4px 9px; font:11.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace; white-space:pre-wrap; color:var(--ink); }
+.kvhl pre .x { color:var(--red); } .kvhl pre .v { color:var(--accent); font-weight:700; } .kvhl pre .c { color:var(--muted); }
+.kvside { display:flex; flex-wrap:wrap; align-items:center; gap:5px; font-size:12px; color:var(--muted); margin-top:2px; }
+.kvside .kvchip { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:1px 9px; cursor:pointer; color:var(--ink); }
+.kvside .kvchip:hover { border-color:var(--accent); color:var(--accent); }
+.p7 .stat .no { display:inline-flex; width:18px; height:18px; border-radius:50%; color:#fff; font-size:11px; font-weight:800; align-items:center; justify-content:center; margin-right:5px; vertical-align:2px; }
 .kvdet { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:12px 16px; min-height:120px; animation:fade .2s ease; }
 .kvdet h4 { margin:0 0 6px; }
 .kvdet table td:first-child { white-space:nowrap; font-weight:600; width:64px; color:var(--muted); }
@@ -927,338 +733,706 @@ pre.rnd .lb { color:var(--accent); font-weight:700; } pre.rnd .fail { color:var(
 .catd .prob { background:var(--red-bg); border-left:4px solid var(--red); border-radius:6px; padding:6px 12px; margin:6px 0; }
 </style>
 <style>
-/* ---------- 第一页（精简版） ---------- */
-.s1v2 .cv2 h1 { margin-bottom:22px; }
-.s1v2 .s1-grid { display:grid; grid-template-columns:1.02fr 1fr; gap:26px; align-items:start; }
-.s1v2 .s1-h { font-size:13px; font-weight:700; letter-spacing:.08em; color:var(--accent); margin:0 0 8px; }
-.s1v2 table.s1-tbl th, .s1v2 table.s1-tbl td { padding:7px 12px; font-size:13.5px; }
-.s1v2 table.s1-tbl th { font-size:12.5px; }
-.s1v2 table.s1-tbl td:first-child { font-weight:700; width:50%; }
-.s1v2 .s1-eg { display:block; font-weight:400; color:var(--muted); font-size:12.5px; }
-.s1v2 .s1-models { display:grid; grid-template-columns:1fr 96px 1fr; align-items:stretch; }
-.s1v2 .s1-mdl { background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:11px 14px; font-size:13px; }
-.s1v2 .s1-mdl.fw { border-color:var(--blue); background:#f6f9fd; }
-.s1v2 .s1-mdl.cm { border-color:var(--accent); background:#f3faf7; }
-.s1v2 .s1-mdl h4 { margin:0; font-size:17px; }
-.s1v2 .s1-mid { font:11.5px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; color:var(--muted); margin:2px 0 6px; }
-.s1v2 .s1-flow { display:flex; flex-direction:column; justify-content:center; gap:16px; padding:0 6px; text-align:center; font-size:11.5px; color:var(--muted); line-height:1.4; }
-.s1v2 .s1-arr { display:block; font-size:20px; color:var(--ink); line-height:1; margin-bottom:2px; }
-.s1v2 .s1-flow b { color:var(--ink); }
-.s1v2 .s1-ckpt { margin-top:14px; display:grid; grid-template-columns:1fr; gap:12px; }
-.s1v2 .s1-box { background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:10px 16px; }
-.s1v2 .s1-box.keep { border-top:4px solid var(--accent); }
-.s1v2 .s1-box.drop { border-top:4px solid var(--red); }
-.s1v2 .s1-bt { font-weight:700; font-size:14.5px; margin-bottom:6px; }
-.s1v2 .s1-box.keep .s1-bt { color:var(--accent); } .s1v2 .s1-box.drop .s1-bt { color:var(--red); }
-.s1v2 .s1-chips { display:flex; flex-wrap:wrap; gap:6px; }
-.s1v2 .s1-chips span { border-radius:999px; padding:2px 11px; font-size:12.5px; border:1px solid var(--line); background:var(--surface2); }
-.s1v2 .s1-box.keep .s1-chips span { background:#f3faf7; border-color:#bfe0d4; }
-.s1v2 .s1-box.drop .s1-chips span { background:var(--red-bg); border-color:#efc9c4; color:#6d2420; }
+.sv{--bg:#f6f6f3; --surface:#fff; --surface2:#eef1ee; --ink:#1b1e22; --muted:#5d6570; --line:#d5d9de;
+  --accent:#1f6f5c; --accent-bg:#e2f1ec; --orange:#d9962b; --warn-bg:#fdf1d6;
+  --red:#b3261e; --red-bg:#fbe9e7; --blue:#2f5f9e; --blue-bg:#e6eef8;}
+.sv code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.85em;background:var(--surface2);padding:0 3.8px;border-radius:3px}
+.sv .body{flex:1;display:grid;grid-template-columns:486.4px 1fr;gap:21.3px;min-height:0}
+.sv .col{display:flex;flex-direction:column;gap:15.2px;min-height:0}
+.sv .sec{background:var(--surface);border:1px solid var(--line);border-radius:12.2px;padding:13.7px 16.7px 13.7px;display:flex;flex-direction:column}
+.sv .sec.red{border-top:4.6px solid var(--red)}
+.sv .sec.org{border-top:4.6px solid var(--orange)}
+.sv .sec.acc{border-top:4.6px solid var(--accent)}
+.sv .h{display:flex;align-items:center;gap:9.1px;margin:0 0 9.1px}
+.sv .h .no{flex:none;width:25.8px;height:25.8px;border-radius:50%;color:#fff;font-weight:700;font-size:13.7px;display:grid;place-items:center}
+.sv .red .no{background:var(--red)}
+.sv .org .no{background:var(--orange)}
+.sv .acc .no{background:var(--accent)}
+.sv .h b{font-size:19px}
+.sv .h span{color:var(--muted);font-size:12.9px}
+.sv p{margin:0 0 7.6px}
+.sv .muted{color:var(--muted)}
+.sv .more{margin-top:auto;align-self:flex-start;font:inherit;font-size:12.2px;color:var(--accent);background:var(--accent-bg);border:1px solid #b9dccf;border-radius:759.2px;padding:3px 12.2px;cursor:pointer}
+.sv .more:hover{background:var(--accent);color:#fff}
+.sv .red .more{color:var(--red);background:var(--red-bg);border-color:#efc5bf}
+.sv .red .more:hover{background:var(--red);color:#fff}
+.sv .org .more{color:#8a5a00;background:var(--warn-bg);border-color:#f0d9a8}
+.sv .org .more:hover{background:var(--orange);color:#fff}
+.sv .verdict{background:var(--warn-bg);border-left:3.8px solid var(--orange);padding:7.6px 10.6px;border-radius:6.1px;font-size:13.7px;color:#5b3d00;margin-bottom:9.1px}
+.sv .pts{display:grid;grid-template-columns:repeat(4,1fr);gap:10.6px}
+.sv .pt{border:1px solid var(--line);border-radius:9.1px;padding:10.6px 12.2px;background:#fff;cursor:pointer;transition:.15s;position:relative}
+.sv .pt:hover{border-color:var(--accent);box-shadow:0 3px 10.6px rgba(31,111,92,.15);transform:translateY(-2px)}
+.sv .pt .n{display:inline-grid;place-items:center;width:19.8px;height:19.8px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:11.4px}
+.sv .pt h4{margin:4.6px 0 3px;font-size:16px;line-height:1.35}
+.sv .pt p{margin:0;font-size:12.9px;color:var(--muted)}
+.sv .pt::after{content:"详情 ›";position:absolute;right:10.6px;top:10.6px;font-size:11px;color:var(--accent)}
+.sv .key{margin-top:12.2px;background:var(--accent-bg);border-left:3.8px solid var(--accent);border-radius:6.1px;padding:8.4px 12.2px;font-size:14.4px}
+.sv .key b{color:var(--accent)}
+.sv .svmodal h2{margin:0 0 3px;font-size:21.3px}
+.sv .svmodal .ms{color:var(--muted);margin:0 0 13.7px;font-size:13.7px}
+.sv .svmodal h3{font-size:15.2px;margin:15.2px 0 6.1px}
+.sv .svmodal .x{position:absolute;right:15.2px;top:12.2px;border:0;background:none;font-size:22.8px;color:var(--muted);cursor:pointer;line-height:1}
+.sv .svmodal ul{margin:4.6px 0;padding-left:18.2px}
+.sv .svmodal li{margin:3.8px 0}
+.sv .tbl{border:1px solid var(--line);border-radius:9.1px;overflow:hidden}
+.sv .tbl td:first-child{white-space:nowrap;font-weight:600}
+.sv .stage{position:static;transform:none!important;width:auto;height:auto;background:none;box-shadow:none;padding:0;font-size:14.5px;line-height:1.6}
+.sv .eyebrow{font-size:12.5px;letter-spacing:.14em;margin-bottom:4px}
+.sv h1.t{font-size:27px;line-height:1.35;margin:0 0 6px}
+.sv .lead{font-size:15.5px;margin:0 0 16px}
+.sv .body{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:18px}
+.sv .h{flex-wrap:wrap;row-gap:2px}
+.sv .h b{font-size:17px;white-space:nowrap}
+.sv .h span{font-size:12.5px}
+.sv .pt{padding:11px 13px}
+.sv .pt h4{font-size:15px}
+.sv .pt p{font-size:13px}
+.sv .key{font-size:14.5px}
+.sv .col{gap:16px}
+.sv .svmodal{width:min(1000px,92vw);max-height:86vh;font-size:14.5px}
+.oa :focus-visible{outline:3px solid #548cda;outline-offset:3px}
+/* 01–03 版式和交互 */
+.sv.oa{--pad:clamp(16px,1.45vw,24px);--gap:clamp(12px,1.2vw,20px);padding:clamp(22px,3.8vh,38px) clamp(24px,3.61vw,72px) 22px}
+.oa .stage{max-width:1632px;margin-inline:auto;font-size:clamp(14px,1.045vw,17px);line-height:1.56}
+.oa h1.t{font-size:clamp(24px,1.965vw,34px);line-height:1.34;margin:0 0 5px;letter-spacing:.005em;text-wrap:balance}
+.oa h1 em{color:var(--accent);font-style:normal}
+.oa p.lead{font-size:1.05em;color:var(--muted);margin:0 0 clamp(12px,1.9vh,21px);text-wrap:pretty}
+.oa .body{gap:var(--gap);grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.oa .col{gap:var(--gap)}
+.oa .sec{padding:clamp(14px,1.25vw,22px) var(--pad);min-width:0;gap:clamp(11px,1.65vh,18px)}
+.oa .h{margin:0;gap:9px;flex-wrap:nowrap}
+.oa .h h2{font-size:1.22em;line-height:1.35;margin:0}
+.oa .h .no{font-size:.94em;line-height:1}
+.oa .h .no,.oa .letter{color:white}
+.oa p{margin:0}
+.oa .red{flex:1.22}
+.oa .org{flex:1}
+.oa .time{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:10px;margin:0;padding:0;list-style:none;flex:1}
+.oa .time::before{position:absolute;content:"";top:13px;bottom:13px;left:13px;border-left:1.5px solid #bec8cc}
+.oa .time li{position:relative;display:grid;grid-template-columns:28px 4.4em 1fr;gap:.6em;align-items:start;line-height:1.55}
+.oa .time li>*:not(.letter){padding-top:1px}
+.oa .time li b{white-space:nowrap}
+.oa .time .letter,.oa .goal .letter{position:relative;width:27px;height:27px;display:grid;place-items:center;font-size:.9em;font-weight:700;border-radius:7px;background:var(--tone)}
+.oa .taxi{--tone:var(--blue);--wash:var(--blue-bg)}
+.oa .weather{--tone:var(--accent);--wash:var(--accent-bg)}
+.oa .time .minor{color:var(--muted);font-size:.95em}
+.oa .time .minor .letter{height:18px;width:18px;border:4px solid #fff;outline:1px solid #c6d4e4;border-radius:50%;margin:4px auto 0;font-size:0}
+.oa .time .minor b{font-weight:500}
+.oa .time mark{font-weight:700;color:var(--accent);background:var(--accent-bg);padding:1px 3px;border-radius:4px}
+.oa .choices{overflow:hidden;border-radius:8px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;background:#fbfbfa}
+.oa .choices div{padding:9px 12px;font-size:.92em}
+.oa .choices div+div{border-left:1px solid var(--line)}
+.oa .choices b{color:var(--red);display:block;margin-bottom:1px}
+.oa .org .stacked{display:flex;flex-direction:column;gap:9px;flex:1;justify-content:center}
+.oa .verdict{font-size:1em;margin:0;padding:10px 12px}
+.oa .route{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.oa .route strong{color:var(--blue)}
+.oa .route i{font-style:normal;opacity:.8}
+.oa .route code{font-size:.94em;color:#6f4c13;border:1px solid #e8c889;background:#fffbf2;padding:1px 7px}
+.oa .more{font-size:.88em;line-height:1.5;padding:4px 12px}
+.oa .acc{justify-content:space-between;gap:clamp(11px,1.65vh,17px)}
+.oa .acc>.h{flex-wrap:wrap;row-gap:10px}
+.oa .switch{display:flex;padding:3px;background:#f0f3f1;border:1px solid #d4ddd8;border-radius:9px;gap:2px;margin-left:auto}
+.oa .switch button{border:none;background:none;color:#4b5e58;line-height:1.5;font-size:.88em;padding:4px 14px;border-radius:6px;white-space:nowrap}
+.oa .switch button[aria-pressed=true]{background:var(--accent);color:#fff;font-weight:650;box-shadow:0 1px 2px #142b241c}
+.oa .switch button[aria-pressed=false]:hover{background:#dfe9e3;color:var(--accent)}
+.oa .diagram{flex:1;display:flex;flex-direction:column}
+.oa .source{border:1px solid #e8c47f;background:#fffbf2;color:#734d0a;border-radius:9px;text-align:center;padding:9px 12px 11px}
+.oa .source b{font-size:.91em;font-weight:650;display:block;letter-spacing:.03em;margin-bottom:3px}
+.oa .source q{color:var(--ink);font-weight:600;font-size:1.075em;quotes:"「" "」"}
+.oa [data-state="before"] .source{border-color:#cdd5dc;background:#f5f6f7;color:var(--muted)}
+.oa .fork{height:clamp(26px,3.8vh,38px);position:relative;flex-shrink:0}
+.oa .fork svg{display:block;height:100%;width:100%;color:#90a39d}
+.oa .fork::before,.oa .fork::after{content:"";position:absolute;bottom:1px;width:0;height:0;border:5px solid transparent;border-top:7px solid #90a39d;border-bottom:none}
+.oa .fork::before{left:calc(25% - 5px)}
+.oa .fork::after{right:calc(25% - 5px)}
+.oa .readers{display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1}
+.oa .reader{background:color-mix(in srgb,var(--wash) 65%,white);border:1.6px solid var(--tone);border-radius:10px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;gap:9px}
+.oa .reader.weather{border-style:dashed}
+.oa .goal{display:flex;align-items:center;gap:8px;font-size:1.08em;font-weight:700;color:var(--tone)}
+.oa .goal .letter{font-size:.81em}
+.oa .reading{font-size:.95em;background:white;border:1px solid #d3dce0;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:4px;padding:8px 11px;line-height:1.5}
+.oa .reading b{color:var(--tone)}
+.oa .reading .blocked{color:var(--muted);font-weight:500}
+.oa .reading.changed{border-color:#e8c47f;background:#fffcf6}
+.oa [data-state="after"] .reading.changed b{color:#895900}
+.oa [data-state="before"] .reading.changed{border-color:#d3dce0;background:white}
+.oa .reader p{color:#404e57;font-size:.93em;line-height:1.55}
+.oa .reader p b{color:var(--tone)}
+.oa .key{font-size:.98em;margin:0;padding:10px 13px;text-wrap:pretty}
+.oa .pts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.oa .pt{font:inherit;line-height:1.45;text-align:left;color:var(--ink);padding:10px 11px}
+.oa .pt strong{font-size:.985em;display:block;margin:0 12px 4px 0}
+.oa .pt span{display:block;color:var(--muted);font-size:.87em}
+.oa .pt::after{content:"›";font-size:1.4em;top:5px;right:12px}
+.oa dialog.svmodal{border:none;color:var(--ink);padding:26px 32px 28px;width:min(820px,92vw);border-radius:14px;background:white;max-height:88dvh;overflow:auto;box-shadow:0 16px 52px #121e1a3b}
+.oa dialog::backdrop{background:rgba(20,24,28,.46)}
+.oa .svmodal h2{padding-right:24px;margin-bottom:12px}
+.oa .svmodal p{margin:10px 0}
+.oa .svmodal .x{font-size:24px;top:12px;right:12px;position:absolute;padding:8px}
+.oa .svmodal th,.oa .svmodal td{font-size:14px;padding:9px 12px;vertical-align:top}
+.oa .svmodal table{border:none}
+.oa .svmodal .key{margin-top:16px}
+.oa .svmodal h3{font-size:16px}
+.oa [hidden]{display:none!important}
+@media screen and (min-width:1001px) and (max-height:810px){
+  .sv.oa{padding-top:20px;padding-bottom:15px;--pad:16px;--gap:12px}
+  .oa .stage{font-size:14px}
+  .oa p.lead{margin-bottom:12px}
+  .oa .sec{padding-block:13px;gap:10px}
+  .oa .reader{gap:7px;padding:11px}
+  .oa .source{padding-block:7px}
+  .oa .reading{padding-block:7px}
+  .oa .fork{height:26px}
+  .oa .time{gap:8px}
+  .oa .pt,.oa .key,.oa .choices div{padding-block:8px}
+}
+@media screen and (min-width:1001px) and (max-width:1190px){
+  .oa .body{grid-template-columns:40fr 60fr}
+  .sv.oa{padding-inline:22px;--pad:14px;--gap:12px}
+  .oa .time li{gap:6px;grid-template-columns:28px 4.1em 1fr}
+  .oa .switch button{padding-inline:9px}
+  .oa .h h2{font-size:16px}
+  .oa .pts{gap:7px}
+  .oa .pt{padding:8px;line-height:1.35}
+  .oa .pt span{font-size:12px}
+  .oa .pt::after{right:7px;top:3px}
+  .oa .pt strong{font-size:13px}
+  .oa .reader{padding:10px}
+  .oa .choices div{padding:8px}
+}
+@media screen and (max-width:1000px){
+  .oa .body{display:flex;flex-direction:column}
+  .oa .col{display:grid;grid-template-columns:1fr 1fr}
+  .oa .stage{font-size:14px}
+  .oa .h h2{font-size:16px}
+  .oa .switch button{font-size:13px}
+  .oa .sec{gap:12px}
+  .oa .choices div{padding:8px}
+  .oa .time li{grid-template-columns:28px 4.1em 1fr;gap:6px}
+  .oa .route{font-size:13px}
+}
+@media screen and (max-width:770px){
+  .sv.oa{padding:18px 14px 24px;--pad:14px}
+  .oa .col{display:flex}
+  .oa h1.t{font-size:22px}
+  .oa p.lead{font-size:14px}
+  .oa .route{justify-content:space-around}
+  .oa .switch{margin-left:0}
+  .oa .readers{gap:8px}
+  .oa .reader{padding:8px}
+  .oa .goal{font-size:14px;gap:5px}
+  .oa .reading{padding:7px;flex-wrap:wrap;line-height:1.45;gap:2px}
+  .oa .source q{font-size:14px}
+  .oa .svmodal .tbl{overflow:auto}
+  .oa .svmodal table{min-width:490px}
+  .oa dialog.svmodal{padding:20px 18px}
+  .oa .svmodal h2{font-size:18px}
+}
+@media screen and (max-width:565px){
+  .oa .switch{width:100%}
+  .oa .switch button{flex:1}
+  .oa .reading{flex-direction:column;align-items:start}
+  .oa .goal{font-size:14px}
+  .oa .goal .letter{width:22px;height:22px}
+  .oa .reader p,.oa .reading{font-size:13px}
+  .oa .pts{grid-template-columns:1fr;gap:7px}
+  .oa .pt{padding-block:8px}
+  .oa .pt strong{margin-bottom:2px}
+  .oa .pt::after{top:12px}
+  .oa .source{padding:8px}
+  .oa .time li{grid-template-columns:27px 3em 1fr;gap:6px}
+  .oa .time li>:last-child{font-size:13.5px}
+  .oa .time .minor{font-size:.9em}
+}
+@media screen and (max-width:365px){
+  .oa .time li{grid-template-columns:27px 1fr}
+  .oa .time li b{display:none}
+  .oa .route{flex-wrap:wrap;justify-content:start}
+  .oa .reader .letter{display:none}
+  .oa .reading,.oa .reader p{font-size:12px}
+}
+@media screen and (max-width:1000px) {
+  .oa .org .more{font-size:12px}
+}
+@media screen and (max-width:565px) {
+  .oa .svmodal .tbl{overflow:visible;border:none}
+  .oa .svmodal table,.oa .svmodal table tbody,.oa .svmodal table tr{display:block;min-width:0;width:100%}
+  .oa .svmodal table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .oa .svmodal table tr{border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:9px 0}
+  .oa .svmodal .tbl td{display:block;white-space:normal;line-height:1.5;padding:6px 9px;font-size:13px}
+  .oa .svmodal .tbl td:first-child{background:var(--surface2)}
+  .oa .svmodal .tbl td:last-child{border-bottom:none}
+  .oa .svmodal .tbl td[data-label]::before{display:block;content:attr(data-label);color:var(--muted);font-size:12px;font-weight:600}
+  .oa .svmodal [data-detail=proof] .tbl tr{display:grid;grid-template-columns:1fr 1fr}
+  .oa .svmodal [data-detail=proof] .tbl td:first-child{grid-column:1/-1}
+  .oa .svmodal [data-detail=proof] .tbl td{border-bottom:none}
+  .oa .svmodal [data-detail=proof] .tbl td:nth-child(even){border-right:1px solid var(--line)}
+}
+@media screen and (min-width:1001px) and (max-height:755px) {
+  .sv.oa{padding-block:16px 10px}
+  .oa .sec{gap:9px;padding-block:11px}
+  .oa .time{gap:7px}
+  .oa .stage{line-height:1.52}
+  .oa .acc>.h h2{font-size:16px}
+}
+@media screen and (min-width:1001px) and (max-width:1120px){
+  .oa .acc>.h h2{font-size:15px}
+}
+@media screen and (max-width:500px){
+  .oa h1 em{display:inline-block}
+  .oa .more{align-self:start}
+}
+@media screen and (prefers-reduced-motion:reduce){.oa *{transition:none!important}}
+@page{size:A4 landscape;margin:8mm}
+@media print{
+  html:has(.slide.oa.active),body:has(.slide.oa.active),main:has(.slide.oa.active){height:auto!important;overflow:visible!important;margin:0!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  body:has(.slide.oa.active) aside,.oa .pts,.oa .more,.oa dialog{display:none!important}
+  main .slide.oa.active{position:relative;display:block;padding:8px 0;overflow:visible}
+  .oa .body{display:grid;grid-template-columns:40fr 60fr;gap:12px}
+  .oa .col{display:flex}
+  .oa .stage{font-size:13px}
+  .oa .sec{gap:11px;padding:15px}
+  .oa .h h2{font-size:16px}
+  .oa .switch button[aria-pressed=false]{display:none}
+}
+.oa{--purple:#705298;--purple-bg:#eee7f8;--quiet:#f4f6f5;--thin:#e4e8e7;--v:clamp(12px,1.6vh,19px)}
+.oa .stage{font-variant-numeric:tabular-nums}
+.oa .sec{border-top-width:4px}
+.oa .sec.blu{border-top:4.6px solid var(--blue)}
+.oa .sec.blu .no{background:var(--blue)}
+.oa .h small{font-size:.86em;font-weight:400;margin-left:auto;color:var(--muted)}
+.oa .inkb{color:var(--blue)}
+.oa .inkg{color:var(--accent)}
+.oa .inkr{color:var(--red)}
+.oa .inkw{color:var(--warn)}
+.oa .inkp{color:var(--purple)}
+.oa .fine{color:var(--muted);font-size:.89em;line-height:1.55}
+.oa .fine b{font-weight:650}
+.oa .flexline{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.oa .flexline .more{margin:0}
+.oa .stretch{display:flex;flex-direction:column;justify-content:space-between;gap:var(--gap)}
+.oa .minirow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oa .two{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.oa .two>*{min-width:0}
+.oa .cols{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+.oa .cols>*{min-width:0}
+.oa .stack{display:grid;gap:var(--gap)}
+.oa .rows{display:flex;flex-direction:column;justify-content:space-evenly;flex:1;gap:0}
+.oa .rows>div{padding:clamp(10px,1.55vh,20px) 0;display:grid;grid-template-columns:6.5em 1fr;gap:.8em}
+.oa .rows>div+div{border-top:1px solid var(--thin)}
+.oa .rows>div:first-child{padding-top:0}
+.oa .rows>div:last-child{padding-bottom:0}
+.oa .rows b{font-weight:650}
+.oa .call{background:#f3f6f5;border-radius:8px;padding:.75em 1em;line-height:1.6}
+.oa .center{text-align:center}
+.oa .sec .key{font-size:.98em}
+.oa .chip{background:var(--accent-bg);color:var(--accent);padding:2px 8px;border-radius:5px;white-space:nowrap;font-size:.88em;font-weight:650}
+.oa .chip.blue{color:var(--blue);background:var(--blue-bg)}
+.oa .chip.gold{color:var(--warn);background:var(--warn-bg)}
+.oa .chip.purple{color:var(--purple);background:var(--purple-bg)}
+.oa .chip.bad{color:var(--red);background:var(--red-bg)}
+.oa .stage>.stack,.oa .cols{min-width:0}
+.oa .sec,.oa .cols>*,.oa .stack>*,.oa .stage{min-width:0}
+.oa .stage table{font-size:.975em;border:0}
+.oa .stage table th,.oa .stage table td{padding:.69em .84em;line-height:1.5;vertical-align:middle}
+.oa .stage .tbl{max-width:100%}
+.oa button:disabled{cursor:default;opacity:.42;color:var(--muted);border-color:var(--line)}
+.oa .svmodal{overflow-wrap:anywhere}
+.oa .svmodal .tbl td:first-child{white-space:normal}
+.oa .svmodal table th,.oa .svmodal table td{font-size:14px}
+.oa .svmodal .tbl{margin:10px 0}
+.oa .svmodal .key{margin-top:14px}
+.oa .svmodal details+details{border-top:1px solid var(--line)}
+.oa .svmodal summary{cursor:pointer;padding:11px 0;font-weight:600;color:var(--accent)}
+.oa .svmodal pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;line-height:1.7;background:var(--quiet);padding:14px;border-radius:8px;font-family:inherit}
+.oa .svmodal h3{margin-top:1em}
+.oa .svmodal p{line-height:1.68}
+.oa .svmodal .x{color:var(--ink);font-size:26px}
+.oa .svmodal h2{padding-right:31px;line-height:1.45}
+.oa .svmodal code{white-space:normal;word-break:break-word}
+@media screen and (min-width:1001px){
+ .oa .stage>.cols,.oa .stage>.stack{min-height:clamp(498px,68vh,755px)}
+ .oa .stage>.stack{align-content:stretch}
+}
+@media screen and (min-width:1001px) and (max-height:810px){
+ .oa .stage>.stack,.oa .stage>.cols{min-height:clamp(472px,71vh,580px)}
+ .oa{--v:10px}
+ .oa .rows>div{padding:9px 0}
+ .oa .stage table th,.oa .stage table td{padding:.54em .76em}
+ .oa .sec .key,.oa .sec .verdict{padding-block:8px}
+}
+@media screen and (max-width:1000px){
+ .oa .cols{grid-template-columns:1fr!important}
+ .oa .cols .sec{flex:initial}
+ .oa .h{flex-wrap:wrap;row-gap:9px}
+ .oa .stage{max-width:800px}
+ .oa .sec .h .no{font-size:13px}
+ .oa .body>.col{display:grid;grid-template-columns:1fr 1fr}
+ .oa .stage table th,.oa .stage table td{padding:.6em .65em}
+ .oa .stage .svmodal table{min-width:0}
+}
+@media screen and (max-width:780px){
+ .oa .body>.col{display:flex}
+ .oa .stage>.stack{gap:13px}
+ .oa .two{grid-template-columns:1fr}
+ .oa .stage .tbl{overflow:auto}
+ .oa .stage .tbl td{white-space:normal}
+ .oa .fine{font-size:13px}
+}
+@media screen and (max-width:600px){
+ .oa h1.t em{display:inline}
+ .oa .switch{width:100%;margin-left:0}
+ .oa .switch button{flex:1;padding-inline:5px;white-space:normal}
+ .oa .h small{font-size:12px}
+ .oa .stage .svmodal .tbl{overflow:visible}
+ .oa .stage .svmodal table td{font-size:13px}
+ .oa .h{row-gap:8px}
+ .oa .stage .h h2{max-width:calc(100% - 37px)}
+ .oa .rows>div{grid-template-columns:5.3em 1fr}
+ .oa .svmodal{font-size:14px}
+}
+@media print{
+ .oa .stage>.cols,.oa .stage>.stack{min-height:0}
+ .oa .sec{break-inside:avoid}
+ .oa .stage .cols{display:grid}
+ .oa .stage{max-width:none}
+ .oa .stage h1.t{font-size:24px}
+}
+.oa .flexline>.h{min-width:0;flex-wrap:nowrap}
+.oa .flexline>.h h2{max-width:none}
+.oa .svmodal pre{font-size:14px;line-height:1.65}
+.oa .stage p,.oa .stage .key,.oa .stage .verdict,.oa #issue{text-wrap:pretty}
+.oa .stage h2{text-wrap:balance}
+@media screen and (min-width:1001px) and (min-height:811px) and (max-height:899px){
+ .sv.oa{padding-block:24px 14px;--gap:15px}
+ .oa .stage{font-size:clamp(14px,1.04vw,15.5px)}
+ .oa .sec{padding-block:15px;gap:12px}
+ .oa .stage p.lead{margin-bottom:15px}
+}
+@media screen and (min-width:1001px) and (max-height:690px){
+ .sv.oa{padding-block:10px 6px;--gap:9px;--v:7px}
+ .oa .stage{font-size:13.5px}
+ .oa .sec{padding-block:9px;gap:7px}
+ .oa .stage p.lead{margin-bottom:8px}
+ .oa .stage>.stack,.oa .stage>.cols{min-height:448px}
+}
+@media print {
+ .sv.oa{padding:0;--gap:13px;--pad:14px;--v:12px}
+ .oa .stage>.stack,.oa .stage>.cols{min-height:550px}
+ .oa .stage .sec{gap:11px;padding:13px}
+ .oa .stage .rows>div{padding-block:10px}
+ .oa .stage p.lead{margin-bottom:14px}
+ .oa .stage .switch{background:none;border:0;padding:0}
+ .oa .stage .stretch .sec{flex:1 1 auto}
+ .oa .stage .h .no{font-size:13px}
+ .oa .stage .sec .h h2{font-size:16px}
+ .oa .stage .event{font-size:13px}
+ .oa .stage .log:before{left:70px}
+ .oa .stage .key,.oa .stage .verdict{font-size:13px}
+ .oa .stage .switch button{font-size:12px}
+}
+
+
+
+.p1 .cols{grid-template-columns:1fr 1.19fr}
+.p1 .req th,.p1 .req td{padding:.55em .85em;font-size:.93em}
+.p1 .req td:first-child{width:50%;white-space:normal;font-weight:650}
+.p1 .req .eg{display:block;font-weight:400;color:var(--muted);font-size:.9em;margin-top:2px}
+.p1 .req tr:last-child td{border-bottom:none}
+.p1 .stretch>.acc{flex:1}.p1 .stretch>.org{flex:0 0 auto}
+.p1 .work{display:grid;grid-template-columns:1fr 4.3em 1fr;align-items:stretch;gap:.5em}
+.p1 .work>div:not(.exchange){background:#f3f6fb;border:1px solid #afc2dd;padding:.83em 1em;border-radius:9px}
+.p1 .work>div:last-child{background:#f2f8f5;border-color:#a1c6ba}
+.p1 .work p{font-size:.95em;margin-top:4px}
+.p1 .work b{font-size:1.1em}
+.p1 .exchange{display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--muted);font-size:.85em}
+.p1 .exchange strong{font-size:1.8em;line-height:1.28}
+.p1 .rows>div{grid-template-columns:4em 1fr}
+.p1 .rows b{font-size:1.09em}
+@media screen and (max-width:1130px){.p1 .work>div:not(.exchange){padding:.68em}.p1 .work{grid-template-columns:1fr 3.8em 1fr}}
+@media screen and (max-width:550px){.p1 .work{grid-template-columns:1fr}.p1 .exchange{flex-direction:row;gap:6px}.p1 .exchange strong{transform:rotate(90deg)}}
+
+
+
+.p3 .stack{grid-template-rows:1fr auto}
+.p3 .r3{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:9px;overflow:hidden;flex:1}
+.p3 #read3{flex:1;display:grid;grid-auto-rows:1fr}
+.p3 .rail3,.p3 .sum3,.p3 .triplet{display:grid;grid-template-columns:1fr 1.15fr 1.15fr;flex:1}
+.p3 .rail3,.p3 .sum3{flex:initial}
+.p3 .rail3>*,.p3 .sum3>*,.p3 .triplet>div{display:flex;gap:10px;padding:.52em 1.05em;align-items:center}
+.p3 .rail3>*+*,.p3 .sum3>*+*,.p3 .triplet>div+div{border-left:1px solid var(--thin)}
+.p3 .rail3{background:var(--surface2);font-size:1.04em}
+.p3 .av3{color:var(--blue);background:var(--blue-bg)}
+.p3 .bv3{color:var(--accent);background:var(--accent-bg)}
+.p3 .sum3{background:#fffaed;color:#79520a;border-block:1px solid #efddb5}
+.p3 #scope3{font-weight:650}
+.p3 #memo3{grid-column:2/-1;font-weight:550}
+.p3 .triplet+.triplet{border-top:1px solid var(--thin)}
+.p3 .triplet span{font-weight:650;white-space:nowrap}
+.p3 .triplet:nth-child(2){background:#f4f8fd}
+.p3 .triplet:nth-child(2)>div:first-child{box-shadow:inset 4px 0 var(--blue);font-weight:650}
+.p3 .triplet .faded{color:var(--muted)}
+.p3 .two .sec{justify-content:space-between}
+.p3 .two .h h2{font-size:1.14em}
+.p3 .two .flexline{gap:5px}
+.p3 .svmodal table{table-layout:fixed}
+.p3 .svmodal table th:first-child{width:18%}
+.p3 [data-detail=limits] table th:first-child{width:28%}
+@media screen and (max-width:1190px){.p3 .triplet>div{padding:.48em .7em;gap:6px}.p3 .triplet{font-size:.96em}.p3 .two .flexline{font-size:.9em}}
+@media screen and (max-width:1000px){.p3 .two{grid-template-columns:1fr}.p3 .triplet>div{display:block}.p3 .triplet span{display:block}.p3 .two .flexline{font-size:1em}.p3 .triplet>div{padding:10px}}
+@media screen and (max-width:650px){.p3 .rail3,.p3 .sum3,.p3 .triplet{grid-template-columns:1fr 1fr}.p3 .raw3{display:none}.p3 .rail3 b{font-size:13px;padding:8px}.p3 .sum3{display:block;padding:8px}.p3 .sum3>*{padding:0;border:0!important}.p3 .triplet>div:first-child{grid-column:1/-1;display:flex;gap:10px;background:#f0f2f2;padding:6px 10px;font-weight:600}.p3 .triplet>div+div{border:0}.p3 .triplet>div:last-child{border-left:1px solid var(--line)}.p3 .triplet>div{font-size:13px}.p3 .triplet>div:nth-child(2) span{color:var(--blue)}.p3 .triplet>div:last-child span{color:var(--accent)}}
+
+/* 导航沿用合稿，避免较长标题挤出常用投屏宽度。 */
+@media screen and (max-width:1400px){
+  #toc{gap:2px;padding-inline:10px}
+  #toc a{padding-inline:clamp(6px,calc(6vw - 69px),14px)}
+  #toc .brand{padding-right:12px;margin-right:3px}
+}
+@media screen and (max-width:1260px){
+  #toc{gap:1px;padding-inline:10px}
+  #toc a{gap:4px;font-size:13px;padding-inline:7px}
+  #toc .brand b{font-size:14px}
+}
+@media screen and (max-width:1200px){
+  #toc a{padding-inline:6px}
+  #toc .brand{display:none}
+}
+@media screen and (max-width:1000px){
+  #toc a:not(.on) span{display:none}
+  #toc a{padding-inline:clamp(5px,1.7vw,15px)}
+  #toc a i{color:#9ab8ad}
+  #toc a.on i{color:#62c7aa}
+}
+
 </style>
 </head>
 <body>
 <aside id="toc"></aside>
 <main>
 
-<section class="slide s1v2" data-title="场景与两个模型">
- <div class="cv2">
-  <h1>Personal Agent 上下文压缩：装得下、记得对、算得快</h1>
-  <div class="s1-grid">
-    <div>
-      <div class="s1-h">难在哪：约束只在对话里，丢了就读不回来</div>
-      <table class="s1-tbl">
-        <thead><tr><th>场景特点</th><th>对压缩的要求</th></tr></thead>
-        <tbody>
-          <tr><td>约束只在对话里<span class="s1-eg">「叫我老张」「芒果过敏」「周日上午不行」，没有文件能读回</span></td><td>偏好、纠正、拒绝跨多次压缩保留</td></tr>
-          <tr><td>说和做分离<span class="s1-eg">前台先说「好，记下了」，后台异步调用，可能失败或结果未知</span></td><td>说过 ≠ 做成；成功 / 失败 / 未知分开写</td></tr>
-          <tr><td>助理代答<span class="s1-eg">主Agent 经常替用户回答 FA 的追问</span></td><td>代选不能写成「用户选的」</td></tr>
-          <tr><td>跨天常驻<span class="s1-eg">「明早八点」第二天再读就错位；同一会话可能压缩十几次</span></td><td>相对时间照原话，起止时间由程序给</td></tr>
-          <tr><td>流水占比高<span class="s1-eg">整理前约 80% 是工具 JSON，各类 ID 占 31%</span></td><td>先整理输入，再交给模型</td></tr>
-          <tr><td>用户听到即生效<span class="s1-eg">迟到播报改口时，用户已经听到错误答案</span></td><td>首答和迟到播报一起评</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div>
-      <div class="s1-h">谁在压缩：两个模型，看到的东西不一样</div>
-      <div class="s1-models">
-        <div class="s1-mdl fw">
-          <h4>主Agent</h4>
-          <div class="s1-mid">DeepSeek / Qwen3.8-Flash-Next · 262k</div>
-          <div>读历史、调工具、派 FA。<b>压缩压的就是它的历史。</b></div>
-        </div>
-        <div class="s1-flow">
-          <div><span class="s1-arr">→</span><b>路径 1</b> 同步<br><b>路径 2</b> 后台</div>
-          <div><span class="s1-arr">←</span>验收后追加</div>
-        </div>
-        <div class="s1-mdl cm">
-          <h4>压缩模型</h4>
-          <div class="s1-mid">gemma-4-26b-moe · 36,864</div>
-          <div>只追加摘要，<b>旧段一字不改</b>；看不到工作规则，不办事。</div>
-        </div>
-      </div>
-      <div class="s1-ckpt">
-        <div class="s1-box keep">
-          <div class="s1-bt">交接单必须留下</div>
-          <div class="s1-chips">
-            <span>偏好 · 纠正 · 拒绝（全部保留）</span>
-            <span>每件事的结局：成功 / 失败 / 未知</span>
-            <span>只说过、没做成的话</span>
-            <span>谁说的、谁选的（代答 ≠ 用户选）</span>
-            <span>订单号 · 金额 · 编号（完整原样）</span>
-            <span>金额和订单的状态（预览 / 已下单 / 已付）</span>
-            <span>相对时间原话 + [时:分]</span>
-            <span>还没回答的问题</span>
-            <span>失败、报错、被拒绝的事（单独一行）</span>
-          </div>
-        </div>
-        <div class="s1-box drop">
-          <div class="s1-bt">可以丢掉</div>
-          <div class="s1-chips">
-            <span>工具 JSON 原文</span>
-            <span>重试和调用过程</span>
-            <span>工具名和调用参数</span>
-            <span>播报、转告的原话</span>
-            <span>「正在办」「已提交」等进度</span>
-            <span>顺利办完的同类小事（合并计次）</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
- </div>
+<section class="slide sv oa p1" data-title="多任务场景与模型分工" aria-labelledby="oa-title-1">
+<div class="stage" id="objective-stage-1">
+<h1 class="t" id="oa-title-1">Personal Agent 的上下文<em>为什么越来越难管理？</em></h1>
+<p class="lead">用户已经换了话题，之前的任务还在运行。助手既要听懂「那边」指哪里，也要知道刚收到的报价属于哪件事。</p>
+<div class="cols">
+<section class="sec blu">
+<div class="h"><div class="no">1</div><h2>难在哪：约束只在对话里，丢了就读不回来</h2></div>
+<div class="tbl"><table class="req"><thead><tr><th>场景特点</th><th>对压缩的要求</th></tr></thead><tbody><tr><td>约束只在对话里<span class="eg">「叫我老张」「芒果过敏」「周日上午不行」，没有文件能读回</span></td><td>偏好、纠正、拒绝跨多次压缩保留</td></tr><tr><td>说和做分离<span class="eg">前台先说「好，记下了」，后台异步调用，可能失败或结果未知</span></td><td>说过 ≠ 做成；成功 / 失败 / 未知分开写</td></tr><tr><td>助理代答<span class="eg">主Agent 经常替用户回答 FA 的追问</span></td><td>代选不能写成「用户选的」</td></tr><tr><td>跨天常驻<span class="eg">「明早八点」第二天再读就错位；同一会话可能压缩十几次</span></td><td>相对时间照原话，起止时间由程序给</td></tr><tr><td>流水占比高<span class="eg">整理前约 80% 是工具 JSON，各类 ID 占 31%</span></td><td>先整理输入，再交给模型</td></tr><tr><td>用户听到即生效<span class="eg">迟到播报改口时，用户已经听到错误答案</span></td><td>首答和迟到播报一起评</td></tr></tbody></table></div>
 </section>
-
-<!-- ====== 状态与视图分离（并入自 状态与视图分离.html） ====== -->
-<section class="slide sv" data-title="状态与视图分离">
-<div class="stage" id="svstage">
-
-  <h1 class="t">状态与视图分离：压缩只决定"给模型看多少"，不再改动程序在读的数据</h1>
-
-  <div class="body">
-    <!-- 左：问题 + 根因 -->
-    <div class="col">
-      <section class="sec red" style="flex:1.15">
-        <div class="h"><div class="no">1</div><b>问题：压缩会把业务状态一起删掉</b></div>
-        <p>各功能把自己的状态挂在对话消息上，一条消息身兼两职：</p>
-        <div class="dual">
-          <div class="m"><b>content</b>给模型看</div>
-          <div class="p"><b>_xxx 私有字段</b>给程序找状态用</div>
-        </div>
-        <p>压缩把消息换成摘要，<b>字段也跟着没了</b>：</p>
-        <div class="loss">
-          <div>播放回执回来，找不到对应的那句话</div>
-          <div>用户说"经济型"，不知道在回答哪个问题</div>
-          <div>事情还没办完，用户原话丢了</div>
-        </div>
-        <button class="more" data-open="p-problem">原来怎么补救、为什么越补越难 ›</button>
-      </section>
-
-      <section class="sec org" style="flex:1">
-        <div class="h"><div class="no">2</div><b>根因：生命周期错配</b></div>
-        <div class="cause">
-          <div class="life a"><b>业务状态</b>按"事"计：办完、回执回来才结束，可能几小时</div>
-          <div class="life b"><b>对话记录</b>按"轮"计：越长越要被压缩改写</div>
-        </div>
-        <div class="verdict">把前者存进后者，压缩迟早误伤。<br><b>要让对话记录不再是数据来源。</b></div>
-        <button class="more" data-open="p-cause">为什么"保留尾部""另存原文"都不够 ›</button>
-      </section>
-    </div>
-
-    <!-- 右：方案 + 效果 -->
-    <div class="col">
-      <section class="sec acc" style="flex:1">
-        <div class="h"><div class="no">3</div><b>方案：状态与视图分离</b><span>状态层以它为准，视图层每轮从状态生成，压缩只作用在视图上</span></div>
-
-        <div class="arch">
-          <div class="layer state">
-            <div class="lt">状态层<span>程序以此为准，按 ID 存放</span></div>
-            <div class="box"><b>事情 / 调用 / 原话</b><span class="t">只有 worker 能写</span></div>
-            <div class="box"><b>播报账本</b><span class="t">每句话播完没有</span></div>
-            <div class="box"><b>数据源</b><span class="t">检索、记忆、素材板</span></div>
-            <div class="box"><b>共享历史</b><span class="t">只按时间追加</span></div>
-          </div>
-          <div class="pipe"><b>每轮<br>投影</b><div class="arrow">➜</div>只读<br>纯计算</div>
-          <div class="layer view">
-            <div class="lt">视图层<span>发给模型的上下文，每轮重新生成</span></div>
-            <div class="vrow">
-              <div class="vbox">系统规则</div>
-              <div class="vbox">当前参考</div>
-              <div class="vbox cmp">跨事情历史 · 可压缩</div>
-              <div class="vbox cmp">这件事的轨迹 · 可压缩</div>
-              <div class="vbox">本轮输入</div>
-              <div class="vbox">状态提示</div>
-            </div>
-            <div class="cmpnote"><b>压缩</b>只产出摘要说明，投影时套用，<b>从不改写状态层</b></div>
-          </div>
-        </div>
-
-        <div class="pts">
-          <div class="pt" data-open="p-1"><div class="n">1</div><h4>状态按 ID 直查</h4><p>产生时带 ID，不再扫描消息</p></div>
-          <div class="pt" data-open="p-2"><div class="n">2</div><h4>消息只是视图</h4><p>状态变了，下一轮视图自然变</p></div>
-          <div class="pt" data-open="p-3"><div class="n">3</div><h4>压缩不动原数据</h4><p>只记"前 n 条读作摘要"</p></div>
-          <div class="pt" data-open="p-4"><div class="n">4</div><h4>能压什么由结构定</h4><p>只折普通回执，不再推下限</p></div>
-        </div>
-
-        <div class="key"><b>一句话：</b>以前对话记录既是数据库又是报表，压缩报表等于删数据库；现在两者分开，压缩只改报表的显示方式。</div>
-      </section>
-
-    </div>
-  </div>
-
-
-  <!-- ================= 弹窗 ================= -->
-  <div class="svmask" id="svmask">
-    <div class="svmodal">
-      <button class="x" id="svclose">×</button>
-
-      <div class="pane" id="p-problem">
-        <h2>问题详情：压缩模块被迫认识每一种业务状态</h2>
-        <p class="ms">对话记录有序、会持久化、每轮回放，看上去是挂状态成本最低的地方，于是各功能都这么做，需要时按 ID 回头找。</p>
-<pre class="code">{ "role": "assistant",
-  <span class="m">"content": "（交给前台播报一个笑话）",</span>       ← 给模型看
-  <span class="p">"_chat_speech": {"utterance_id": "u_3"},</span>   ← 给程序用，发送前删掉
-  <span class="p">"_work_pending_receipt": true</span> }</pre>
-        <h3>原来的补救：压缩模块读业务字段，把"下限"往前推</h3>
-        <p>线前面的可以折叠，线后面的保留原文。每条保护规则都可能把线往前推：</p>
-        <div class="strip">
-          <div class="f"><b>#0</b>用户</div><div class="f"><b>#1</b>回答</div>
-          <div class="floor"><b>#2</b>用户</div><div class="x2"><b>#3</b>播报<br>未播完</div>
-          <div><b>#4</b>用户</div><div><b>#5</b>调用</div><div class="x2"><b>#6</b>回执<br>未回</div>
-          <div><b>#7</b>用户</div><div><b>#8</b>调用</div><div><b>#9</b>结果</div><div><b>#10</b>最新</div>
-        </div>
-        <p class="muted">一句没播完的笑话（#3）把下限拉到 #2：<b style="color:var(--ink)">11 条只折叠了 2 条</b>。</p>
-        <h3>为什么越补越难</h3>
-        <ul>
-          <li><b>同一判断写 5 遍：</b>选范围、只剩历史决策、后台按决策折叠、公共原话、每次读取重查，5 处都能折叠消息，漏一处就"平时没事、溢出或重启后才出错"。</li>
-          <li><b>成本随功能线性增长：</b>每个新功能都要补保护和"压缩后 / 压缩并重启后"两组测试；5 天里相关提交 94 个。</li>
-          <li><b>越护越压不动：</b>一条悬着的早期依赖卡住后面所有内容；回执一直不回，对话就越积越长。</li>
-          <li><b>只能事后发现：</b>新功能的作者不一定知道压缩会动到自己依赖的消息。</li>
-        </ul>
-      </div>
-
-      <div class="pane" id="p-cause">
-        <h2>两个直觉方案为什么不够</h2>
-        <p class="ms">业务状态的生命周期取决于"事情办完没有"，而不是"消息新不新"。</p>
-        <div class="tbl"><table>
-          <thead><tr><th>方案</th><th>问题</th></tr></thead>
-          <tbody>
-            <tr><td>只压旧的，保留尾部原文</td><td>依赖的时间跨度没有上限，子 Agent、设备采集可能几小时后才返回；溢出时没空间留尾部，最紧张时保护恰恰失效；尾部越大压缩效果越差。</td></tr>
-            <tr><td>另存一份原文，压完再回头找</td><td>对话记录仍是数据来源：两份数据要对齐；每个功能仍要知道"先找对话、再找存档"；程序找到了，模型却看不到。耦合只是换了地方。</td></tr>
-          </tbody>
-        </table></div>
-        <div class="good"><b>正确的分工：</b>最近的原文负责"聊得顺"，状态负责"不出错"。尾部大小只按窗口和缓存调整，状态正确不再取决于压缩切在哪里。</div>
-      </div>
-
-      <div class="pane" id="p-1">
-        <h2>① 状态归属方持有，按 ID 直查</h2>
-        <p class="ms">每条内容在产生的那一刻就生成 ID 并写进状态，之后读的时候只查字典，不再扫描消息。</p>
-        <div class="chain"><span>用户一句话 input_id</span><i>→</i><span>一件事 objective_id</span><i>→</i><span>一轮 turn_id</span><i>→</i><span>一个调用 action_id</span><i>→</i><span>结果 result_id</span></div>
-<pre class="code">action    = state.actions[ev.action_id]          # 结果属于哪个调用
-objective = state.objectives[action.objective_id] # 这个调用属于哪件事</pre>
-        <ul>
-          <li><b>单写者：</b>只有 worker 能改状态；用户、工具、子 Agent、设备、前台都只能发事件（共 9 种），不用加锁、不用比版本。</li>
-          <li><b>各归属方保管：</b>事情 / 调用 / 原话在 <code>UserState</code>；播报交付在播报账本；检索、记忆在数据源；所有事情的话语和结果在只追加的共享历史。</li>
-          <li><b>生命周期跟着事情走：</b>一件事结束，它的输入、结果正文、摘要一起释放。</li>
-          <li><b>顺带去重：</b>同一结果重复送达时 <code>result_id</code> 相同，记过就忽略。</li>
-        </ul>
-      </div>
-
-      <div class="pane" id="p-2">
-        <h2>② 消息只是视图，每轮现场生成</h2>
-        <p class="ms">状态变了，没有人去改旧消息，只是下一次生成的视图自然不一样。</p>
-        <div class="tbl"><table>
-          <thead><tr><th>时刻</th><th>状态层</th><th>下一轮视图</th></tr></thead>
-          <tbody>
-            <tr><td>说"好的，正在帮你查"</td><td>播报账本：u_1 已交出、未确认</td><td>——</td></tr>
-            <tr><td>回执未到，用户问别的事</td><td>u_1 仍未确认</td><td>多一句提示："上一句用户可能没听到"</td></tr>
-            <tr><td>播放回执回来</td><td>只改账本：u_1 → 已播完</td><td>那句提示<b>自然不再出现</b></td></tr>
-          </tbody>
-        </table></div>
-        <ul>
-          <li>组装上下文分四步：取值（冻结数据源当前值，只读不等）→ 投影（纯函数生成消息、套用已有摘要）→ 构建格式 → 发送前删掉私有字段。</li>
-          <li>组装里<b>不调用压缩模型</b>，始终是快速、确定的计算。</li>
-          <li>消息上残留的 <code>_xxx</code> 字段只是从状态派生的，这一轮被压缩改写，状态也不会丢。</li>
-        </ul>
-      </div>
-
-      <div class="pane" id="p-3">
-        <h2>③ 压缩只写摘要，不动原数据</h2>
-        <p class="ms">两条压缩路径都只产出一份"说明"，投影时套用；原始数据一条不改。</p>
-        <div class="tbl"><table>
-          <thead><tr><th></th><th>路径 1：一件事内部</th><th>路径 2：跨事情</th></tr></thead>
-          <tbody>
-            <tr><td>解决什么</td><td>一件事步骤太多，撑爆窗口</td><td>聊过的事情太多，历史越积越长</td></tr>
-            <tr><td>产出</td><td><code>checkpoint = (n, 摘要)</code>：前 n 条读作摘要</td><td>跨事情纪要（只读视图）</td></tr>
-            <tr><td>原始数据</td><td>这件事的 <code>completed</code> 不变</td><td>共享历史不变</td></tr>
-            <tr><td>生命周期</td><td>只在内存，随事情结束释放</td><td>只在内存，对话清空或重启时丢弃</td></tr>
-          </tbody>
-        </table></div>
-        <div class="good">原文一直在，按 ID 照样找得到；不存在"摘要和原文存档以谁为准"的问题，也不需要冷恢复时对齐。</div>
-      </div>
-
-      <div class="pane" id="p-4">
-        <h2>④ 能压什么由结构决定，不再推下限</h2>
-        <p class="ms">可折叠范围在设计上就很窄：只折当前这件事<b>已完成的普通回执</b>（如搜索结果）。</p>
-        <div class="tbl"><table>
-          <thead><tr><th>内容</th><th>会被折叠吗</th><th>原因</th></tr></thead>
-          <tbody>
-            <tr><td>用户原话</td><td>不会</td><td>存在 <code>state.inputs</code>，不在可折叠范围</td></tr>
-            <tr><td>没播完的播报</td><td>不会</td><td>在播报账本里，每轮由状态生成提示</td></tr>
-            <tr><td>等待中的调用</td><td>不会</td><td>在 <code>state.actions</code>，根本不在对话记录里</td></tr>
-            <tr><td>FA 回答 / 设备结果 / 计划报告</td><td>不会</td><td>后续步骤还要引用，由声明式名单 <code>OWN_MESSAGES</code> 统一排除</td></tr>
-            <tr><td>已完成的普通回执</td><td><b style="color:var(--accent)">会</b></td><td>唯一可折叠的类型</td></tr>
-          </tbody>
-        </table></div>
-        <div class="good"><b>对比原来：</b>每个概念一段保护逻辑、散在 5 处 → 一张名单、一处定义；加新概念只需往名单里加一个键。漏掉的后果从"状态丢失"变成"模型少看些细节"。</div>
-      </div>
-
-
-    </div>
-  </div>
+<div class="stretch">
+<section class="sec org">
+<div class="h"><div class="no">2</div><h2>一段历史，两个模型各读什么？</h2></div>
+<div class="work">
+<div><b class="inkb">主 Agent</b><p>读取当前任务的状态和相关历史，决定要查天气、转达报价，还是等用户确认。</p></div>
+<div class="exchange"><span>选中历史</span><strong>→</strong><strong>←</strong><span>摘要</span></div>
+<div><b class="inkg">压缩模型</b><p>读取筛选后的历史，整理用户要求、操作结果和未完成的请求。验收后写回。</p></div>
+</div>
+<div class="flexline"><span class="fine">实时进度由程序记录，每轮重新提供。</span><button class="more" data-pane="models">模型与输入范围 ›</button></div>
+</section>
+<section class="sec acc">
+<div class="h"><div class="no">3</div><h2>压缩后还要能接着办事</h2></div>
+<div class="rows">
+<div><b class="inkg">装得下</b><span>路线搜索可能返回几十条候选。保留目的地和关键结论，按需折叠大段工具结果。</span></div>
+<div><b class="inkg">记得对</b><span>用户选了经济型，又说「先别下单」。摘要要保留这个限制，订单状态以执行结果为准。</span></div>
+<div><b class="inkg">算得快</b><span>处理报价和查天气需要不同细节。两次请求仍可共用稳定的开头，减少重复计算。</span></div>
+</div>
+<div class="key"><b>关键在于归属。</b> 天气要借用打车的目的地，迟到的报价却只能交回打车任务。</div>
+</section></div></div>
+<dialog class="svmodal" id="oa-more-1" aria-labelledby="oa-detail-title-1">
+  <button type="button" class="x" aria-label="关闭详情" autofocus>×</button><h2 id="oa-detail-title-1"></h2>
+    <div data-detail="models" data-title="主模型作决定，压缩模型整理历史" hidden><div class="tbl"><table>
+    <thead>
+    <tr><th>分工</th><th>主 Agent</th><th>压缩模型</th></tr></thead>
+    <tbody>
+    <tr><td>输入</td><td>工作规则、相关历史、本轮事件和最新状态</td><td>筛选过的对话与事件，增量时带上有预算限制的旧摘要</td></tr>
+    <tr><td>职责</td><td>选择下一步行动、调用工具、委派任务</td><td>把输入转成背景摘要。不能发起操作，也不能替用户授权</td></tr>
+    <tr><td>部署示例</td><td>DeepSeek 或 Qwen3.8-Flash-Next，约 262k token</td><td>gemma-4-26b-moe，36,864 token</td></tr>
+    </tbody>
+    </table></div><p>模型窗口随部署变化。压缩模型的输入预算还要扣掉提示词和输出预留。历史过长时，程序先选范围、再精简工具数据，尽量把有用的信息放进去。</p>
+<h3>什么适合写进摘要？</h3><p>保留用户亲口提出的限制、改口、拒绝和未答复的问题。一次性限制只对本次请求生效。报价、已下单和已支付要按工具回执分别记录。</p>
+<p class="key"><b>实时进度另有来源。</b> 摘要中可以省去重复的 JSON 和过时的等待提示。系统每次从任务状态读取最新进度，继续匹配后来到达的回执。</p></div>
+    </dialog>
 </div>
 </section>
 
-<!-- ====== 两条路径与摘要设计 · 第 1 页 ====== -->
-<section class="slide tp" data-title="两条压缩路径">
-  <h1 class="t">路径 1 管「一件事做得太长」，路径 2 管「聊的事情太多」：按内容属于谁分工，互不重叠</h1>
-  
-  <table class="cmp">
-    <thead><tr><th>环节</th><th>路径 1 · 一件事内部</th><th>路径 2 · 跨事情</th></tr></thead>
-    <tbody>
-      <tr><td class="st">解决什么</td><td>一件事步骤太多，自己的工具结果撑爆窗口</td><td>聊过的事太多，共享历史越积越长</td></tr>
-      <tr><td class="st">① 触发</td><td><span class="em">被动</span>：本轮请求超长，或被模型拒绝</td><td><span class="em">主动</span>：每件事结束时检查，≥ 48 条话语或 ≥ 12 万字</td></tr>
-      <tr><td class="st">② 压什么</td><td>本轮之前的<b>普通回执</b>（按类型挑，可不连续）</td><td>保留线之前的<b>全部历史</b>（按位置切，连续）</td></tr>
-      <tr class="sub"><td class="st">不压</td><td>本轮结果；FA / 设备结果 / 计划报告</td><td>最新 12 条话语；当前这件事的条目</td></tr>
-      <tr><td class="st">③ 输入</td><td>当前这件事的原文</td><td>其他事情的简写版 + 旧纪要</td></tr>
-      <tr><td class="st"></td><td class="shared" colspan="2">同一个压缩模型、同一套 Prompt、同一种转写格式</td></tr>
-      <tr><td class="st">④ 生成</td><td><span class="em">同步</span>，阻塞本轮，压完重试</td><td><span class="em">后台异步</span>，不影响回复速度</td></tr>
-      <tr><td class="st">⑤ 读取</td><td>插在被折叠的位置，只有这件事可见</td><td>固定放最前（利于前缀缓存），所有事情可见</td></tr>
-      <tr><td class="st">⑥ 失败</td><td>立即用程序摘录兜底</td><td>下次再试，连败两次才用程序摘录</td></tr>
-    </tbody>
-  </table>
+<section class="slide sv oa p2" data-title="按事情组装上下文" aria-labelledby="oa-title-2">
+<div class="stage" id="objective-stage-2">
 
-  
-  <details class="ex">
-    <summary>展开例子：同一份历史，两条路径各压哪一段</summary>
-    <p class="small muted" style="margin:6px 0 10px">切换三档，看给 O1（规划杭州）组装的视图怎么变；悬停任一行查看对应关系。</p>
-    <div class="modes">
-      <button data-mode="0" class="on">不压缩</button>
-      <button data-mode="1">＋ 路径 2 纪要</button>
-      <button data-mode="2">＋ 路径 1 摘要</button>
+  <h1 class="t" id="oa-title-2">多件事交错进行，<em>模型每次应该看到什么？</em></h1>
+  <p class="lead">系统按当前要办的事（Objective）组装上下文。一句话里可以有多个请求，系统只把这条输入归给一个 Objective。</p>
+  <div class="body">
+    <div class="col">
+      <section class="sec red">
+        <div class="h"><div class="no">1</div><h2>话题换了，上一件事还没办完</h2></div>
+        <ol class="time" aria-label="打车和天气两件事交错发生">
+          <li class="taxi"><span class="letter">A</span><b>打车</b><span>「帮我叫辆车去首都机场。」</span></li>
+          <li class="taxi minor"><span class="letter" aria-hidden="true"></span><b>助手</b><span>搜索去机场的路线，向打车助手询价。</span></li>
+          <li class="weather"><span class="letter">B</span><b>天气</b><span>「<mark>那边</mark>晚上会下雨吗？」</span></li>
+          <li class="taxi minor"><span class="letter" aria-hidden="true"></span><b>回执</b><span>天气还在查，打车报价先回来了。</span></li>
+        </ol>
+        <div class="choices">
+          <div><b>把两件事完全隔开</b>「那边」指哪儿？</div>
+          <div><b>所有细节都共享</b>查天气也要读询价参数。</div>
+        </div>
+      </section>
+      <section class="sec org">
+        <div class="h"><div class="no">2</div><h2>按事情跟踪进度，按调用 ID 匹配回执</h2></div>
+        <p>系统为每件事单独记录进度。发起询价时，系统就把调用 ID 和打车任务 A 关联起来。</p>
+        <div class="stacked">
+          <div class="verdict route" aria-label="打车报价通过调用 ID 回到 A 打车"><b>打车报价</b><i>→</i><code>调用 ID</code><i>→</i><strong>A 处理报价</strong></div>
+          <p>报价回来时，程序按 ID 找到 A，<b>B 继续查天气</b>。哪怕旧对话已压缩，程序也能直接查到这次调用。</p>
+        </div>
+        <button class="more" data-pane="correction">一句话既要打车又要查天气，怎么处理？ ›</button>
+      </section>
     </div>
-    <div class="hv">
-      <div>
-        <div class="col-h"><span>共享历史（数据 · 只追加，压缩不改）</span><span class="muted small"><span class="own A">O1</span> 当前这件事 <span class="own x">其他</span> 已结束 <span class="own B">B</span> 提醒带伞</span></div>
-        <div class="hist" id="hist"></div>
-        <div class="store" id="store"></div>
+
+    <section class="sec acc" data-state="after" aria-labelledby="oa-reader-title">
+      <div class="h">
+        <div class="no">3</div><h2 id="oa-reader-title">同一条打车记录，主 Agent 每轮读到什么？</h2>
+        <div class="switch" role="group" aria-label="比较跨事情压缩前后">
+          <button data-mode="before" aria-pressed="false" aria-controls="oa-views">跨事压缩前</button>
+          <button data-mode="after" aria-pressed="true" aria-controls="oa-views">跨事压缩后</button>
+        </div>
       </div>
-      <div>
-        <div class="col-h"><span>给 O1 组装、发给 主Agent 的视图</span><span class="cnt" id="vcnt"></span></div>
-        <div class="view" id="view"></div>
+      <div class="diagram" id="oa-views" aria-live="polite" aria-atomic="true">
+        <div class="source">
+          <b data-value="source">对话变长后，A 和 B 共用一份跨事纪要（示意）</b>
+          <q data-value="text">用户要去首都机场，助手已查过路线。</q>
+        </div>
+        <div class="fork" aria-hidden="true"><svg viewBox="0 0 600 36" preserveAspectRatio="none"><path d="M300 0V14 M150 32V21Q150 14 157 14H443Q450 14 450 21V32" stroke="currentColor" fill="none" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
+        <div class="readers">
+          <div class="reader taxi">
+            <div class="goal"><span class="letter">A</span>处理打车报价</div>
+            <div class="reading"><span>路线搜索</span><b>保留原调用</b></div>
+            <div class="reading"><span>打车询价</span><b>保留原调用</b></div>
+            <p data-value="ride">这两次调用都属于 A。除纪要外，A 还能核对路线和询价时提交的参数。</p>
+          </div>
+          <div class="reader weather">
+            <div class="goal"><span class="letter">B</span>查询机场天气</div>
+            <div class="reading changed"><span>路线搜索</span><b data-value="search">只读纪要</b></div>
+            <div class="reading"><span>打车询价</span><b class="blocked">不展示</b></div>
+            <p data-value="weather">纪要里保留了目的地，B 可以据此判断「那边」指哪里。询价参数始终只对 A 可见。</p>
+          </div>
+        </div>
       </div>
+      <div class="key" data-value="takeaway"><b>同一条搜索记录，A 保留原调用，B 只读纪要。</b> 打车还没办完，系统也能先把这段历史写进纪要。</div>
+      <div class="pts">
+        <button class="pt" data-pane="sharing"><strong>哪些内容可以共享？</strong><span>共享结论，保留授权边界</span></button>
+        <button class="pt" data-pane="paths"><strong>两种压缩怎么配合？</strong><span>事内保留证据，跨事精简背景</span></button>
+        <button class="pt" data-pane="proof"><strong>查看对照实验</strong><span>49 条历史，两份模型输入</span></button>
+      </div>
+    </section>
+  </div>
+  <dialog class="svmodal" id="oa-more-2" aria-labelledby="oa-detail-title-2">
+    <button type="button" class="x" aria-label="关闭详情" autofocus>×</button>
+    <h2 id="oa-detail-title-2"></h2>
+    <div data-detail="correction" data-title="一句话可以有两个请求，输入只归属一件事" hidden>
+      <p>「帮我叫辆车去首都机场，再查查那边晚上会不会下雨。」如果这句话作为一条输入到达，系统为它确定一个 Objective。这个 Objective 可以经历多轮决策（Turn），一轮里可以发起多个工具调用（Action）。</p>
+<p>如果用户分两次说，第二句可能并入已有的事情，也可能开启新事情。主图演示的是后者。系统没有为每个问句固定建立一套独立上下文。</p>
+<div class="key"><b>已有两件事时也要区分「提到」和「归属」。</b> 并发测试中，打车和订酒店同时在办。用户说「两件都先取消」，路由结果选了酒店，输入只加入酒店任务，打车继续运行。这条测试验证输入归属，不能据此认为两单都已取消。</div>
+<h3>如果用户改口说「选经济型」</h3>
+<p>工具回执带着调用 ID，程序可以直接找到原来的事情。用户说「改成经济型」时，系统得先根据当前有哪些事在办、用户刚才说了什么，判断这句话补充的是哪件事。</p>
+      <div class="tbl"><table>
+        <thead>
+    <tr><th>用户改口的时机</th><th>系统如何处理</th></tr></thead>
+        <tbody>
+          <tr><td>A 正在读报价</td><td>如果判定与 A 相关，取消 A 这一轮尚未提交的决定，把报价和改口交给新一轮。B 继续运行。</td></tr>
+          <tr><td>A 只在等工具返回</td><td>如果没有推理在运行，语音时间也不重叠，A 通常不在候选里。这句话可能开启新事项，只能按跨事规则读前情。</td></tr>
+          <tr><td>订单已经提交</td><td>打断推理无法撤回已经提交的订单。需要查询实际订单状态，再决定能否修改或取消。</td></tr>
+        </tbody>
+      </table></div>
+      <p class="key"><b>执行归属和语义归属要分开处理。</b> 程序能按编号找到一次调用，仍需要判断「第二个」这样的回答指向哪个问题。</p>
     </div>
-    <div class="modecap" id="modecap"></div>
-  </details>
+    <div data-detail="sharing" data-title="先筛选可共享的内容，再生成跨事纪要" hidden>
+      <p>同一用户、同一隔离域内，其他事情可以了解已经发生的事。程序按内容类型筛选细节，压缩模型也只读筛选后的版本。</p>
+      <div class="tbl"><table>
+        <thead>
+    <tr><th>已有记录</th><th>其他事情可以读到</th><th>仅原任务可见的细节</th></tr></thead>
+        <tbody>
+          <tr><td>路线搜索</td><td>查询与结果的简写，过长时截短</td><td>当前工作需要的调用和结果</td></tr>
+          <tr><td>子 Agent 回答</td><td>已采纳且成功的可读结论，例如两条公交路线</td><td>原始操作提案、结构化选项和有效授权 ID</td></tr>
+          <tr><td>设备拍照</td><td>当时拍摄是否成功、张数和图片引用</td><td>原始设备消息及图片</td></tr>
+        </tbody>
+      </table></div>
+      <p class="key"><b>先过滤，能防止私有参数经纪要传给别的事情。</b> 用户和助手已经说出口的内容仍属于对话背景。</p>
+    </div>
+    <div data-detail="paths" data-title="一件事做得太长，和聊过的事太多，分别处理" hidden>
+      <h3>路径 2 · 聊过的事情太多</h3>
+      <p>一件事结束时，程序检查共享历史。达到阈值后，后台把较早的内容整理成纪要，记下覆盖了哪些记录。每轮读取时，当前事情自己的输入、决策和结果可以继续按这件事自己的规则展示。其他事情则通过纪要了解这段前情。</p>
+      <h3>路径 1 · 打车本身就做了很多步</h3>
+      <p>如果 A 的输入仍然过长，就在本轮折叠较早的普通工具结果和符合条件的调用，再重试。唤醒本轮的结果、打车子 Agent 的回答、设备观测和计划报告不参与这次折叠。</p>
+      <p class="key"><b>压缩可以重写本轮的临时输入。</b> 程序保留 A 的原始结果和共享历史，等待中的调用与播报交付也各自维护状态。</p>
+    </div>
+    <div data-detail="proof" data-title="同一份历史，换两件事分别读取" hidden>
+      <p>在同一用户、同一隔离域内构造 49 条记录。第 1 条是打车 A 的一轮决策，包含路线搜索和向打车子 Agent 询价两个调用。随后追加 48 条话语，触发跨事压缩，保留最近 12 条。</p>
+      <div class="tbl"><table>
+        <thead>
+    <tr><th>每轮组装出的内容</th><th>压缩前 A</th><th>压缩前 B</th><th>压缩后 A</th><th>压缩后 B</th></tr></thead>
+        <tbody>
+          <tr><td>跨事纪要</td><td>无</td><td>无</td><td>有</td><td>有</td></tr>
+          <tr><td>路线搜索调用</td><td>原调用</td><td>简写</td><td>原调用</td><td>只读纪要</td></tr>
+          <tr><td>打车询价调用</td><td>原调用</td><td>不可见</td><td>原调用</td><td>不可见</td></tr>
+        </tbody>
+      </table></div>
+      <p>纪要覆盖第 1 至 37 条，压缩前后共享历史的 49 条记录完全一致。压缩模型收到了路线查询，没有收到询价的私有参数。</p>
+      
+    </div>
+  </dialog>
+</div>
+</section>
+
+<section class="slide sv oa p3" data-title="两条压缩路径" aria-labelledby="oa-title-3">
+<div class="stage" id="objective-stage-3">
+<h1 class="t" id="oa-title-3">同一份历史，<em>如何压缩又不打断正在办的事？</em></h1>
+<p class="lead">共享历史长了，后台先整理旧记录。如果某个任务的输入仍然超长，系统再折叠它的旧工具结果。</p>
+<div class="stack">
+<section class="sec acc flow3">
+<div class="h"><h2>一条路线搜索，三种读取结果</h2><div class="switch" role="group" aria-label="查看压缩阶段"><button data-pick="0" aria-pressed="false">压缩前</button><button data-pick="1" aria-pressed="true">跨事纪要已生成</button><button data-pick="2" aria-pressed="false">打车输入仍超长</button></div></div>
+<div class="r3" aria-live="polite">
+<div class="rail3"><b class="raw3">共享时间线</b><b class="av3">A　处理打车报价</b><b class="bv3">B　查询机场天气</b></div>
+<div class="sum3"><span id="scope3"></span><div id="memo3"></div></div>
+<div id="read3"></div>
+</div>
+<div class="key" id="key3" aria-live="polite"></div>
+</section>
+<div class="two">
+<section class="sec blu">
+<div class="h"><div class="no">1</div><h2>事内折叠</h2><small>路径 1 · 本轮同步重试</small></div>
+<p>某件事做了太多步，本轮请求放不下。程序折叠较早的普通工具结果和符合条件的调用，再重试本轮。</p>
+<p class="fine">保护本轮输入、子 Agent 回答和设备结果。</p>
+</section>
+<section class="sec org">
+<div class="h"><div class="no">2</div><h2>跨事纪要</h2><small>路径 2 · 后台生成</small></div>
+<p>一件事结束时，程序检查共享历史。达到阈值后，按时间取较早记录的可共享版本生成纪要，记下覆盖范围。</p>
+<div class="flexline"><button class="more" data-pane="limits">48 条话语或 12 万字符，怎么选？ ›</button><button class="more" data-pane="compare">对照两条路径 ›</button></div>
+</section></div></div>
+<dialog class="svmodal" id="oa-more-3" aria-labelledby="oa-detail-title-3">
+  <button type="button" class="x" aria-label="关闭详情" autofocus>×</button><h2 id="oa-detail-title-3"></h2>
+    <div data-detail="compare" data-title="两条路径如何选择和使用历史" hidden><div class="tbl"><table>
+    <thead>
+    <tr><th>处理环节</th><th>路径 1　事内折叠</th><th>路径 2　跨事纪要</th></tr></thead>
+    <tbody>
+    <tr><td>何时检查</td><td>当前请求估算超长，或主模型报告上下文超限。</td><td>一件事结束时，检查同一用户、同一隔离域尚未覆盖的历史。</td></tr>
+    <tr><td>选取内容</td><td>按类型挑选本轮之前的普通回执，可不连续。只在整轮调用都满足条件时一起折叠决策。</td><td>按时间顺序选取保留线之前的历史，使用可共享的简写版本，包括仍在进行的事情。</td></tr>
+    <tr><td>保留内容</td><td>唤醒本轮的结果、子 Agent 回答、设备结果和计划报告都不参与此次折叠。</td><td>保留近期话语。读取时，当前事情自己的记录即使在覆盖区间内，仍按本事规则展示。</td></tr>
+    <tr><td>何处生效</td><td>在第一条被折叠记录的位置插入本事摘要，只有本事能看见。</td><td>在历史前部放入共享纪要，其他事情通过纪要接续旧话题。</td></tr>
+    <tr><td>调用方式</td><td>同步处理，缩短后重试。首次按超长输入处理，已有摘要且有新内容时走增量。</td><td>后台生成，发布后供后续调用读取。常规批次走增量流程。</td></tr>
+    <tr><td>失败处理</td><td>尝试程序摘录。若结果没有缩短，或根本没有可折叠记录，请求仍可能失败。</td><td>先保留已有纪要。连续失败达到两次后，尝试使用程序摘录。</td></tr>
+    </tbody>
+    </table></div></div>
+    <div data-detail="limits" data-title="路径 2 如何划出保留区？" hidden><p>默认按用户话语与助手播报计数，工具调用不计入话语条数。下面使用模型配置中的 120,000 字符阈值，实际可以按部署调整。</p><div class="tbl"><table>
+    <thead>
+    <tr><th>未覆盖历史</th><th>检查结果</th></tr></thead>
+    <tbody>
+    <tr><td>话语 ≤ 12 条</td><td>全部保留。即使工具内容很多，也不会越过这个保留条件。</td></tr>
+    <tr><td>话语 ＞ 12 条</td><td>话语达到 48 条，或未覆盖记录的可共享简写合计达到 120,000 字符，才继续选取旧段。</td></tr>
+    <tr><td>按条数触发</td><td>从倒数第 12 条话语开始保留。分界前的决策、工具结果和话语一起进入候选范围。</td></tr>
+    <tr><td>按字符数触发</td><td>除了保留最近 12 条，还要在尾部保留至少 24,000 字符。为避免拆开问答，分界可能继续前移。</td></tr>
+    </tbody>
+    </table></div><div class="key"><b>以 49 条记录为例。</b> 第 1 条是 A 的决策，另有 48 条话语。生成纪要时覆盖第 1 至 37 条，保留最后 12 条。重新组装时 A 仍能读到原调用，B 只能读纪要。</div></div>
+    </dialog>
+</div>
 </section>
 
 <!-- ====== 两条路径与摘要设计 · 第 2 页 ====== -->
@@ -1328,8 +1502,8 @@ objective = state.objectives[action.objective_id] # 这个调用属于哪件事<
 </section>
 
 <section class="slide p7" data-title="KV Cache">
-  <h1 class="t">压缩会让前缀缓存失效：摘要位置固定、旧段只追加、压缩少而深、空闲时预热</h1>
-  <div class="g2">
+  <h1 class="t">KV Cache：工具定义会话内冻结、按服务端缓存方式组装、两轮之间预热、压缩不破坏前缀</h1>
+  <div class="g2 kvg">
     <div>
       <h3 style="margin-top:0">压缩前后，哪些能命中</h3>
       <div class="kvd">
@@ -1362,23 +1536,47 @@ objective = state.objectives[action.objective_id] # 这个调用属于哪件事<
         <div class="kvb new">⑥ 新输入 ＋ 当前参考<small>2k</small><span class="kvs">现场算</span></div>
       </div>
       <div class="kvlegend">
-        <span><i style="background:var(--accent-bg);border-color:var(--accent)"></i>前缀命中（环节一保证）</span>
-        <span><i style="background:var(--warn-bg);border-color:var(--orange)"></i>必然重算，挪到空闲时预热（环节二）</span>
+        <span><i style="background:var(--accent-bg);border-color:var(--accent)"></i>前缀命中（① 靠做法 1，②③ 靠做法 4）</span>
+        <span><i style="background:var(--warn-bg);border-color:var(--orange)"></i>必然重算，挪到空闲时预热（做法 3）</span>
         <span><i style="background:var(--blue-bg);border-color:var(--blue)"></i>用户开口后现场算</span>
       </div>
     </div>
     <div>
-      <h3 style="margin-top:0">为 KV Cache 做的优化 </h3>
-      <div class="kvgrp">环节一 · 静态：让 ①②③ 逐字不变、失效位置固定、次数少</div>
-      <div class="kvopts" id="kvopts-s"></div>
-      <div class="kvgrp">环节二 · 动态：把 ④⑤ 挪到用户空闲时算</div>
-      <div class="kvopts" id="kvopts-d"></div>
+      <h3 style="margin-top:0">四个关键做法 <span class="small" style="font-weight:400;color:var(--muted)">（点卡片看细节）</span></h3>
+
+      <div class="kvhl" data-h="0">
+        <div class="hd"><span class="no">1</span><b>工具定义在会话内逐字不变</b><span class="tg">所有模型</span></div>
+        <p>工具声明排在请求<em>最前面</em>，变一个字后面全部重算。工具<em>只增不减、首步声明全集</em>，不可用由执行层拦截；参数 schema 固定。</p>
+        <pre><span class="x">改前</span> 第 1 步 23 个工具 → 第 2 步 25 个   <span class="x">← 前缀从这里分叉</span>
+<span class="v">改后</span> 每步都声明 25 个，不可用的返回「不可用」</pre>
+      </div>
+
+      <div class="kvhl b" data-h="1">
+        <div class="hd"><span class="no">2</span><b>按服务端缓存方式区别处理</b><span class="tg">按后端</span></div>
+        <p>开头相同<em>不一定能复用</em>。prefix 类可原地换尾巴；tail_state 类只能从旧请求末尾接着算，尾部参考由<em>替换改为追加</em>。</p>
+        <pre><span class="x">替换</span> [前缀][参考 v1] → [前缀][参考 v2]                <span class="x">只接上工具+system</span>
+<span class="v">追加</span> [前缀][参考 v1] → [前缀][参考 v1][新内容][参考 v2] <span class="v">命中 ~92%</span></pre>
+      </div>
+
+      <div class="kvhl o" data-h="2">
+        <div class="hd"><span class="no">3</span><b>两轮之间预热前缀</b><span class="tg">仅 tail_state</span></div>
+        <p>新一轮首步<em>必然接不上</em>（reasoning 清空、压缩改写开头）。省不掉就<em>挪到用户空闲时</em>，用 1 token 请求提前算好。</p>
+        <pre>本轮结束 → 压缩 → 预热「下一轮去掉新输入」的前缀
+用户开口 → 只算新输入 + tail</pre>
+      </div>
+
+      <div class="kvhl" data-h="3" style="border-left-color:#7a5ea8">
+        <div class="hd"><span class="no" style="background:#7a5ea8">4</span><b>压缩不破坏已有前缀</b><span class="tg">所有模型</span></div>
+        <p>纪要<em>固定紧跟永久 system</em>，新段<em>只追加、旧段不改</em>；一件事结束且超阈值才在后台压缩，一次折一大段。</p>
+        <pre>[tools][system][纪要 段 1…k] <span class="v">← 压缩后仍命中</span>
+                     [段 k+1][最近原文] <span class="c">← 只有这里重算</span></pre>
+      </div>
     </div>
   </div>
   <div class="g3" style="margin-top:14px">
-    <div class="stat"><div class="n">18.4k → 4.9k</div><div class="l">每轮第一步要算的输入</div><div class="d">os-test 开启预热后（token）</div></div>
-    <div class="stat"><div class="n">0.4% → 96.3%</div><div class="l">相邻轮共享前缀</div><div class="d">时钟等每轮变化的内容后移（构造测算）；工具切换对共同前缀 38.6% → 83.3%</div></div>
-    <div class="stat"><div class="n">2.10 s → 0.68 s</div><div class="l">首字延迟 p50</div><div class="d">Qwen3.8 · H200，15 对真实相邻步；p90 4.07 → 0.87 s</div></div>
+    <div class="stat"><div class="n">38.6% → 83.3%</div><div class="l"><span class="no" style="background:var(--accent)">1</span>工具切换时的共同前缀</div></div>
+    <div class="stat"><div class="n">2.10 s → 0.68 s</div><div class="l"><span class="no" style="background:var(--blue)">2</span>同轮第二步首字 p50</div></div>
+    <div class="stat"><div class="n">18.4k → 4.9k</div><div class="l"><span class="no" style="background:var(--orange)">3</span>每轮首步现场计算 token</div></div>
   </div>
 </section>
 
@@ -1627,64 +1825,124 @@ FUNNEL.forEach((f, i) => {
 });
 
 // ---------- KV Cache 优化 ----------
-const KVO = [
- {k:'s', nm:'摘要位置固定', brief:'路径 2 纪要永远紧跟 ② 之后',
-  how:'路径 2 纪要固定放在永久 system 之后、所有历史之前，对所有事情可见；路径 1 摘要只插在这件事轨迹里被折叠的位置，排在纪要之后。',
-  why:'①② 永远排在摘要前面，压缩改不到它们；纪要对所有事情相同，切换事情时 ①②③ 仍可共享；路径 1 的变化只影响这件事轨迹之后的部分。',
-  eff:'工具声明 8k + 永久 system 6k 每次压缩后仍命中。'},
- {k:'s', nm:'旧段只追加，不重写', brief:'旧段逐字不变，失效点后移',
-  how:'增量摘要只写新对话，用分隔符接在旧段后面，旧段一字不改；段累积超过 16,000 字才把较早几段递归整理成一份清单，最新 6,000 字以内的段原样保留。',
-  why:'整份重写时每次压缩都改写整份摘要，② 之后全部失效；只追加时旧段仍在前缀里命中，只有新段和它后面的内容要重算。递归整理会改写较早几段，但只在超线时发生。',
-  eff:'相邻两次压缩之间旧段保持命中；递归整理让摘要链总长有上界，不会越堆越长把后面的内容往后推。'},
- {k:'s', nm:'一次折一大段', brief:'少而深，压缩次数就是性能指标',
-  how:'路径 2 不每轮压，每件事结束时才检查：≥ 48 条话语或 ≥ 12 万字才触发，保留最新 12 条话语。',
-  why:'两次压缩之间 ①②③ 一直命中；压缩越频繁，前缀失效越多。',
-  eff:'反面教训：事故会话每约 4 轮削 7%、每次改写 17 万 token 前缀的中段，缓存几乎全部失效。建议滞回：压到 0.5× 阈值再停（护栏 G8）。'},
- {k:'s', nm:'路径 2 只在空闲时压缩', brief:'一轮之内前缀不被破坏',
-  how:'路径 2 在一件事结束后后台异步执行，不在一轮的多步决策之间压缩。路径 1 是例外：只有本轮请求超长或被模型拒绝时才同步压缩，不压就发不出去。',
-  why:'同一轮的多步决策共享前缀，后续每一步都能命中前一步的 KV。',
-  eff:'正常情况下用户不需要等压缩完成；只有溢出时路径 1 才阻塞本轮。'},
- {k:'s', nm:'固定 system 不计入阈值', brief:'不因规则长而频繁压缩',
-  how:'是否触发压缩只按历史正文长度计算，不含固定 system。',
-  why:'避免因规则很长而频繁压缩、反复重建前缀。',
-  eff:'压缩频率只和对话增长相关。'},
- {k:'s', nm:'工具集会话内固定', brief:'只增不减，不可用也声明',
-  how:'暂时不可用的工具也照常声明，调用时返回 unavailable；会话内工具集只增不减。',
-  why:'工具声明在最前面，工具集一变整段前缀全部失效。',
-  eff:'相邻步工具集变化 14.8% → 3.2%；工具切换对共同前缀 38.6% → 83.3%，每次切换约省 2.5 s prefill。'},
- {k:'s', nm:'参数 schema / 描述固定', brief:'① 逐字不变',
-  how:'不再每步动态生成 enum；工具描述不按角色来回切换。',
-  why:'哪怕一个枚举值变化也会让 ① 之后全部重算。',
-  eff:'配合工具集固定，保证 ① 在会话内逐字相同。'},
- {k:'d', nm:'两轮之间 prefix warm', brief:'把必然重算的 ③④ 提前算好',
-  how:'第 N 轮结束 → 先压缩（如需要）→ 后台发 max_tokens=1 的请求，内容 = 下一轮请求去掉新输入；用户开口时取消在途预热，只算新输入 + 尾部。',
-  why:'压缩后 ④⑤ 必然重算，无法避免；能做的是把它挪到用户空闲时。预热排在压缩之后，测试断言预热请求与下一轮前缀 JSON 逐字节相同；失败 / 晚到 / 没匹配上都等于「没预热」，不影响正确性。只对 tail_state 模型（Qwen3.8）必要，DeepSeek 等 prefix 模型压缩后首个请求重算一次、之后自然命中。',
-  eff:'os-test 每轮第一步要算的输入 18.4k → 4.9k token。命中情况记 <code>model_prefix_warm_used</code>。'},
+const KVH = [
+ {nm:'工具定义在会话内逐字不变', sub:'做法 1 · 所有模型',
+  rows:[
+   ['为什么','工具声明排在请求最前面，变一个字后面全部重算。原先每步按场景增减工具，相邻两步约 15% 工具集不同。'],
+   ['做法','工具只增不减，首步就声明固定全集；不可用的照常声明，被调用时返回「不可用」，由执行层拦截。参数 schema 和工具描述也固定，不随步骤或角色变化。'],
+   ['效果','<span class="eff">工具集变化 14.8% → 3.2%；切换时共同前缀 38.6% → 83.3%，每次约省 2.5 s。</span>代价是常驻多 416 token。']]},
+ {nm:'按服务端缓存方式区别处理', sub:'做法 2 · 按后端',
+  rows:[
+   ['为什么','开头相同不一定能复用，要看服务端在哪里存了可恢复的状态。prefix 类（DeepSeek）可原地换尾巴；tail_state 类（自建 Qwen3.8）只能从某次旧请求的末尾接着算，替换尾部只能接上约 16.8k 的工具 + system。'],
+   ['做法','tail_state 下尾部参考改为追加：旧参考不动，新参考接在最后并以最后一条为准。其他后端同理按其行为调整，如 Vertex 会把中间的 system 提前，改用 user 角色发出。'],
+   ['效果','<span class="eff">同轮后续步命中约 16.8k → 约 92%；第二步首字 p50 2.10 → 0.68 s。</span>代价是每步输入多 3k–9k token。']]},
+ {nm:'两轮之间预热前缀', sub:'做法 3 · 仅 tail_state',
+  rows:[
+   ['为什么','新一轮第一步接不上上一轮：reasoning 被清空，压缩又改写了开头，约四成首步要重算约 2 万 token。这部分省不掉，只能挪开。'],
+   ['做法','本轮结束先压缩，再按下一轮去掉新输入的样子发一个 1 token 请求预热；用户开口即取消。预热与下一轮前缀逐字节一致，失败就等于没预热，不影响正确性。'],
+   ['效果','<span class="eff">每轮第一步现场计算 18.4k → 4.9k token；首字 p50 2.3 → 0.61 s。</span>只对 tail_state 必要，切回 DeepSeek 后已下线。']]},
+ {nm:'压缩不破坏已有前缀', sub:'做法 4 · 所有模型',
+  rows:[
+   ['为什么','压缩会改写上下文，改动位置越靠前、次数越多，失效的前缀就越多。'],
+   ['做法','纪要固定放在永久 system 之后；新纪要只追加，旧段不改，过长才整理一次；一件事结束、超过阈值才在后台压缩，一次折一大段，不插在一轮的多步之间；阈值只按历史正文算，不含固定 system。'],
+   ['效果','<span class="eff">工具 8k + 永久 system 6k + 旧纪要段压缩后仍命中；两次压缩之间前缀一直命中。</span>']]},
 ];
-KVO.forEach(o => {
-  const d = document.createElement('div');
-  d.className = 'kvo' + (o.k === 'd' ? ' dyn' : '');
-  d.innerHTML = `<b>${o.nm}</b><span>${o.brief}</span>`;
-  d.onclick = () => openModal(`<div class="eyebrow">KV Cache 优化 · ${o.k === 'd' ? '环节二 · 动态' : '环节一 · 静态'}</div><h2>${o.nm}</h2>
-    <table class="small kvtab"><tbody><tr><td>做法</td><td>${o.how}</td></tr><tr><td>解决什么</td><td>${o.why}</td></tr><tr><td>效果</td><td class="eff">${o.eff}</td></tr></tbody></table>`);
-  document.getElementById(o.k === 'd' ? 'kvopts-d' : 'kvopts-s').appendChild(d);
+document.querySelectorAll('.kvhl').forEach(el => {
+  const o = KVH[+el.dataset.h];
+  el.onclick = () => openModal(`<div class="eyebrow">KV Cache · ${o.sub}</div><h2>${o.nm}</h2>
+    <table class="small kvtab"><tbody>${o.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</tbody></table>`);
 });
 
+// ---------- 01–03 共用的控件与详情弹窗 ----------
+document.querySelectorAll('.slide.oa .stage').forEach(stage => {
+  const $=s=>stage.querySelector(s), all=s=>Array.from(stage.querySelectorAll(s));
+  function picker(selector,fn) {
+    const buttons=all(selector);
+    function update(i) {
+      buttons.forEach((el,k)=>el.setAttribute('aria-pressed',String(k===i)));
+      fn(i);
+    }
+    buttons.forEach((el,i)=>el.addEventListener('click',()=>update(i)));
+    update(Math.max(0,buttons.findIndex(el=>el.getAttribute('aria-pressed')==='true')));
+    return update;
+  }
 
-// ---------- 状态与视图分离 ----------
-(() => {
-const stage = document.getElementById('svstage');
-const mask = document.getElementById('svmask');
-function show(id){
-  stage.querySelectorAll('.pane').forEach(p => p.style.display = p.id===id ? 'block' : 'none');
-  mask.classList.add('on'); mask.querySelector('.svmodal').scrollTop = 0;
-}
-function hide(){ mask.classList.remove('on'); }
-stage.querySelectorAll('[data-open]').forEach(el => el.addEventListener('click', () => show(el.dataset.open)));
-document.getElementById('svclose').onclick = hide;
-mask.addEventListener('click', e => { if (e.target === mask) hide(); });
-addEventListener('keydown', e => { if (e.key === 'Escape') hide(); });
-})();
+  const modal = stage.querySelector("dialog.svmodal");
+  const heading = modal.querySelector("h2");
+  const details = [...modal.querySelectorAll("[data-detail]")];
+  modal.querySelectorAll("table").forEach(table => {
+    const labels = Array.from(table.tHead.rows[0].cells, cell => cell.textContent);
+    if(labels.length > 2) table.querySelectorAll("tbody td:not(:first-child)").forEach(td => {
+      td.dataset.label = labels[td.cellIndex];
+    });
+  });
+  stage.querySelectorAll("[data-pane]").forEach(button => {
+    button.setAttribute("aria-haspopup","dialog");
+    button.addEventListener("click", () => {
+      const pane = details.find(el => el.dataset.detail === button.dataset.pane);
+      details.forEach(el => el.hidden = el !== pane);
+      heading.textContent = pane.dataset.title;
+      modal.showModal();
+      modal.scrollTop = 0;
+    });
+  });
+  modal.querySelector(".x").addEventListener("click", () => modal.close());
+  modal.addEventListener("click",event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  });
+
+  if (stage.closest('.p2')) {
+    const panel = stage.querySelector("[data-state]");
+      const modes = [...panel.querySelectorAll("[data-mode]")];
+      const values = [...panel.querySelectorAll("[data-value]")];
+      const after = Object.fromEntries(values.map(el => [el.dataset.value, el.innerHTML]));
+      const before = {
+        source: "A 和 B 都读到用户原话",
+        text: "帮我叫辆车去首都机场。",
+        ride: "A 可以查看两次调用，核对先前搜索的路线和提交的询价参数。",
+        search: "展示简写",
+        weather: "B 看得到用户说的「首都机场」和简写的路线查询，打车的询价参数只留给 A。",
+        takeaway: "<b>程序先按任务归属筛选信息。</b> 路线搜索可与 B 共享，私有询价参数只对 A 可见，也不会交给压缩模型。"
+      };
+      function select(mode) {
+        const copy = mode === "before" ? before : after;
+        panel.dataset.state = mode;
+        modes.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
+        values.forEach(el => el.innerHTML = copy[el.dataset.value]);
+      }
+      modes.forEach(b => b.addEventListener("click", () => select(b.dataset.mode)));
+  }
+  if (stage.closest('.p3')) {
+    const data3=[
+      [['A','用户说去首都机场'],['本事原话','保留目的地'],['共享原话','知道「那边」指哪里']],
+      [['A','路线搜索与结果'],['原调用','可核对路线和参数'],['简写','只展示可共享的查询与结果']],
+      [['A','向打车助手询价'],['原调用','可核对车型与目的地'],['不可见','询价参数只属于 A']],
+      [['B','用户问「那边会下雨吗」'],['近期话语','保留天气问题'],['本事原话','保留天气问题']]
+    ];
+    picker('.flow3 [data-pick]',i=>{
+     $('#scope3').textContent=i?'旧段覆盖范围 · 前 3 行示意':'尚未生成跨事纪要';
+     $('#memo3').textContent=i?'两件事共用纪要　「用户要去首都机场，助手已查过路线。」':'各自读取可见的历史记录。私有询价参数只给打车任务。';
+     const rows=JSON.parse(JSON.stringify(data3));
+     if(i){
+      rows[0][2]=['只读纪要','从纪要获知目的地'];
+      rows[1][2]=['只读纪要','知道查过路线'];
+      rows[1][1]=['仍读原调用','读取时保留本事记录'];
+     }
+     if(i===2)rows[1][1]=['事内摘要','用路线结论替换旧调用和结果'];
+     $('#read3').innerHTML=rows.map((row,r)=>'<div class="triplet">'+row.map(([tag,txt],k)=>{
+     const c=k===0?(tag==='A'?'blue':''):tag==='不可见'?'faded':tag==='只读纪要'?'inkw':tag==='事内摘要'?'inkp':k===1?'inkb':'inkg';
+     return '<div><span class="'+(k?c:'chip '+c)+'">'+tag+'</span>'+txt+'</div>'
+     }).join('')+'</div>').join('');
+     $('#key3').innerHTML=[
+     '<b>压缩前已经有可见性规则。</b> 搜索可以简写后共享，私有询价参数只对 A 可见。',
+     '<b>写纪要时按时间选，读历史时按归属选。</b> 路线搜索进入了纪要的覆盖范围。处理打车时，A 依然能查原调用。',
+     '<b>A 仍然超长，才触发路径 1。</b> A 的旧搜索折叠为本事摘要。B 继续读原来的共享纪要，底层记录保持不变。'
+     ][i];
+    });
+  }
+});
 
 // ---------- 两条路径与摘要设计 ----------
 (() => {
@@ -1832,107 +2090,6 @@ document.addEventListener('click', e => {
   if (e.target.id === 'pbg' || e.target.id === 'pmx') closeP();
 });
 
-/* ============ 页 1：同一份历史 ============ */
-const H = [
-  {o:1, w:'x', r:'user', t:'查天气'},
-  {o:2, w:'x', r:'tool', t:'晴 18-25℃（简写版）'},
-  {o:3, w:'A', r:'user', t:'帮我规划周末去杭州'},
-  {o:4, w:'x', r:'user', t:'放首歌'},
-  {o:5, w:'A', r:'asst', t:'T1：web_search(天气)、web_search(高铁)'},
-  {o:6, w:'A', r:'tool', t:'r1a 天气回执（普通回执 · 下标 0）'},
-  {o:7, w:'A', r:'tool', t:'r1b 高铁回执（下标 1）'},
-  {o:8, w:'A', r:'asst', t:'T2：web_search(酒店)'},
-  {o:9, w:'A', r:'tool', t:'r2 酒店回执（下标 2）'},
-  {o:10, w:'A', r:'asst', t:'T3：call_fa_batch'},
-  {o:11, w:'A', r:'tool', t:'r3 FA 回答：靠窗、二等座'},
-  {o:12, w:'B', r:'user', t:'明天提醒我带伞'},
-  {o:13, w:'B', r:'asst', t:'set_reminder → 已设置'},
-  {o:14, w:'A', r:'tool', t:'r4 唤醒本轮的结果'},
-];
-function hmark(o, m){
-  if (o===14) return ['wake','<span class="tag">唤醒本轮 → 本轮输入</span>'];
-  if (m>=1 && [1,2,4].includes(o)) return ['p2','<span class="tag g">路径 2 覆盖</span>'];
-  if (m>=1 && o===3) return ['p2x','<span class="tag g">覆盖，但属于 O1 → 例外</span>'];
-  if (m>=2 && o>=5 && o<=9) return ['p1','<span class="tag b">路径 1 折叠</span>'];
-  if (m>=2 && o===10) return ['keep','<span class="tag o">结果不可折 → 整轮保留</span>'];
-  if (m>=2 && o===11) return ['keep','<span class="tag o">OWN_MESSAGES 永不折</span>'];
-  return ['',''];
-}
-const V = (r, t, from, cls='', m='') => ({r, t, from, cls, m});
-const tail = [
-  V('user','明天提醒我带伞',[12],'','<span class="muted">其他事情，未被覆盖</span>'),
-  V('assistant','set_reminder(…)',[13],'short','<span class="muted">简写版</span>'),
-  V('tool','已设置',[13],'short','<span class="muted">简写版</span>'),
-];
-const mid0 = [
-  V('assistant','T1：web_search(天气)、web_search(高铁)',[5]),
-  V('tool','r1a：周六晴 18-25℃ ……（长）',[6]),
-  V('tool','r1b：G7311 09:05 有票 ……（长）',[7]),
-  V('assistant','T2：web_search(酒店)',[8]),
-  V('tool','r2：XX 酒店 480 元/晚 ……（长）',[9]),
-  V('assistant','T3：call_fa_batch',[10]),
-  V('tool','FA 回答：靠窗、二等座',[11]),
-];
-const VIEWS = [
-  [V('system','系统规则 ……',[], 'sys'),
-   V('user','查天气',[1],'short','<span class="muted">其他事情</span>'), V('tool','晴 18-25℃',[2],'short','<span class="muted">简写版</span>'),
-   V('user','帮我规划周末去杭州',[3]), V('user','放首歌',[4],'short','<span class="muted">其他事情</span>'),
-   ...mid0, ...tail],
-  [V('system','系统规则 ……',[], 'sys'),
-   V('system','〔路径 2 纪要〕查了天气，晴；放了音乐',[1,2,4],'sum2','<span class="tag g">固定最前</span>'),
-   V('user','帮我规划周末去杭州',[3],'','<span class="tag g">例外，照常显示</span>'),
-   ...mid0, ...tail],
-  [V('system','系统规则 ……',[], 'sys'),
-   V('system','〔路径 2 纪要〕查了天气，晴；放了音乐',[1,2,4],'sum2','<span class="tag g">固定最前</span>'),
-   V('user','帮我规划周末去杭州',[3],'','<span class="tag g">例外，照常显示</span>'),
-   V('system','〔路径 1 摘要〕已查：天气晴、G7311 有票、XX 酒店 480 元',[5,6,7,8,9],'sum1','<span class="tag b">插在 order 5</span>'),
-   V('assistant','T3：call_fa_batch',[10],'','<span class="tag o">整轮保留</span>'),
-   V('tool','FA 回答：靠窗、二等座',[11],'','<span class="tag o">永不折叠</span>'),
-   ...tail],
-];
-const STORE = [
-  '<span class="s0">还没有任何压缩结果</span>',
-  '<span class="s2">CompactionView { compacted_ranges: (1, 4) }</span>',
-  '<span class="s2">CompactionView { compacted_ranges: (1, 4) }</span><span class="s1">O1.checkpoint = (3, "已查：天气晴…")</span>',
-];
-const CAP = [
-  '<b>不压缩</b>：其他事情的条目用简写版，O1 自己的条目用原文；唤醒本轮的 r4 不在历史流里，放到「本轮输入」。',
-  '<b>路径 2</b>：order 1–4 被纪要代替，纪要固定放在最前。order 3 虽在覆盖范围内，但属于当前这件事 O1，<b>读取时例外</b>，照常显示原文 —— 当前这件事的内容只归路径 1 管。',
-  '<b>再加路径 1</b>：O1 的前 3 条结果里的普通回执（r1a、r1b、r2）和调用全部可折的两轮决策（T1、T2）被摘要代替，插在第一条被折叠条目的位置。FA 回答属于 <code>OWN_MESSAGES</code>，连同发起它的 T3 整轮保留。<br><span class="muted">同一份历史给「提醒带伞」组装时：看不到 O1 的路径 1 摘要，O1 的条目是简写版，order 3 也被纪要代替 —— 数据相同，读者不同，视图就不同。</span>',
-];
-const ROLE = {user:'user', tool:'tool', asst:'assistant'};
-function renderHV(m){
-  document.querySelectorAll('.modes button').forEach(b => b.classList.toggle('on', +b.dataset.mode===m));
-  document.getElementById('hist').innerHTML = H.map(h => {
-    const [c, tag] = hmark(h.o, m);
-    return `<div class="hr ${c}" data-o="${h.o}"><span class="o">${h.o}</span><span class="own ${h.w}">${h.w==='A'?'O1':h.w==='x'?'其他':'B'}</span><span><span class="role">${ROLE[h.r]}</span> ${h.t}</span><span class="m">${tag}</span></div>`;
-  }).join('');
-  const v = VIEWS[m];
-  document.getElementById('view').innerHTML = v.map(x =>
-    `<div class="vr ${x.cls}" data-from="${x.from.join(',')}"><span class="role">[${x.r}]</span><span class="tx">${x.t}</span><span class="m">${x.m}</span></div>`
-  ).join('') + `<div class="vsep">—— 本轮输入 ——</div><div class="vr" data-from="14"><span class="role">[tool]</span><span class="tx">r4：唤醒本轮的结果</span><span class="m"></span></div>`;
-  const n = v.filter(x => x.cls!=='sys').length + 1;
-  document.getElementById('vcnt').textContent = `规则之外 ${n} 条消息`;
-  document.getElementById('store').innerHTML = STORE[m];
-  document.getElementById('modecap').innerHTML = CAP[m];
-}
-document.querySelectorAll('.modes button').forEach(b => b.onclick = () => renderHV(+b.dataset.mode));
-function clearHL(){ document.querySelectorAll('.hl').forEach(e => e.classList.remove('hl')); }
-document.addEventListener('mouseover', e => {
-  const h = e.target.closest('.hr'), v = e.target.closest('.vr');
-  if (!h && !v) return;
-  clearHL();
-  if (h) {
-    const o = h.dataset.o; h.classList.add('hl');
-    document.querySelectorAll('#view .vr').forEach(x => { if (x.dataset.from.split(',').includes(o)) x.classList.add('hl'); });
-  } else {
-    const os = v.dataset.from.split(',').filter(Boolean); v.classList.add('hl');
-    document.querySelectorAll('#hist .hr').forEach(x => { if (os.includes(x.dataset.o)) x.classList.add('hl'); });
-  }
-});
-document.addEventListener('mouseout', e => { if (e.target.closest('.hr,.vr')) clearHL(); });
-renderHV(0);
-
 /* ============ 页 2：摘要链步进 ============ */
 const MAX = 18000;
 const S = (id, len, kind, flag='') => ({id, len, kind, flag});
@@ -1994,8 +2151,11 @@ slides.forEach((s, i) => {
   const g = s.dataset.group;
   if (g && g !== lastG) { const h = document.createElement('div'); h.className = 'grp'; h.textContent = g; toc.appendChild(h); lastG = g; }
   const a = document.createElement('a');
+  a.href = '#' + (i+1);
+  a.title = s.dataset.title;
+  a.setAttribute('aria-label', (i+1) + ' ' + s.dataset.title);
   a.innerHTML = `<i>${String(i+1).padStart(2,'0')}</i><span>${s.dataset.title}</span>`;
-  a.onclick = () => go(i);
+  a.onclick = event => { event.preventDefault(); go(i); };
   toc.appendChild(a);
 });
 const links = [...toc.querySelectorAll('a:not(.back)')];
@@ -2003,14 +2163,18 @@ let cur = 0;
 function go(i){
   cur = Math.max(0, Math.min(slides.length-1, i));
   slides.forEach((s,k) => s.classList.toggle('active', k === cur));
-  links.forEach((a,k) => a.classList.toggle('on', k === cur));
+  links.forEach((a,k) => {
+    a.classList.toggle('on', k === cur);
+    if (k === cur) a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  });
   links[cur].scrollIntoView({block:'nearest', inline:'nearest'});
   slides[cur].scrollTop = 0;
   history.replaceState(null, '', '#' + (cur+1));
 }
 document.addEventListener('keydown', e => {
   if (mbg.classList.contains('on')) { if (e.key === 'Escape') mbg.classList.remove('on'); return; }
-  if (document.querySelector('#pbg.on, #svmask.on')) return;
+  if (document.querySelector('#pbg.on, dialog[open]')) return;
   if (['ArrowRight','PageDown'].includes(e.key)) { e.preventDefault(); go(cur+1); }
   if (['ArrowLeft','PageUp'].includes(e.key)) { e.preventDefault(); go(cur-1); }
   if (e.key === 'Home') go(0);
